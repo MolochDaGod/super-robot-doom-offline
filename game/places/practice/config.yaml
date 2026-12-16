@@ -1,0 +1,17 @@
+# PRACTICE TRACK: under THE PIT, the maneuvering and thrust testing track (creator 2026-11-19).
+# An endless Neptune road: run Gate 2 and it moves at true mach (343 m/s a mach). The road loops every 3 km, seamless.
+atmosphere:
+  clouds: { altitude: 500, density: 0.35, enabled: true, opacity: 0.7, thickness: 600, color: "#5a6ab0", speed: 6 }
+  fog: { far: 1800, kind: linear, near: 400, color: "#3d4f94" }
+  look: { script: scripts/look-default.js }
+  moon: { intensity: 3 }
+  sky: { kind: realistic, model: hosek }
+  stars: { density: 0.9, enabled: true, milkyWay: 0.9 }
+  timeOfDay: 16.4
+  wind: { direction: 200, speed: 12 }
+defaultSpawnPoint: { x: 0, y: 0.2, z: 40 }
+defaultSpawnRotation: { yaw: 0 }
+gravity: { x: 0, y: -24, z: 0 }
+mode: 3d
+terrain:
+  kind: "off"

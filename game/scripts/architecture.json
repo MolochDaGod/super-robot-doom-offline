@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "basedOnSpecVersion": 3685,
+  "updatedAt": "2026-12-16T01:27:29.478Z",
+  "summary": "Super Robot DOOM is an original mecha FPS spanning Neptune wave defense, THE PIT, practice, Mirror Hall, and generated Arcade/Story campaigns. Shared combat, movement, enemy, scenery, and UI systems are tuned by data; campaign stages and referee-observed pilot reach records are coordinated across places.",
+  "scriptPaths": [],
+  "places": [
+    "places/main/config.yaml, places/main/cells/* - Neptune wave-defense terrain and SKS Arcadia recreation deck, with crew, base structures, gates, beacons, wrecks, and cover; scripts/mat-icefield.js supplies the ground material.",
+    "places/arena/config.yaml, places/arena/cells/* - THE PIT battle bowl, war table, faction spawns, return/practice pads, recreation-deck backdrop, VS rounds, and Survival waves.",
+    "places/practice/config.yaml, places/practice/cells/* - high-speed test track and return pad, with its own recreation-deck backdrop.",
+    "places/arcade/config.yaml, places/arcade/sim.js - generated Arcade/Story battlefields and planetary environments; scripts/arcade-sim.js builds scenery, owns run logic, and coordinates stage briefing/deployment.",
+    "places/mirror/config.yaml, places/mirror/cells/* - creator-only Mirror Hall with mirror planes, central floor, and BACK pad; player-gun-core.js swaps equipped mech presentation to full 3D bodies."
+  ],
+  "roots": [
+    "world.config.yaml - world entry: default place, player/camera templates, action bindings (including deployAck), lighting, arrival, HUD renderer, touch surfaces/axes, and buyables.",
+    "templates/player.js#player and templates/camera.js#camera - shared player behavior bindings and first-person camera/look contract; scripts/camera.js handles camera input/update and pointer-lock release.",
+    "sim.js - main-place wave referee; owns wave cadence and delegates pause coordination to scripts/lib/pause.js.",
+    "places/arena/sim.js and places/practice/sim.js - THE PIT referee and practice cadence/tick; arena coordinates room pause and Pit raids.",
+    "places/arcade/sim.js → scripts/arcade-sim.js - Arcade/Story referee entry, lazily loading campaign stage construction and run logic.",
+    "scripts/front-door.js → scripts/front-menu.js - player menu entry/lazy loader; front-door checks signed-in identity for pilotGift, while front-menu owns transitions, previews, saves/passwords, and mode routing.",
+    "scripts/ui-door.js → scripts/ui.js - configured HUD renderer entry/lazy loader; ui-door mounts/syncs ui-touch independently; ui.js dynamically loads ui-archive.js for Gallery/Manual shelves.",
+    "scripts/lib/command-deck.js - deckPanel identifies menu screens using the static deck backdrop; Gallery's 3D stand and the Pit desk remain exceptions."
+  ],
+  "shared": [
+    "scripts/lib/data/{rules,unlocks,enemies,wardens,frames,weapons,player,specs,manual,assignments,guard-jobs,god-jobs,god-reasons,god-seats,pantheons,foe-cards,psprites,endings,farewells,damage,lite,vm-ext,sizes,schematic}.yml - shared game-p…",
+    "scripts/lib/data/bibliography.yml + scripts/lib/manual.js - shared source records, print/PDF concordance, cited readings, and comparisons; manualItems supplies dossiers to front-menu, ui.js and ui-archive.js.",
+    "scripts/lib/data/front.yml and scripts/front-menu.js - front-menu and arena-desk choices/order/labels; scripts/lib/gallery.js supplies gallery cards to front-menu, ui.js, and ui-archive.js.",
+    "scripts/lib/data/arcade.yml + arcade-econ.js - campaign tuning, side-route unlocks, resource ledger/dock/reboot rules; citybit.js shares city damage/repair and arena-gate.js derives Pit access; custom-bonus.js reads data/custom-bonus.yml.",
+    "scripts/lib/data/skymap.yml + scripts/lib/skymap.js - orbital elements, voyage-day sky chart, angular-size presentation, gates, anomaly plates, giant rings and close-view storm maps; arcade-sim uses the geometry helpers.",
+    "scripts/lib/face-shell.js, borrowed-fire.js, data/psprites.yml, scripts/lib/raiders.js, and god-seats.js/data - Face-Wearer shell/combat conversion, pirate raid composition, and GodMech crews reused by Arcade, arena, and enemy.js.",
+    "scripts/lib/painted-stage.js + scripts/mat-stage.js, mat-stage-round.js, stage-round.js, and stage-slab.js - generated Arcade floors, city facades and sea; shared deck grain/seams and lit windows extend to solid tiers, with quality-specifi…",
+    "scripts/lib/data/thumbs.yml + scripts/lib/thumbs.js - hash-keyed contact-sheet previews used by ui-archive.js for gallery card strips; selected hero art remains full size. scripts/lib/roof-load.js and voyage-route.js provide Arcade landing…"
+  ],
+  "notableExports": [
+    "sim.js, places/arena/sim.js, places/practice/sim.js - cadence/tick; places/arcade/sim.js and scripts/arcade-sim.js - tick/routeOpen; buildq.js - queue helpers; deck-prop.js - collider/geometry; lib/deck-props.js - deckProp/supply.",
+    "scripts/player.js - raveOf, strideOf, onInput, update, D4_IDLE, D4_BURN; scripts/player-gun.js - adapter hooks; combat core is scripts/player-gun-core.js.",
+    "scripts/front-door.js - onInput, update adapter; scripts/front-menu.js - onInput, cineSeg, update; scripts/lib/command-deck.js - deckPanel; scripts/command-input.js - onInput.",
+    "scripts/ui-door.js - UI_SIZES, srdMore, cineLen, onMount, onDestroy, default adapter; scripts/ui.js - rendered screen implementation and page globals; scripts/ui-archive.js - archive.",
+    "scripts/lib/manual.js - MANUAL, manualItems and forwarded MANUAL_BUTTON; scripts/lib/god-records.js - records; scripts/lib/arena-gate.js - GATE, legsOf, needOf, arenaOpen, needText.",
+    "scripts/lib/custom-bonus.js - tuneLevel, parts, tuned, signature, tuneText, tuneAttack, tuneGuard; scripts/lib/frames.js - frameOf, modeOf, current, guardOf; scripts/lib/citybit.js - BILL, bitOf, strikeBit, stompBit, PATCH, patchBits.",
+    "scripts/lib/face-shell.js - rollFace, faceSprite, shellSpec, victimFace; scripts/lib/borrowed-fire.js - borrowed, starlingTick; scripts/lib/raiders.js - RAID, raidCrew, markRaider; scripts/lib/god-seats.js - crewTable, focusName, rollSeat.",
+    "scripts/lib/turns.js - low, launchCard, faceLaunch, turnStand; scripts/ship-cards.js - shipCards; scripts/stage-round.js, glob-shell.js, glob-attack.js, glob-grip.js expose stage and GLOB presentation/attack helpers; scripts/lib/pilot-reac…"
+  ],
+  "ownership": [
+    "sim.js owns main-place wave phase/timing/counts, clear rewards, sweep state, end card, and replayWipe (whether a same-wave restart followed an actual wipe rather than an abandoned-wave timeout); eight-wave clear records survival/boss-clear…",
+    "places/arena/sim.js owns PIT sides/phase/alive/winner and per-round visiting pirate setup; it stamps pitClosed on referee closure and computes sparLive from the live sparring target. places/practice/sim.js owns practice cadence.",
+    "scripts/front-door.js writes player.state.pilotGift from signed-in userId and clears storyGate/arenaGate on gift check; scripts/front-menu.js owns menu transitions, gate/UI state, merc selections, gallery, training, hangar, and save/password state.",
+    "scripts/arcade-sim.js owns place.state.arc run/stage/layout/actors, progression, contacts, dock, AAR, clock/records, generated-stage construction, news, resource pool, city heat, raid arrivals, Sun escort fields, and world.state.arcLanding…",
+    "scripts/enemy.js owns enemy combat/death and enemy state including disguise, stolen-shell combat/session, GodMech seat, route-search path/cooldown, escortShip wing-guard behavior, and session target/Arcadia scan caches; it also holds short…",
+    "scripts/player.js owns movement and landing/fall sampling; scripts/player-gun-core.js owns mech combat state (hp, en, ammunition, guard, scope, melee cues, kick/chime), pause/hangar confirmation, pad mode, draw/deploy acknowledgement, warm…",
+    "scripts/touch-pad.js writes pilot touch settings (padAutoMobile, padTank, padOne, padEdit, padLayout); scripts/ui-touch.js owns DOM controls/detection cache; ui.js owns scope mount/owner-flight/pause state, sampled-pad presence, and frozen…",
+    "scripts/db.js migrates shared SQL schema; scripts/lib/pilot-reach.js writes pilot_reach highest stage/day per user and mode, with a per-machine duplicate-suppression cache."
+  ],
+  "flows": [
+    "world.config.yaml action bindings → templates/player.js behaviors → player.js movement and player-gun.js adapter → player-gun-core.js combat/ammo; frames and weapons data tune equipment, moves, and attacks; combat.js applies Story custom t…",
+    "scripts/lib/pilot-pad.js pilotPad maps movement/practice/combat/arena/Arcade controls per userId; ui-touch.js detects Auto device capability and emits pad.autoMobile → touch-pad.js stores player.state.padAutoMobile; pause in player-gun-cor…",
+    "world.config.yaml HUD render → scripts/ui-door.js → scripts/ui.js; ui.js renders HUD, menus/password/save screens, endings, AAR, stage report, dock menu and deployment briefing, and dynamically loads ui-archive.js; PIT HUD and war-input.js…",
+    "Fresh unframed player → scripts/front-door.js checks signed-in userId for pilotGift, then lazy-loads front-menu.js → PRESS START opens Basic Training for a first-time pilot; returning pilots go to Arcade and can replay training, and front-menu routes other modes.",
+    "Hangar TITLE/PASSWORD/SAVE GAME actions from ui.js → front-menu.js owns password/slot/overwrite transitions → completed save copies arcSave into storySlots or arcadeSlots; ui.js displays compact previews but LOAD/COPY use saved slot codes.",
+    "scripts/lib/runcode.js encodeSave emits compact v10 when lossless and shorter, otherwise v9; decodeSave reads legacy v2–9 and compact codes → front-menu.js imports checkpoint fields; voyage-route.js checkpointVoyage restores precise Story …",
+    "Tutorial and pause select controller family → front-menu.js/player-gun-core.js call pad-glyphs.js cycleGlyphs on player.state.padGlyphs → ui.js, ui-cinema.js, and ui-theme.js render matching prompts; physical bindings are unchanged.",
+    "Combat pause HANGAR action in player-gun-core.js → askHangar confirmation → confirmation unpauses/unplants and, in Arcade, hands off to front-menu's run hangar; pause freezes movement/AI work and referee inter-wave timers.",
+    "front-menu.js checks Story access via pilotGift, purchase, or legacy storyFoundersPass; pilotGift also bypasses locked-frame checks, arena-gate.js access, arcade-sim.js side-route locks, and merc slot limits; gifted shop purchases are blocked except the commander tip jar.",
+    "Arcade stage starts and arena Survival wave increments → scripts/lib/pilot-reach.js reached/campaignReach → SQL pilot_reach via ctx.sql; records highest deployed stage/wave by user and mode, and Story voyage day, including arrivals during …",
+    "Arcade referee scripts/arcade-sim.js writes world.state.arcLanding → front-menu.js scans it for same-mode Arcade/Story friend choice → join request is revalidated by arcade-sim.js; scripts/arcade-body.js waits for generated-stage readiness…",
+    "Arcade COMMAND run → scripts/lib/command.js cruise/pace uses difficulty ship tune and escort distance for route movement → arcade-sim.js spawns flight guards → enemy.js steers escortShip allies with the ship; ui.js reports regroup/brake/or…"
+  ],
+  "behaviorFamilies": [
+    "scripts/enemy.js - shared enemy behavior for main waves, arena units, solo targets, and Arcade allies/foes; enemies.yml varies stats, attacks, disguises, guards, Aces, gods, bosses, and planetary pantheons; escortShip allies add ship-follo…",
+    "scripts/player-gun-core.js via scripts/player-gun.js - shared combat across frames; frame data varies weapons/stats/moves and mode cards, including arm melee and guard behavior; projectile scripts provide reusable weapon-specific effects.",
+    "scripts/lib/frames.js - shared frame/mode/form resolver for movement, combat, camera, and HUD; current() caches immutable equipment recipes by mode/frame and weapon slot, while pilot health/ammo/timers remain on player state.",
+    "scripts/player.js plus scripts/humanoid-locomotion.js - shared movement/body; player.yml and frames.yml vary flight, dodge, stagger, mech limits, size-scaled stride, and Djinn pace; roof-load.js maps frame/mode/size to rooftop landing load.",
+    "scripts/deck-prop.js via scripts/lib/deck-props.js - seven prop/supply kinds share physical definitions but vary geometry and materials by kind and quality; illustrated pickup tokens retain shared triggers, with optional personal 3D cases.",
+    "scripts/ice-spires.js and scripts/vs-pad.js - cover reused across main/arena; bidirectional pads reused across main/arena/practice with per-placement state.to.",
+    "scripts/arcade-sim.js - campaign, Story, arena, quick, warrant/Arrest, capital-ship, and DO runs share stage/room/cover/exit/cache/foe scaffolding; Mars breakout extends spawning and transports runners; first-map deployment is separate fro…",
+    "Quality-aware scenery family: lib/prop-bake.js feeds tree, fruit, meadow, pod-wreck, ice-spires, and practice-track; lib/turns.js and ship-cards.js supply gallery/ship cards; Story custom-bonus.js varies by frame/form and citybit/roof-load…"
+  ],
+  "probableOrphans": [],
+  "migrationNotes": [
+    "scripts/front-door.js, scripts/ui-door.js, and scripts/player-gun.js are lazy-loading adapters: preserve forwarded hooks when adding exports or ctx.after timers; front-door resolves pilotGift from signed-in userId and keeps it outside checkpoint imports.",
+    "scripts/lib/pause.js is shared by main, arena, and Arcade referees: pz.gen coordinates room pause only up to four active framed pilots; practice does not use it. Main and Survival break timers must not advance into new waves while timeScal…",
+    "scripts/arcade-sim.js queues generated stage spawns through buildq and wraps helpers needing engine builtins with RAW(ctx.raw ?? ctx); preserve queued contexts and floorFirst's raised start position. buildq floorFirst recognizes stage-slab.",
+    "Arcade roof load is only sampled for living, non-free players in arcCmd; use the final descent fall speed, frame/mode/size table, and citybit.raycastDown path so powered landings and other modes do not damage roofs.",
+    "runcode.js compact v10 is a reversible envelope over frozen v9 fields/indices and uses its own checksum; keep v9 field order and v2–9 readers (including both v7 forms), keep NG/finale handoffs v9, and never rewrite slot text.",
+    "pilot_reach is referee-observed at stage/wave deployment, not inferred from exits or end reports; mode separates Arcade, Story, and distinct arena modes, while SQL's stage/day comparison is authoritative across rooms and the local cache on…"
+  ],
+  "basedOnManifest": "26c55229933a56500f65c460129c9467019c2dd477c5423c745630da683bcb85"
+}

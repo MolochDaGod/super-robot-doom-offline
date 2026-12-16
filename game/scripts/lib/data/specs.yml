@@ -1,0 +1,184 @@
+# Gallery spec sheets (creator 2026-11-23: "their measurements and outputs and weapons names and a short description of each weapon and each unit").
+# Heights scale off the hangar eye line (junkdog = 4 m trooper); every height, weight, output and build line is Savi's pick unless the
+# creator set it. Weapon damage, range and EN on the sheet are read live from frames.yml / weapons.yml by name, never typed here.
+"junk:1":
+  height: 4.0 m
+  weight: 6.8 t
+  output: 640 kW diesel-electric + scrap capacitor
+  build: Welded from salvaged trooper frames and Arcadia scrap. Four-eye sensor head, red-tipped rocket tubes on the hips, roller wheels in the heels. Tiny, quick and squishy; her pilot rides it like a jockey.
+  weapons:
+    MG W/ LAUNCHER: A salvaged machine gun with an underslung grenade tube, held forward in the grip.
+    HIP ROCKETS: Single-shot rockets fired from the hip tubes, reloaded by hand between fights.
+    SHOULDER MISSILES: A shoulder box of lock-on missiles that curl into the target.
+    SCRAP KNUCKLE: A fist of welded scrap. Crits like a thief and breaks the damage cap.
+    ROLLER KICK: The heel wheels carry a skating kick that stuns.
+"beetle:1":
+  height: 4.2 m
+  weight: 3.1 t
+  output: living bio-reactor, about 480 kW
+  build: Living armor, not a machine. A ladybug carapace grown over the pilot, a cardinal's head and an H-tipped horn. It heals like flesh and sings through its wings.
+  weapons:
+    TENSEIGA: The bell-tipped blade. Clean, fast cuts.
+    WING SONG: The carapace wings ring a cone of sound in front of him.
+    PLASMA HORN: The H horn impales and holds a foe, then launches it in mirrored arcs.
+    HALO GUARD: Tap to parry. Tingsha heal and steady allies within 12 m, halt foes for 4d6 seconds and hurt undead. Hold for the dome.
+"real:1":
+  height: 8.8 m
+  weight: 24 t
+  output: 1,850 kW compact fusion pack
+  build: The Star Knight Security mass-production frame. Mars-surplus armor plates bolted over a standard skeleton, one-hand gun mounts and a back dock for the giant cannon. Second fastest in the hangar.
+  weapons:
+    HEAD VULCANS: Twin head guns, 200 to 400 rounds. Pins grunts down.
+    BEAM CARBINE: A short beam rifle, cheap on EN.
+    BAZOOKA: A two-hand tube, 20 to 60 rounds, with real kick.
+    SABER + SHIELD: A beam saber behind a tower shield.
+    GIANT CANNON: Docks on the back and slows you while it's out. One huge blast ahead.
+    GIANT C4: Up to 3 charges at once, refilled only by an ammo reload.
+    ROCKET HAMMER: A rocket-driven hammer swing.
+    STOMP KICK: The kick when the cannon fills both hands.
+"aura:1":
+  height: 15.6 m
+  weight: 7.8 t
+  output: aura converter, rated by the pilot's own aura
+  build: An aura battler. The shell is grown from giant insect chitin and strong-beast hide, so it's light for its size. Aura wings carry it in flight.
+  weapons:
+    AURA SWORD + SHIELD: The knight's blade and buckler.
+    AURA SLASH: A crescent of aura thrown off the blade.
+    HYPER AURA SLASH: The pilot's whole aura in one piercing cut.
+    WIRE CLAW: A clawed wire from the wrist that drags foes in.
+    HAND CROSSBOW: A repeating crossbow riding the top of the right forearm; aura-tipped bolts.
+    CHITIN KICK: A hard-shelled kick.
+"mimi:1":
+  height: 15.6 m
+  weight: 52 t
+  output: crystal heart, about 3,900 kW
+  build: Grown, not welded. Rounded parts, a Kangaskhan-style face, crystal fan wings that fold on the ground and open in the air, gems down the back. Two pilots; the mimic opens the chest hatch and throws things.
+  weapons:
+    LAZER CANNON: A steady beam from the chest.
+    MISSILE PODS: Downrange tubes that rain missiles.
+    MINI MECHS: Little drones that run out and fight for her.
+    MIMIC'S LOOT: Whatever the mimic grabs from the hatch and throws.
+    CRYSTAL: Slot 5. Her own grown crystal, planted ahead. Foes in its ring burn and slow, allies heal, her shots catch fire. Fire again calls it home.
+    PLANT CRYSTAL: G does the same plant and recall from any slot.
+    MIMIC GRENADE: Hold R / LB to wind up; the mimic spits the grenade from its open lid only on release. A full charge doubles it and can punch inside armor.
+    MIMI KICK: A stubby, heavy kick off the nubbly legs.
+"gate:1":
+  height: 16.6 m
+  weight: 62 t
+  output: gem-core gate reactor, 5,200 kW
+  build: Three jet modules stack into one robot; black leads for Gate 1. Red chest gem, red mid-torso, blue-silver legs, yellow trim on the plate seams. The jets split apart as a dodge.
+  weapons:
+    GEM RAY: A piercing beam from the chest gem.
+    GATE VULCAN: The gatling. Gate 1 is the only mode that carries it.
+    COIN SHOT: A charged coin shot. With it out, F swings the tomahawk and makes Gate 1 very heavy for a moment.
+    GATE PUNCH: A top-heavy punch.
+"gate:2":
+  height: 16.6 m
+  weight: 48 t
+  output: gem-core gate reactor, 5,200 kW, tuned for speed
+  build: Red leads. A tassel-free samurai in Mountain Plate, the fastest form. The right arm morphs between drill and sword.
+  weapons:
+    DRILL ARM: A drill shot that sticks in the ground until you walk over it.
+    GATE TORNADO: A blue tornado that stuns.
+    DRILL TUNNEL: A Mach 3 dive that pierces a chain of foes and sprays rock.
+    GATE KICK: A fast stunning kick.
+"gate:3":
+  height: 14.0 m
+  weight: 80 t
+  output: gem-core gate reactor, 5,200 kW, tuned for torque
+  build: Blue leads. Teal and boxy, a gnome in brigandine. The arms and shoulders do all the work, with a missile tube on the pauldron. The heaviest armor in the hangar halves what hits it.
+  weapons:
+    HALBERD: A long polearm, thrown end over end. While it flies, fire again for a pair of shoulder missiles.
+    GIANT BOW: Charge it, then let fly.
+    GETTER MISSILES: Lock-on missiles, fire and forget. They turn hard onto the mech you lock and find their own if you don't.
+    HALBERD GRAPPLE: Melee. The halberd hooks a mech into the arms. Hold to crush, then shred, and let go to toss it. The longer the hold, the farther it flies.
+    THUNDERWAVE: Weapon 6. A 12 m sphere of thunder bursts out around the mech, blasting every mech in it outward and blows their shots away. Hold fire to cast it at a higher level.
+"djinn:1":
+  height: 19.2 m
+  weight: 96 t
+  output: stardust reactor, 7,400 kW
+  build: A heavy super robot in the old super-alloy style. Rocket fists on both arms, a mouth grille, a chest radiator. It's slow but takes a beating.
+  weapons:
+    ROCKET FISTS: Two fists fly out knuckles first, pierce, then U-turn home.
+    PHOTON RAY: Two continuous eye beams that braid as you hold.
+    CHEST FIRE: A wide flame blast from the chest. It reaches past the acid.
+    ACID HURRICANE: Green acid sprayed from the mouth grille in a swirling tornado.
+    MAGI ARC: A piercing arc of magic light.
+    RIGHT HOOK: The right fist swung in close.
+    STOMP KICK: A push kick for when the fists are out.
+"sun:1":
+  height: 20.3 m
+  weight: 110 t
+  output: solar furnace, 8,000 kW
+  build: A crimson and sun-gold 70s super robot. Savi's own design, not yet the creator's. Gold fan blades, a sunburst chest, a javelin on the back.
+  pilot: "LUTE WOLF XIII. Thirteenth of a line of bards and rogues: silver tongues, quick hands, songs sung in taverns and doors picked after. Space travel brought out the bloodline's better sides. Born the generation other stars came within reach."
+  weapons:
+    SUN JAVELIN: A thrown gold spear.
+    WAR FAN GALE: A fan sweep that throws a cone of wind.
+    SUN WHIP: A burning whip.
+    SOLAR POD: Missiles from the shoulder pods.
+    SOLAR BURST: The chest sunburst fires one piercing beam.
+    TITAN STOMP KICK: A heavy stomp.
+"emp:1":
+  height: 21.3 m
+  weight: 140 t combined
+  output: five linked reactors, 9,500 kW
+  build: Five modules and five pilots combine into one robot, in the old combining-team spirit. The biggest frame in the hangar. It takes half damage from the sides, a quarter from behind and three quarters from the front.
+  weapons:
+    EM YOYOS: Twin electromagnetic yoyos, or both thrown at once.
+    CHAIN GEAR: Corner chain gears that grind into a foe.
+    ELECTRIC BEAM: A beam that glues to its target.
+    ATOMIC BURNER: A close-range plasma burner.
+    EM TORNADO: A spinning drill that fires after a lock.
+    EM BUNKER BUSTER: A belly missile. It needs ammo.
+    TWIN LANCER MODULE: Twin blades from the arm module.
+    STOMP KICK: The kick when both hands are busy.
+"ship:island":
+  height: 2.4 km across
+  weight: unknown, nearly a mountain
+  output: psychic temple engine; the crew won't say how much
+  build: A flying island of bare rock in a near-indestructible bubble shield. Psychics kidnapped from all over the solar system power it in stasis tubes. People don't like working with its crew.
+  weapons:
+    TEMPLE ENGINE LANCE: The island lifts and rotates toward the most enemies. Red lines mark its firing paths just before it fires.
+    ENOCHIAN-MEISSNER-CASIMIR SHIELD: Psychics in stasis chant Enochian keys that hold superconducting plates a hair apart. The vacuum between them goes negative, and the bubble wraps the whole island. Almost nothing gets through.
+    HANGAR DOORS: Three lit bays cut into the cliff face.
+"ship:islandship":
+  height: 1.2 km long
+  weight: unknown
+  output: crystal conduits, fed by volunteer blue psychics
+  build: A ship made of island. A long rock keel with turrets set into the stone, blue crystal conduits and a peak bridge. It can take a capital ship by itself, with tactics. It runs on volunteers, so people mind the crew less.
+  weapons:
+    CRYSTAL LANCES: The ship turns to face the most enemies, marks its firing paths in red, then fires down them.
+    TWIN TURRETS: Five gun turrets set into the rock.
+    HUTCHISON GENERATOR: Two brass-and-crystal pylons throw a scalar interference field around the hull. Shots warp, fuse or float off course inside it, and loose rock hangs weightless in the ripples.
+"ship:frigate":
+  height: 340 m long
+  weight: 180,000 t
+  output: plasma and photon reactors, military surplus from Mars
+  build: The traditional metal box with windows and guns, in the Salamis spirit. Cramped quarters and a hangar just big enough for every machine. Weakest guns and shields, toughest armor, least HP.
+  weapons:
+    BROADSIDE: The frigate rolls toward the most enemies, marks its firing paths in red, then empties every gun down them.
+    TWIN PLASMA TURRETS: Four twin-barrel turrets on the spine.
+    CATAPULT DECK: An Argama-style launch rail on the flank, fed from a hangar set up into the hull.
+"hiker:1": # (creator 2026-11-26)
+  height: 15.5 m
+  weight: 38 t
+  output: twin Neptunian fusion cells, about 2,100 kW
+  build: The SKS Ace's support unit, a sheriff's frame in navy with a white star on the chest and a hat-brim crest. Calf verniers for short, hard flight and dashes; pistols on the hands, a shotgun on the back, an axe on the hip.
+  weapons:
+    HANDCANNONS: Two heavy pistols, fired left, right, left. Fast and steady.
+    SHOTGUN: A pump gun with a wide spread. Hits hardest up close.
+    BEETLE BAZOOKA: "BeetleBirdMan rides his shoulder like a bazooka and sings a random element: fire, spark, frost or force."
+    ELEMENT GRENADE LAUNCHER: When BeetleBirdMan is out flying on his own, slot 3 fires grenades that burst on impact with the same random elements.
+    VIBRO-AXE: The hip axe, buzzing fast enough to cut armor.
+"solara:1": # (creator 2026-12-03); numbers Savi's picks
+  height: 15 m
+  weight: 31 t
+  output: a lunar resonance core tuned to its pilot, about 2,300 kW
+  build: "A shrine mech built in its pilot's image: a green-robed, hooded, blonde elven maiden in white armor. Solara Nuit's moon energies run it best, so the robe's skirt floats it over the ground like a priestess walking on water."
+  weapons:
+    MOONBOW · FROST ARROW: Hold to draw, let go to shoot. A full draw goes through four mechs and freezes harder.
+    ICE CRYSTAL PHALANX: Six ice shards loosed in a fan, homing on whatever you lock.
+    ICE DRAGON: A frost dragon of moonlight that roars through the whole line.
+    MOONLIGHT VOLLEY · ICE: Quick moonlit arrows in a steady stream, each one chilling.
+    ICE DAGGER: A frost blade for anything that gets too close.

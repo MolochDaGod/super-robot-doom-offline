@@ -1,0 +1,63 @@
+# Each planet's DEFENCE FORCE warden (creator 2026-12-08: "Each planet should have a warden from their defence forces").
+# A warden is any army_/minion_ row of that pantheon; its trick runs once it is angered. Every number is Savi's pick.
+saturn:   { kind: time, brief: "Purple gravity wells drag you down. Leave the marked ground.", name: TIME WARDEN, everyMs: 7000, range: 60, radius: 11, ms: 5000, slow: 0.35, unitSlow: 0.4, color: "#9a7bff" } # Chronos: time pools into gravity wells that drag you down
+jupiter:  { kind: growth, brief: "Grows faster and stronger, then explodes. Retreat, then strike during burnout.", name: GROWTH WARDEN, stepMs: 2500, step: 0.25, max: 3, speedPer: 0.5, dmgPer: 0.5,  # Jupiter's expansion: bigger AND faster the longer the fight runs
+            arc: { min: 8, max: 45, everyMs: 2200, damage: 160, color: "#e8c8ff" },                          # the static off the swelling: a short plasma arc at mid range, x size
+            ignite: { radius: 30, damage: 900, stunMs: 4000 } }                                                # the cap (creator asked): at 3x the failed star ignites, blasts, shrinks back, stunned 4 s
+mars:     { kind: forge, brief: "Hits feed its frenzy. Kite it, then attack while it vents.", name: FORGE WARDEN, heatPerSec: 1, heatPerHit: 2, max: 15, berserkMs: 6000, speed: 1.6, dmg: 1.35, rate: 1.6, ventMs: 2500 } # iron and fire: heat builds, it goes berserk, then vents and stands open
+venus:    { kind: rose, brief: "A close bloom slows and drains pilots. Stay beyond 35 m.", name: ROSE WARDEN, everyMs: 9000, radius: 35, slow: 0.45, slowMs: 2500, thorn: 120, heal: 0.08, color: "#ff7fb8" } # copper and attraction: a charm bloom that holds you and feeds it
+mercury:  { kind: quicksilver, brief: "Blinks behind you and splits below half hull. Turn and finish both.", name: QUICKSILVER WARDEN, everyMs: 6000, min: 10, behind: 7, splitAt: 0.5 } # quicksilver: blinks past you, splits in two at half health
+pluto:    { kind: abyss, brief: "Returns once at 40% hull. Save a second volley for the rise.", name: ABYSS WARDEN, riseHp: 0.4, riseMs: 2500 } # the underworld: drop it once and it gets back up
+moon:
+  kind: crescent
+  name: CRESCENT WARDEN
+  brief: "Marks your position for a slowing orbit burst. Dash out of the blue circle."
+  call: "CRESCENT · MOVE!"
+  color: "#81dfff"
+  range: 48
+  radius: 7
+  damage: 220
+  slowMs: 1700
+  slow: 0.58
+  everyMs: 8500
+  lockMs: 5200
+  tellMs: 1250
+  scanMs: 450
+  graceMs: 200
+  sound: cdn/moodboard-painterly-fantasy/sfx-magic-charm-chime-bloom.mp3
+  release: cdn/moodboard-realistic-gritty/sfx-blade-slash-metal-heavy.mp3
+earth:
+  kind: hearth
+  name: HEARTH WARDEN
+  brief: "Repairs nearby teammates in three beats. Pull them outside the green hearth or drop the medic first."
+  call: "REPAIR HEARTH · BREAK FORMATION"
+  color: "#71ffc3"
+  wake: 18
+  range: 60
+  radius: 17
+  repair: 0.025
+  cap: 140
+  beats: 3
+  stepMs: 750
+  everyMs: 13000
+  lockMs: 9500
+  tellMs: 550
+  scanMs: 650
+  graceMs: 200
+  sound: cdn/moodboard-scifi-neon/sfx-energy-shield-recharge-hum.mp3
+sun:
+  kind: corona
+  name: CORONA WARDEN
+  brief: "Stops to charge a 19 m corona pulse. Take solid cover before the crown flashes."
+  call: "CORONA · TAKE COVER!"
+  color: "#ffad42"
+  range: 16
+  radius: 19
+  damage: 480
+  everyMs: 10500
+  lockMs: 6500
+  tellMs: 1650
+  scanMs: 400
+  graceMs: 200
+  sound: cdn/moodboard-scifi-neon/sfx-weapon-charge-whine-rising.mp3
+  release: cdn/moodboard-scifi-neon/sfx-plasma-star-ignition-explosion.mp3

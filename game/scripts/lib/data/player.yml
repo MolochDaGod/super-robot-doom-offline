@@ -1,0 +1,64 @@
+# walkSpeed (and the runSpeed a world adds) are the body's speeds in metres a second. The gait script
+# (scripts/humanoid-locomotion.js) picks the clip by the body's OWN measured paces: the Walk from 0.45 of its Walk
+# pace, the Run from the geometric mean of its Walk and Run paces, the Sprint from the mean of Run and Sprint, and
+# plays each at the body's speed over that clip's pace, a Run or a Sprint past its pace at the square root of that, so
+# its legs never cycle at a frantic rate; walkThreshold / runThreshold / sprintThreshold named here
+# win over the measured switches, and clips: { run: Sprint } puts another clip under the key.
+acceleration: 120
+deceleration: 120
+jumpSpeed: 10
+turnInPlace: 90
+turnSmoothing: 0.06
+turnSpeed: 900
+turnTo: movement
+walkSpeed: 9
+# stomp (creator 2026-11-16; numbers my pick): a smaller mech under a bigger robot's feet may get stepped on.
+# damage = this frame's melee x crit + weight; weight = weightPerM3 x eye height cubed (djinn ~3300, gate ~1600, ace ~240)
+# rolled on each footstep thud: chance = their height / yours, held between minChance and maxChance (creator 2026-11-16:
+# the smaller they are the lower, down to 25%; the size just under you much higher). stepMeters: stride per metre of eye height.
+stomp: { minChance: 0.25, maxChance: 0.9, stepPerEye: 0.9, minStepMs: 380, maxStepMs: 1100, crit: 4, weightPerM3: 6, footFrac: 0.35, footMin: 2, cooldownMs: 1500, enemyCrit: 2, enemyWeight: 0.25, enemyCap: 0.6, airCap: 0.12, airPush: 14 } # airCap/airPush: a midair hit from above (creator 2026-11-19: nothing two-pieces you in the air; numbers my pick)
+# enemyCrit / enemyWeight / enemyCap: an enemy stepping on you hits x2 + a quarter weight, never more than 60% of your max HP (my picks: no one-shots); a smaller enemy under it takes half
+# Gate 2's AFTER IMAGE (creator 2026-11-16: "after running around for 2 seconds... after image movement"): run this long without stopping and the
+# afterimages kick in: speed x this, and each hit has dodge chance to land on a ghost instead (my picks: 1.35x, 30%); runFrac: how near full speed counts as running
+# perMachDodge: each mach step past 1 adds this to the ghost-dodge chance, every mech, capped at maxDodge (creator 2026-12-08: "Each mach # step on Each mech adds the dodge AND more speed"; 5% and 60% my picks)
+vision: { afterMs: 1000, speed: 1.35, dodge: 0.3, perMachDodge: 0.05, maxDodge: 0.6, runFrac: 0.7 }
+# the readout climbs MACH 1 at 2 s, +1 every 2 s ("half the seconds passed running", creator 2026-11-16), to maxMach; each mach past 1 adds perMach to the speed
+# (game-scale: the readout is the fiction, the body stays steerable). A crash at speed: the run ends, the body staggers staggerMs, and takes crashHp x mach of its max HP
+# (rocks barely scratch: creator asked they not hurt much); a mech rammed takes ramDamage x mach. All my picks.
+# creator 11-19: half the time to hit the run (1 s), each mach step 2/3 as long (1.33 s)
+# practiceMax: the IRL speed test track's ceiling (creator 11-19: up to mach 15 in the manga); fights stay at maxMach
+mach: { stepMs: 1333, maxMach: 5, practiceMax: 15, perMach: 0.35, crashFrac: 0.45, staggerMs: 450, crashHp: 0.01, ramDamage: 600, ramReach: 5 }  # perMach 0.15 → 0.35 (creator 2026-12-07: "make sure each one goes faster in the game"), my pick
+
+# STAGGER (creator 2026-11-19): a hit fills the meter by perHp x its share of max HP; it slows you up to slowAtFull as it fills;
+# at 100 you're off balance (no steering) until it drains to recoverAt. drain/s alone, thrustDrain/s while jump or dodge is held. all my picks
+# DASH EN (creator 2026-12-01: "the dash should eat 5 plus the size category amount above Small in EN"): a dodge or jet split costs base + perSize x the
+# frame's size class above Small. classes by eye height (my picks): under 2 m Small (JunkDog, BeetleBirdMan), under 5 Real (Ace), under 7 Medium (Gate, Aura, Mimi, Hiker), else Super (Djinn, Sun Titan, EMP V)
+# MOMENTUM (creator 2026-12-08): Mach is read off real speed (machAt x that Mach's top speed counts); a run's speed coasts down at coast m/s² on the ground, airCoast in the air. numbers my picks
+momentum: { machAt: 0.92, coast: 10, airCoast: 5 }
+# Neutral only. Decay time in seconds, interpolated by carried speed / walk speed. Savi's picks.
+release: { walk: 0.055, ground: 0.42, air: 0.68, blendFrom: 0.5, blendTo: 1.95, stop: 0.16 }
+dashEn: { base: 5, perSize: 1, classes: [2, 5, 7] }
+stagger: { perHp: 220, slowAtFull: 0.45, drain: 18, thrustDrain: 75, recoverAt: 60 }
+
+# Gate 1's coin weight (creator 2026-11-21): COIN KICK makes the mech incredibly heavy for a few seconds; the coin shot pushes back
+# against whatever is heavier (a bigger mech, or the ground close under you), and a max coin shot off the ground launches you into flight.
+# max coin = steelpush (creator 2026-11-21, Mistborn): dv = launchUp along -aim, heavy x heavyForce/heavyMul = half speed, quarter height; anchored on anything solid within anchorRange m (enemies, wrecks, objects, metal attacks; not unanchored tags), the push split by weight (kgToWeight: 1 unit ~ 60 kg); carryMs the stick only steers. heavy dmgMul 2.5. my picks. launchUp 19: height ~5/8 of the first 24 (creator 2026-11-21: "about half to 3/4"). all numbers my picks: heavy 3 s, x8 weight, coin shots x1.5 while heavy, heavy falls 3x and walks at 55%
+coinWeight: { heavyMs: 3000, heavyMul: 8, dmgMul: 2.5, meleeMul: 1.3, force: [500, 4000], pushScale: 16, pushMax: 24, groundNear: 4, launchUp: 19, heavyForce: 4, anchorRange: 30, carryMs: 2000, kgToWeight: 0.0167, shoveMax: 30, slugBack: 80, unanchored: [eshot, acid-pool, fx, stand, bay, pickup], heavyGrav: 3, heavySpeed: 0.55 }
+
+# size against size (creator 2026-11-22): enemy hits on a pilot land x (enemy height / frame eye)^pow, held to [min, max]. stomps already weigh by height cubed. my picks
+# a 4.4 m grunt: junkdog 1.5 m x1.35, ace 3.4 m x1.09, gate 6.4 m x0.88, djinn 7.4 m x0.83, emp 8.2 m x0.80
+sizeRatio: { pow: 0.35, min: 0.7, max: 1.35 }  # junkdog included: he takes extra because he is tiny (creator 2026-11-22)
+# crits (creator 2026-11-22): every frame's baseline; junkdog has its own ladder in frames.yml. my picks
+crit: { tiers: [ { name: CRIT, chance: 0.05, mul: 1.5, color: "#ffd04a" } ] }
+
+# ICE and DAZE (creator 2026-11-28: "ice has a slow effect and chance of full staggering(frozen stuck) struggling and rapidly moving and melee atttacks help break the cold stagger and any mez or daze from sound and/or force" / "mash moves and swing melee otherwise you hafta melee twice to get out"):
+# an ice hit chills (slow) and rolls freezeChance to lock you solid; a frost crit always freezes. Out: struggle points, a fresh move direction, jump or dodge = 1, a melee swing = 3; need 6, so melee alone is two swings.
+# a full stagger (the daze) breaks the same way. maxMs: the ice thaws on its own by then. numbers my picks
+ice: { slow: 0.6, slowMs: 2000, freezeChance: 0.25, maxMs: 4000, need: 6, movePts: 1, meleePts: 3, holdMs: 700, dazeChance: 0.2, dazeMs: 2500, stgCut: 35 } # holding L (thrust): 1 point every 0.7 s, so L alone frees you in ~4 s, about when the ice thaws anyway
+# DAZE (creator 2026-11-28: ice, daze and full stagger are three separate things): a blast or sonic hit has dazeChance to ring the cockpit for dazeMs, 35% move speed, broken out the same way as ice. FULL STAGGER is knocked down or grabbed: thrust drains it as before, and each hit you land on the thing that last hit you cuts the meter by stgCut (a kill counts 3). my picks
+
+# stride by size (creator 2026-12-08: "the bigger guys step slightly farther ... by size ratio"): walk speed x (eye / refEye)^pow, floor 1 (small frames keep their speed), capped. my picks: Gate 6.4 ~1.10x, Djinn 7.4 ~1.12x, EMP V 8.2 ~1.14x
+# 2026-12-08 creator: "a little more speed boost" for the big ones; ceiling: a boosted frame tops out at this speed multiplier, under the speedsters (real 1.5, hiker 1.55, junk 1.7, samurai 1.8). my picks: djinn 0.8→1.01, emp v 0.95→1.24, sun titan 0.85→1.09, knight 0.8→0.92
+stride: { refEye: 3.4, pow: 0.3, max: 1.35, ceiling: 1.3 }
+# flight ceiling over the floor last stood on (creator 2026-12-07: 28 m); JunkDog's SPACE MODE climbs higher so she can travel up to the SKS Arcadia and land on its deck (creator 2026-12-09: "bring traveling up to the ship, junkdog space mode"; the dock ship's deck stands ~42 m over its pad, 90 m Savi's pick)
+flight: { ceiling: 28, spaceCeiling: 90 }

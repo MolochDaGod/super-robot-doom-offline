@@ -1,0 +1,32 @@
+# THE PIT's WAR TABLE (creator 2026-11-18: "the player picks a fight and whether or not they participate ... two specific units or one unit versus a number of other units ... survival mode ... up to four factions onto the same map, yourself (SKS group) included").
+# Every number and the three non-SKS faction names are my picks.
+factions:
+  sks:    { name: "SKS", color: "#4ab0ff", corner: { x: 0, z: -34 } }
+  threat: { name: "T.h.R.E.A.T.", color: "#ff4a3a", corner: { x: 0, z: 34 } }
+  efsf:   { name: "EARTH FED", color: "#ffd04a", corner: { x: 34, z: 0 } }
+  rogue:  { name: "ROGUE", color: "#7dff6a", corner: { x: -34, z: 0 } }
+units: [grunt, trooper, reaper, crab, rex, bluejay, facewearer]   # rows of enemies.yml any faction can field
+maxTotal: 32           # creator 11-19: one cap for the whole field to hold the frame rate, any mix of kinds and sides under it (32 my pick)
+overMs: 9000           # the result banner holds this long, then the table opens again
+pilotHpMul: 1          # pilots keep their own HP in a battle; downed = out until the next battle
+survival:
+  foe: threat          # who comes at you
+  lives: 3             # shared reboots for the whole squad; the run ends when they're spent
+  breakMs: 5000        # breather between waves
+  first: 2             # mechs in wave 1
+  perWave: 1           # one more each wave
+  heavyFrom: 3         # crabtanks join from wave 3
+  rexFrom: 6           # an iron rex joins from wave 6
+  hpPerWave: 0.08      # +8% hull per wave
+# Savi: visiting junk crews in addition to Pluto's residents and SOS bait.
+raid:
+  name: PIRATES
+  label: PIRATE RAID
+  color: '#ff9843'
+  chance: 0.15
+  min: 2
+  max: 3
+  light: [grunt, reaper, crab]
+  junk: [grunt, reaper, mantis, crab, threat_striker, surplus_neptune, surplus_uranus, surplus_saturn, surplus_jupiter, surplus_mars, surplus_earth, surplus_moon]
+  captainChance: 0.35
+  captains: [rogue_gate1, rogue_junk, rogue_ace, rogue_aura, rogue_emp, rogue_moon, rogue_hiker]

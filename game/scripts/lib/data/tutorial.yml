@@ -1,0 +1,128 @@
+# The basic training file (creator 2026-11-24: "brothers in arms basic fire and maneuver tutorials, but the giant robot version"):
+# page art: p3 Hiker covers Gate 2 akimbo, p4 Aura Knight grips sword, p6 Gate 1 hovers w/ gatling (creator 2026-11-26)
+# find, fix, flank (whole cast painted, ace kept on the zaku stomp, creator 2026-11-25); intermediate maneuvers and expert tactics added (creator 2026-11-25);
+# find, fix, flank, finish, then stomp vs dodge, then the controller legend. Words are Savi's, the doctrine is the classic fire-and-maneuver one.
+pages:
+  - id: find
+    tag: "01 · FIND"
+    title: "KNOW WHERE THEY ARE FIRST"
+    img: /cdn/value.583d754eb56433c306b41a88c99d83faa0d8d701f42785c00f56309859a19880.png
+    lines:
+      - "jamming keeps fights at eyeball range. the radar scope only paints what's close: count the dots before you crest a ridge."
+      - "peek from cover, don't walk out into it. a 20 m robot standing in the open is the first thing every gun on the field sees."
+      - "lock-on brackets mark who you're on. pick the one that can hurt you most, not the closest."
+    keys: "LOOK: mouse / right stick · RADAR: top right"
+  - id: fix
+    tag: "02 · FIX"
+    title: "PIN THEM WITH FIRE"
+    img: /cdn/value.2ded56f65742bdd538324a2dcf2c95e696d86b0544e851dd44cea20cde4b859d.png
+    lines:
+      - "a steady stream staggers them. a staggered mech isn't aiming at you."
+      - "the unit with the most ammo holds the line: vulcans, gatlings, beam carbines. big shots are for finishing, not pinning."
+      - "never stop shooting and never stand still: fire, step to new cover, fire again."
+    keys: "FIRE: left click / RT · SWAP: Q E / X Y · SLOTS: 1-0 / d-pad"
+  - id: flank
+    tag: "03 · FLANK"
+    title: "NEVER CROSS THEIR FIRE. GO AROUND IT *OR UNDER* IT."
+    img: /cdn/value.e1444462c563138825f80136a5639185842c37a489943f3ab81aa61910c1c0d3.png
+    lines:
+      - "one holds them from the front while the other circles wide. a pinned mech turns its shield and guns toward the fire; its side is open."
+      - "move behind ice spires, wrecks and hulls. a fast frame flanks, a heavy one pins."
+      - "solo? pin a group, break contact, come back from a new angle before they turn."
+      - "*or under*: a drill frame burrows beneath the line of fire and comes up behind them. Gate 2's G burrows; a tunnel strike surfaces at their backs."
+    keys: "MOVE: WASD / left stick · JUMP: space / A"
+  - id: finish
+    tag: "04 · FINISH"
+    title: "CLOSE IN ONLY WHEN THEY'RE PINNED"
+    img: /cdn/value.6a830269f64b6d7d6b44f87c8694bfd5620928819d7b7f6f2c392ff1a46c6337.png
+    lines:
+      - "melee hits far harder than a gun, but walking at an unpinned enemy is how robots die."
+      - "close from the flank, swing, and get out. don't trade blows with something bigger than you."
+      - "super robots finish, real robots soften. let the heavy hitter take the kill."
+    keys: "MELEE: F or right click / RB · SPECIAL: G or middle click / B"
+  - id: stomp
+    tag: "05 · STOMP OR DODGE"
+    title: "STEP ON IT, OR GET OUT OF THE WAY"
+    img: /cdn/value.bfb26104f87b37f209817ea61835810284c17f57d098c6f302e071ac3fc9e588.png
+    lines:
+      - "STOMP when it's smaller than you: walk right through it. every stride rolls a stomp, near-certain on something tiny, and a stomp hits like a heavy melee."
+      - "STOMP when it's down or pinned: it can't side-step a foot. pounces count too."
+      - "DODGE when it's your size or bigger, when a beam is charging, or when shots come in a line: dodge the first, side-step the second."
+      - "dodges spend a moment you're not shooting. dodge, then pin again right away."
+    keys: "DODGE: shift / LT · GATE SPLIT: R / LB"
+  - id: strafe
+    tier: INTERMEDIATE
+    tag: "07 · STRAFING RUN"
+    title: "COME IN AT 45°. NEVER STRAIGHT AT THEM."
+    img: /cdn/value.484e60b803e6891391f02d1cacb53f66a4f9c5bbd4b1d4d9fff2877ed39cba23.png
+    lines:
+      - "run at a 45° angle to the enemy: you still close the distance, but their shots lead to where you were going."
+      - "fire as you pass, then peel off before you're in front of it. the run ends behind cover or behind them."
+      - "a slow heavy can't turn as fast as you run. circle it, stay off its nose, keep shooting the side."
+    keys: "MOVE: WASD / left stick · FIRE: left click / RT"
+  - id: split
+    tier: INTERMEDIATE
+    tag: "08 · SPLIT THROUGH"
+    title: "DODGE THROUGH THE VOLLEY, NOT AWAY"
+    img: /cdn/value.fcd4015f32a3d3f91a6861752c99ab14af506c03952b6005581eb65393fcbb3a.png
+    lines:
+      - "a dodge away leaves you in their sights. a dodge through puts you behind them while they're still aiming at the ghost."
+      - "gate robot: JET SPLIT breaks into three jets and reforms. use it to cross a beam, not to run."
+      - "samurai: keep running and AFTER IMAGE wakes up. past mach 1 a ghost eats a share of the hits."
+    keys: "DODGE: shift / LT · JET SPLIT: R / LB"
+  - id: dive
+    tier: INTERMEDIATE
+    tag: "09 · BOOM AND ZOOM"
+    title: "HIT FROM ABOVE, THEN DON'T BE THERE"
+    img: /cdn/value.433ec2bae1fa0513d57d0007467fedb5a5a6e50ca420533d07976a22d2014ccb.png
+    lines:
+      - "fliers: climb, dive on one target, swing, and climb back out before the others turn."
+      - "walkers: hop crate to crate. height breaks line of sight, and landing on something is a stomp."
+      - "hawk can COINPUSH off enemies: they're metal, so his coins shove against them like an anchor. push off one to whip around a corner faster than any thruster."
+      - "HEAVY: with the COIN SHOT out (slot 3), melee swings the TOMAHAWK and makes Gate 1 incredibly heavy for 3 seconds: slam down harder, coin shots hit x2.5, and the next push launches whatever you're anchored to."
+    keys: "JUMP / FLY: space / A · COIN SHOT: 3 / d-pad · HEAVY (TOMAHAWK SWING): F or right click / RB"
+  - id: toss
+    tier: INTERMEDIATE
+    tag: "10 · GRAPPLE AND TOSS"
+    title: "THE ENEMY IS A WEAPON TOO"
+    img: /cdn/value.62c1fc60d311e06d6357e68c2cf4cd94b1d3435268ec4c4d9c812bb4c06bd7d4.png
+    lines:
+      - "knight: empty hands grapple. hold one and throw it into the others: it hits all of them."
+      - "anything you knock flying is a shot: mechs slammed into each other both explode on impact, and each takes the hit."
+      - "a pack bunched in a doorway is one toss, one tornado or one tunnel from scattering."
+      - "break and reform: when the pack splits, pick off the one that strays, then regroup."
+    keys: "MELEE / GRAPPLE: F or right click / RB"
+  - id: priority
+    tier: EXPERT
+    tag: "11 · TARGET PRIORITY"
+    title: "KILL WHAT KILLS YOU. LEAVE THE TANK."
+    img: /cdn/value.271543d95fe6061f7dd6159b60e52d7a05e3ed181a0721d0300fd200baa797ac.png
+    lines:
+      - "snipers and healers first, the shield wall last. a tank you ignore does nothing; a sniper you ignore ends the run."
+      - "read WEAK and RESIST on the hit numbers. swap to the weapon type that lands WEAK."
+      - "never fire your EN to zero. keep one dodge's worth back, always."
+    keys: "SWAP: Q E / X Y · SLOTS: 1-0 / d-pad"
+  - id: crossfire
+    tier: EXPERT
+    tag: "12 · CROSSFIRE BAIT"
+    title: "MAKE THEM SHOOT EACH OTHER"
+    img: /cdn/value.0ff453dba03bccd1b43bdcb78446a274c9188dcd33fae71bb94aea2ee8c04b03.png
+    lines:
+      - "stand between two enemies, then step out the moment they fire. their shots keep going."
+      - "staggered? thrust out of it before the next hit lands. a stagger you wait out is a combo you eat."
+      - "three factions on a field means three sides. let THREAT and the locals trade blows, then clean up."
+    keys: "DODGE: shift / LT · JUMP: space / A"
+  - id: ace
+    tier: EXPERT
+    tag: "13 · ACE DUEL"
+    title: "ONE ON ONE. EVERYTHING YOU KNOW."
+    img: /cdn/value.332a2573a6c3462b969126fae4c3ef735bc1f1ca999903f034ff53a95616bde4.png   # Neptunian LEGATE commander: indigo and sea-green, Pisces glyph, shell shield, no rainbow (creator #96820)
+    lines:
+      - "commanders come as a LEGATE squad, each boxy commander painted its own rank colour: the redder, the weaker; violet and rose are the deadliest. named aces strafe, split and dodge like you do: don't trade shots in a straight line."
+      - "bait its dodge with a cheap shot, then land the big one where it lands."
+      - "no-hit is the goal: clear a whole room without taking a hit and you've graduated."
+    keys: "ALL CONTROLS · see the next page"
+  - id: pad
+    tag: "06 · CONTROLS"
+    title: "THE CONTROLLER"
+    pad: true

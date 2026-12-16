@@ -1,0 +1,17 @@
+{
+  "name": "super-robot-doom-offline",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Super Robot DOOM by @beetlebirdman, as a standalone Windows app that plays fully offline",
+  "type": "module",
+  "scripts": {
+    "dev": "bun server/server.js --no-window",
+    "start": "bun server/server.js",
+    "prep": "bun tools/prep.js",
+    "build": "bun tools/build-exe.js"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "three": "0.185.1"
+  }
+}

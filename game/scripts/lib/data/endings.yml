@@ -1,0 +1,118 @@
+# Pilot endings after the Arcade credits (creator #87xxx, 2026-11-25): each pilot goes home, then turns
+# right around for the SKS Arcadia's rendezvous with the newly completed Cerebrastar, 2 days to 2 weeks later.
+# The homes, scenes and day counts are Savi's drafts, not the creator's canon: change any line freely.
+# key: frame, or frame:mode for the Gate Robot's three pilots
+gate:1:
+  name: AZUA WROBAJ · COIN SHOT
+  home: the laundromat, Earth
+  lines:
+    - "Azua turns the sign to OPEN. \"I was away. Yes.\" Nobody believes where he's been."
+    - he spends four days folding other people's shirts, and one night hovering over the dryers on a single coin, just to see if he still could.
+  days: 4
+  leave: "he flips the sign back to CLOSED and closes his hand around the red, gold-rimmed coin, the focal point of his power, and takes it with him. \"Just another part of the adventure. Yay-ss.\""
+gate:2:
+  name: CHIRICO VARTHALON
+  home: the mountain forests of his clan
+  lines:
+    - Chirico climbs back to the high shrine in his mountain plate and sets both swords on the stone.
+    - he restrings his bow, sleeps under real trees, and says almost nothing for nine days.
+  days: 9
+  leave: on the tenth morning he hears the Arcadia's horn in the wind and is already walking.
+gate:3:
+  name: POSHMENT TELL
+  home: his workshop under the hill
+  lines:
+    - Poshment hangs the halberd on the workshop wall and polishes his plate until it shines teal.
+    - he fixes every neighbour's clock in the burrow, twice, out of sheer restlessness.
+  days: 6
+  leave: on day six he packs the bow, a crate of arrows and a very large lunch.
+beetle:
+  name: BEETLEBIRDMAN
+  home: the garden at home
+  lines:
+    - BeetleBirdMan walks home through the garden and every ladybug in it lands on his carapace.
+    - he hangs the bell by the door and sleeps through a whole weekend.
+  days: 2
+  leave: on day two the bell rings on its own. he grabs the hood and the sword and goes.
+junk:
+  name: KAJUNE MIZUKI · 水木華寿音
+  home: her family's house in Iga, Japan
+  lines:
+    - Kajune comes home to Iga, and her family pretends they weren't watching the news every night.
+    - she rides the old horses at dawn and sleeps in her own futon for the first time in months.
+  days: 11
+  leave: on day eleven she slips out before breakfast, the way her family taught her.
+real:
+  name: SKS TROOPER
+  home: barracks leave, mom's place
+  lines:
+    - the trooper takes leave and sits at the kitchen table while mom makes too much food.
+    - nobody back home knows the name, but the helmet goes on the shelf like a trophy.
+  days: 14
+  leave: on the last day of leave the trooper signs back on without being asked.
+aura:
+  name: AURA KNIGHT PILOT
+  home: the knight's hall
+  lines:
+    - the Aura Knight's pilot kneels in the hall and lays the sword and shield down at last.
+    - for a week the aura wings rest, folded, and the pilot learns to sleep without armour.
+  days: 7
+  leave: on day seven the wings open by themselves, catching a light only the pilot can see.
+djinn:
+  name: MASS
+  home: a small apartment, nowhere special
+  lines:
+    - Mass hangs the black kevlar on a chair and orders takeout like a normal guy.
+    - he cleans the uzi twice a day. he doesn't really know why.
+  days: 3
+  leave: on day three the Stardust Djinn's eyes light up in the hangar, and so do his.
+sun:
+  name: LUTE WOLF XIII
+  home: the Wolf estate
+  lines:
+    - Lute Wolf XIII throws a party at the estate, pink blazer, red tie, the whole thing.
+    - the Sun Titan sits in the garden like a statue, and the guests take photos with it.
+    - then a tanned man in a loud shirt walks up the drive with a suitcase and a sunburn. GUITAR HAREM, the Titan's real pilot, back from vacation. (creator 2026-11-26)
+    - Lute "borrowed" the mech while Harem was on the beach. Harem looks at the dents, looks at Lute, and laughs until he has to sit down.
+  days: 5
+  leave: on day five Harem tosses him the keys. "you saved the solar system in it. keep it warm for me." Lute calls the Titan down.
+emp:
+  name: EMP V CREW
+  home: five homes, one team
+  lines:
+    - "the five scatter: the two athletes to their training fields, the ninja girl to her village, the big guy to his family's table, the tiny genius to the lab."
+    - they text each other every night anyway.
+  days: 8
+  leave: on day eight the genius sends one word, COMBINE, and all five answer inside a minute.
+mimi:
+  name: MIMI CARR
+  home: the scrapyard nest
+  lines:
+    - Mimi drags the mech home and spends a week taking it apart and putting it back together, chattering the whole time.
+    - nobody understands a word, but the wrench work is perfect.
+  days: 12
+  leave: on day twelve the hatch slams shut and the fans unfold.
+hiker: # (creator 2026-11-26); lines Savi's draft
+  name: HIKER ATLANTA
+  home: "Neptune, the sheriff's office"
+  lines:
+    - Hiker Atlanta pins the white star back on his coat and sits down in the cold little office on Neptune.
+    - "he types it all up for the judge: a sworn affidavit, every page of what T.h.R.E.A.T. was really up to, and a warrant for the executives who signed off on it."
+    - "then the rest of the stack: a request for a joint task force, extradition notices for every planet they ran to, asset freezes, a bulletin to every marshal and patrol in the system. he sends it to every agency that'll read it."
+    - somewhere in a boardroom, a phone starts ringing.
+    - "but first he squeezes in a little vacation on Earth, since he lives on Neptune and never gets to: a beach chair, a cold drink, his hat over his eyes." # (creator 2026-11-26)
+  days: 6
+  leave: on day six he tips his hat to the empty office, locks the door, and lights the verniers.
+rendezvous:
+  - between the Earth and the Moon, the SKS Arcadia meets the newly completed Cerebrastar.
+  - one by one, the pilots come back. nobody asked them to.
+  - the calls for help from other stars are still coming in. the Cerebrastar turns toward them.
+solara: # (creator 2026-12-03); lines Savi's draft
+  name: SOLARA NUIT
+  home: "the Moon, the elven shrine of Selene"
+  lines:
+    - Solara Nuit sets her mech down in the shrine courtyard on the Moon, and it kneels the way she does.
+    - she carries the little moonstone shrine back up the steps and lights it again, for everyone who didn't make it home.
+    - "the elders ask what she saw out there. she says: \"the Moon's light reaches farther than we thought.\""
+  days: 8
+  leave: on the eighth night the moon sparkles gather on her bow, and she flies up to meet the Arcadia.

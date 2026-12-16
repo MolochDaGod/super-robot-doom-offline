@@ -1,0 +1,91 @@
+# spawn-scene v2 yaml x0z0
+mh_center_light:
+  feetPosition: {x: 0, y: 14, z: 0}
+  id: mh_center_light
+  light: {color: "#fff1dc", distance: 60, intensity: 24, kind: point}
+mh_corner_0:
+  children: [{feetPosition: {x: 0, y: 3, z: 0}, id: lamp, light: {color: "#e07b39", distance: 30, intensity: 8, kind: point}}]
+  feetPosition: {x: -17, y: 0, z: -17}
+  id: mh_corner_0
+  material: {color: "#c8963e", metalness: 0.8, roughness: 0.35}
+  physics: static
+  primitive: {height: 20, kind: cylinder, radius: 0.6}
+mh_corner_1:
+  children: [{feetPosition: {x: 0, y: 3, z: 0}, id: lamp, light: {color: "#e07b39", distance: 30, intensity: 8, kind: point}}]
+  feetPosition: {x: 17, y: 0, z: -17}
+  id: mh_corner_1
+  material: {color: "#c8963e", metalness: 0.8, roughness: 0.35}
+  physics: static
+  primitive: {height: 20, kind: cylinder, radius: 0.6}
+mh_corner_2:
+  children: [{feetPosition: {x: 0, y: 3, z: 0}, id: lamp, light: {color: "#e07b39", distance: 30, intensity: 8, kind: point}}]
+  feetPosition: {x: -17, y: 0, z: 17}
+  id: mh_corner_2
+  material: {color: "#c8963e", metalness: 0.8, roughness: 0.35}
+  physics: static
+  primitive: {height: 20, kind: cylinder, radius: 0.6}
+mh_corner_3:
+  children: [{feetPosition: {x: 0, y: 3, z: 0}, id: lamp, light: {color: "#e07b39", distance: 30, intensity: 8, kind: point}}]
+  feetPosition: {x: 17, y: 0, z: 17}
+  id: mh_corner_3
+  material: {color: "#c8963e", metalness: 0.8, roughness: 0.35}
+  physics: static
+  primitive: {height: 20, kind: cylinder, radius: 0.6}
+mh_fill:
+  feetPosition: {x: 0, y: 10, z: 0}
+  id: mh_fill
+  light: {color: "#f6dcb0", intensity: 1.2, kind: hemisphere}
+mh_floor:
+  feetPosition: {x: 0, y: -1, z: 0}
+  id: mh_floor
+  material: {color: "#2b1b3d", metalness: 0.2, roughness: 0.6}
+  physics: static
+  primitive: {depth: 60, height: 1, kind: box, width: 60}
+mh_home_pad:
+  children: [{behavior: scripts/mirror-pad.js, feetPosition: {x: 0, y: 0.3, z: 0}, id: zone, physics: {body: static, trigger: true}, primitive: {height: 3, kind: cylinder, radius: 2.2}, visible: false}, {feetPosition: {x: 0, y: 0.06, z: 0}, id: ring, material: {color: "#f6c177", emissive: "#f6c177", emissiveIntensity: 3}, primitive: {innerRadius: 2, kind: ring, outerRadius: 2.4}, rotation: {pitch: -90}}, {feetPosition: {x: 0, y: 5.5, z: 0}, id: sign, vector: "<svg viewBox='0 0 240 70' width='6m' billboard='yaw'><rect x='2' y='2' width='236' height='66' rx='6' fill='#0c1220' stroke='#f6c177' stroke-width='3'/><text x='120' y='32' text-anchor='middle' font-family='display' font-size='24' fill='#f6c177'>BACK</text><text x='120' y='56' text-anchor='middle' font-family='sans-serif' font-size='14' fill='#ffe9c0'>step on the pad</text></svg>"}]
+  feetPosition: {x: 0, y: 0, z: 12}
+  id: mh_home_pad
+mh_mirror_east:
+  children: [{feetPosition: {x: 0, y: 8.5, z: 0.27}, id: glass, material: {color: "#0b0e12", view: {camera: mirror}}, primitive: {height: 15.6, kind: plane, width: 35}}, {feetPosition: {x: 0, y: 16.2, z: 2}, id: lamp, light: {color: "#f6c177", distance: 34, intensity: 6, kind: point}}]
+  feetPosition: {x: 18, y: 0.6, z: 0}
+  id: mh_mirror_east
+  material: {color: "#c8963e", metalness: 0.8, roughness: 0.35}
+  physics: static
+  primitive: {depth: 0.5, height: 17, kind: box, width: 37}
+  rotation: {yaw: -90}
+mh_mirror_north:
+  children: [{feetPosition: {x: 0, y: 8.5, z: 0.27}, id: glass, material: {color: "#0b0e12", view: {camera: mirror}}, primitive: {height: 15.6, kind: plane, width: 35}}, {feetPosition: {x: 0, y: 16.2, z: 2}, id: lamp, light: {color: "#f6c177", distance: 34, intensity: 6, kind: point}}]
+  feetPosition: {x: 0, y: 0.6, z: -18}
+  id: mh_mirror_north
+  material: {color: "#c8963e", metalness: 0.8, roughness: 0.35}
+  physics: static
+  primitive: {depth: 0.5, height: 17, kind: box, width: 37}
+  rotation: {yaw: 0}
+mh_mirror_south:
+  children: [{feetPosition: {x: 0, y: 8.5, z: 0.27}, id: glass, material: {color: "#0b0e12", view: {camera: mirror}}, primitive: {height: 15.6, kind: plane, width: 35}}, {feetPosition: {x: 0, y: 16.2, z: 2}, id: lamp, light: {color: "#f6c177", distance: 34, intensity: 6, kind: point}}]
+  feetPosition: {x: 0, y: 0.6, z: 18}
+  id: mh_mirror_south
+  material: {color: "#c8963e", metalness: 0.8, roughness: 0.35}
+  physics: static
+  primitive: {depth: 0.5, height: 17, kind: box, width: 37}
+  rotation: {yaw: 180}
+mh_mirror_top:
+  children: [{feetPosition: {x: 0, y: -0.02, z: 0}, id: glass, material: {color: "#0b0e12", view: {camera: mirror}}, primitive: {height: 35, kind: plane, width: 35}, rotation: {pitch: 90}}]
+  feetPosition: {x: 0, y: 20, z: 0}
+  id: mh_mirror_top
+  material: {color: "#c8963e", metalness: 0.8, roughness: 0.35}
+  primitive: {depth: 37, height: 0.5, kind: box, width: 37}
+mh_mirror_west:
+  children: [{feetPosition: {x: 0, y: 8.5, z: 0.27}, id: glass, material: {color: "#0b0e12", view: {camera: mirror}}, primitive: {height: 15.6, kind: plane, width: 35}}, {feetPosition: {x: 0, y: 16.2, z: 2}, id: lamp, light: {color: "#f6c177", distance: 34, intensity: 6, kind: point}}]
+  feetPosition: {x: -18, y: 0.6, z: 0}
+  id: mh_mirror_west
+  material: {color: "#c8963e", metalness: 0.8, roughness: 0.35}
+  physics: static
+  primitive: {depth: 0.5, height: 17, kind: box, width: 37}
+  rotation: {yaw: 90}
+mh_rug:
+  feetPosition: {x: 0, y: 0.02, z: 0}
+  id: mh_rug
+  material: {color: "#1f3a93", roughness: 0.9}
+  primitive: {innerRadius: 5.2, kind: ring, outerRadius: 6}
+  rotation: {pitch: -90}

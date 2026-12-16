@@ -1,0 +1,12 @@
+# VS ARENA: pilot against pilot (creator 2026-11-18: "set up an arena mode that allows vs battling, use your best judgement"). Every number my pick.
+killsToWin: 10        # first pilot to 10 shoot-downs takes the round
+damageMul: 0.3        # a mech's weapons were tuned against T.h.R.E.A.T. armour; on another pilot they hit for 30%, so a fight lasts a few exchanges
+resetMs: 9000         # the winner's banner holds this long, then scores clear and a new round starts
+sparring: [trooper, crab]   # a lone pilot spars these until a rival lands; they leave the moment a second pilot arrives
+spawns:               # pads around the bowl, picked at random on every reboot
+  - { x: 0, z: -40 }
+  - { x: 0, z: 40 }
+  - { x: -40, z: 0 }
+  - { x: 40, z: 0 }
+  - { x: 28, z: 28 }
+  - { x: -28, z: -28 }

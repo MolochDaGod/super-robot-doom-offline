@@ -1,0 +1,23 @@
+# THE PIT: the VS arena. Pilots fight each other here; no waves (places/arena/sim.js referees).
+atmosphere:
+  clouds: { altitude: 500, density: 0.5, enabled: true, opacity: 0.8, thickness: 600, color: "#4a5aa0", speed: 6 }
+  fog: { far: 420, kind: linear, near: 90, color: "#3d4f94" }
+  look: { script: scripts/look-default.js }
+  moon: { intensity: 3 }
+  sky: { kind: realistic, model: hosek }
+  stars: { density: 0.9, enabled: true, milkyWay: 0.9 }
+  timeOfDay: 18.1
+  wind: { direction: 200, speed: 12 }
+defaultSpawnPoint: { x: 0, y: { terrain: 0 }, z: -40 }
+gravity: { x: 0, y: -24, z: 0 }
+mode: 3d
+terrain:
+  generator: scripts/arena-terrain.js
+  kind: heightmap
+  material: { kind: scripted, script: scripts/mat-icefield.js }
+  seed: 7
+  materials:
+    - {albedo: cdn/texture-terrain-sand-realistic-albedo.png, id: grass, pbr: true, tint: oklch(0.66 0.07 250)}
+    - {albedo: cdn/texture-terrain-gravel-realistic-albedo.png, id: gravel, pbr: true, tint: oklch(0.6 0.05 240)}
+    - {albedo: cdn/texture-terrain-rock-realistic-albedo.png, id: rock, pbr: true, tint: oklch(0.5 0.04 270)}
+    - {albedo: cdn/texture-terrain-snow-realistic-albedo.png, id: ice, pbr: true, tint: oklch(0.84 0.06 230), textureScale: 3}

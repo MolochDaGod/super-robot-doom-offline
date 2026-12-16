@@ -1,0 +1,14 @@
+# THE MIRROR HALL (creator 2026-12-03): "five mirrors, the first four are each side of a reflection of you and the last one is your own mech from the top".
+# Creator-only: reached from the [ CREATOR ] bracket's SFX row; the gold pad takes you back where you came from (scripts/mirror-pad.js).
+atmosphere:
+  sky: { kind: realistic, model: hosek }
+  stars: { density: 0.9, enabled: true, milkyWay: 0.9 }
+  timeOfDay: 21
+  fog: { far: 400, kind: linear, near: 120, color: "#1b1630" }
+  look: { script: scripts/look-default.js }
+defaultSpawnPoint: { x: 0, y: 0.2, z: 0 }
+defaultSpawnRotation: { yaw: 0 }
+gravity: { x: 0, y: -24, z: 0 }
+mode: 3d
+terrain:
+  kind: "off"

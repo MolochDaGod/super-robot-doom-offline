@@ -1,0 +1,182 @@
+# THE SIZE & SPEED CHART (creator 2026-12-08: "look at the sizes in the actual differences, share a chart ... a final pass of that chart for me to fix
+# and then put into gallery and field manual"). This file IS the chart: the gallery card and the field manual page draw from these rows.
+# Fix any number or write a note, then tell Savi: she makes the mechs match and redraws the card. Editing here alone changes the chart, not the mechs.
+# height_m: eye x 2.44 (Gate Robot 15.6 m at eye 6.4). walk_ms: walk speed on foot, size boost included. mach_max: the held run's top Mach.
+# size: SMALL under 2 m eye, REAL under 5, MEDIUM under 7, SUPER above (player.yml dashEn classes).
+rows:
+- name: GATOROBO · LION
+  frame: gato
+  mode: 1
+  height_m: 2.45
+  eye: 0.99
+  size: SMALL
+  walk_ms: 15.3
+  base_speed: 1.7
+  size_boost: 1
+  mach_max: 5
+  note: ''
+- name: GATOROBO · SABERTOOTH
+  frame: gato
+  mode: 2
+  height_m: 9.0
+  eye: 3.65
+  size: MEDIUM
+  walk_ms: 8.1
+  base_speed: 0.9
+  size_boost: 1
+  mach_max: 5
+  note: ''
+- name: JUNKDOG
+  frame: junk
+  mode: 1
+  height_m: 3.7
+  eye: 1.5
+  size: SMALL
+  walk_ms: 15.3
+  base_speed: 1.7
+  size_boost: 1
+  mach_max: 4
+  note: ''
+- name: BEETLEBIRDMAN
+  frame: beetle
+  mode: 1
+  height_m: 2.45
+  eye: 0.99
+  size: SMALL
+  walk_ms: 13.5
+  base_speed: 1.5
+  size_boost: 1
+  mach_max: 4
+  note: ''
+- name: GATOROBO · TIGER
+  frame: gato
+  mode: 3
+  height_m: 5.75
+  eye: 2.32
+  size: SMALL
+  walk_ms: 10.8
+  base_speed: 1.2
+  size_boost: 1
+  mach_max: 5
+  note: ''
+- name: SELENE CUSTOM
+  frame: solara
+  mode: 1
+  height_m: 8.3
+  eye: 3.4
+  size: REAL
+  walk_ms: 12.2
+  base_speed: 1.35
+  size_boost: 1
+  mach_max: 3
+  note: ''
+- name: STAR KNIGHT SECURITY ACE
+  frame: real
+  mode: 1
+  height_m: 8.3
+  eye: 3.4
+  size: REAL
+  walk_ms: 13.5
+  base_speed: 1.5
+  size_boost: 1
+  mach_max: 5
+  note: ''
+- name: GATE ROBOT · KNIGHT
+  frame: gate
+  mode: 3
+  height_m: 13.2
+  eye: 5.4
+  size: MEDIUM
+  walk_ms: 8.3
+  base_speed: 0.8
+  size_boost: 1.15
+  mach_max: 2
+  note: ''
+- name: AURA KNIGHT
+  frame: aura
+  mode: 1
+  height_m: 14.6
+  eye: 6.0
+  size: MEDIUM
+  walk_ms: 11.7
+  base_speed: 1.3
+  size_boost: 1
+  mach_max: 3
+  note: ''
+- name: MIMI MECH
+  frame: mimi
+  mode: 1
+  height_m: 14.6
+  eye: 6.0
+  size: MEDIUM
+  walk_ms: 11.7
+  base_speed: 1.15
+  size_boost: 1.13
+  mach_max: 3
+  note: ''
+- name: SUPPRESSING FIRE
+  frame: hiker
+  mode: 1
+  height_m: 15.1
+  eye: 6.2
+  size: MEDIUM
+  walk_ms: 14.0
+  base_speed: 1.55
+  size_boost: 1
+  mach_max: 3
+  note: ''
+- name: GATE ROBOT · HAWK
+  frame: gate
+  mode: 1
+  height_m: 15.6
+  eye: 6.4
+  size: MEDIUM
+  walk_ms: 11.7
+  base_speed: 1.15
+  size_boost: 1.13
+  mach_max: 2
+  note: ''
+- name: GATE ROBOT · SAMURAI
+  frame: gate
+  mode: 2
+  height_m: 15.6
+  eye: 6.4
+  size: MEDIUM
+  walk_ms: 16.2
+  base_speed: 1.8
+  size_boost: 1
+  mach_max: 5
+  note: ''
+- name: STARDUST DJINN
+  frame: djinn
+  mode: 1
+  height_m: 18.0
+  eye: 7.4
+  size: SUPER
+  walk_ms: 9.1
+  base_speed: 0.8
+  size_boost: 1.26
+  mach_max: 2
+  note: ''
+- name: SUN TITAN
+  frame: sun
+  mode: 1
+  height_m: 19.0
+  eye: 7.8
+  size: SUPER
+  walk_ms: 9.8
+  base_speed: 0.85
+  size_boost: 1.28
+  mach_max: 2
+  note: ''
+- name: EMP V
+  frame: emp
+  mode: 1
+  height_m: 20.0
+  eye: 8.2
+  size: SUPER
+  walk_ms: 11.1
+  base_speed: 0.95
+  size_boost: 1.3
+  mach_max: 2
+  note: ''

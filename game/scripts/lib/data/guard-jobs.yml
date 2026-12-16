@@ -1,0 +1,330 @@
+army_moon:
+  role: hunter
+  use: Herd intruders off lunar crossings with pale blue arrows.
+  watch: A still bow means a shot in 1 s.
+  detail: The Huntress circles at 24 m and can send a Crescent Bow shot twice that far.
+minion_moon_selene:
+  role: escort
+  use: Keep watch beyond the edge of Selene’s sleep field.
+  watch: The bow outranges sleep by 26 m.
+  detail: A single arrow can reach a pilot leaving the 22 m dream zone.
+minion_moon_artemis:
+  role: marksman
+  use: Pick out the mech that slips between Artemis’s five arrows.
+  watch: One slower arrow follows its own clock.
+  detail: Her Crescent Bow fires one 65 m/s bolt against the hunt’s 110 m/s spread.
+minion_moon_thoth:
+  role: pinner
+  use: Press a pilot struggling against the pull of Five Nights.
+  watch: The bow works inside the 26 m tide.
+  detail: Her usual 24 m standoff puts a drawn bow just inside Thoth’s tidal reach.
+minion_moon_hecate:
+  role: controller
+  use: Contest the crossroads beyond Hecate’s torchlight.
+  watch: Amber sparks gather before the blue shot.
+  detail: The Huntress halts her sidestep to draw one arrow down an open path.
+minion_moon_sin:
+  role: hunter
+  use: Shepherd strays back toward Sin’s falling crescent.
+  watch: The barge reaches farther than the bow.
+  detail: A 6 m/s advance lets her close the gap between Sin’s 60 m strike and her 48 m bow.
+minion_moon_chandra:
+  role: finisher
+  use: Collect damaged frames caught dreaming near Chandra.
+  watch: Sleep leaves time for a full draw.
+  detail: A clean Crescent Bow hit costs 380 hull before armor.
+minion_moon_ishtar:
+  role: support
+  use: Add an eighth threat to Ishtar’s Seven Mirrors.
+  watch: The arrow is faster than the mirrors.
+  detail: Her arrow and each mirror rate 380 damage, but the bow fires independently.
+minion_moon_ea:
+  role: marksman
+  use: Catch pilots slowed by Ea’s Tablet of the Deep.
+  watch: No lock line on the lunar bow.
+  detail: This escort uses a 48 m Crescent Bow instead of the sea guard’s harpoon.
+army_mercury:
+  role: interceptor
+  use: Run down intruders along Mercury’s courier routes.
+  watch: The wand stops moving to charge.
+  detail: At 9 m/s the light frame can bring its Caduceus Wand into 36 m range quickly.
+minion_mercury_hermes:
+  role: escort
+  use: Keep the road open behind Hermes’s Winged Sandals.
+  watch: The courier closes beyond 18 m.
+  detail: Its wand can cover most of the road crossed by Hermes in one dash.
+minion_mercury_thoth:
+  role: pinner
+  use: Keep tapping the hull while Thoth’s voice holds a mech still.
+  watch: The cyan bolt needs a clear path.
+  detail: An 800 ms wand cooldown makes repeated shots possible during a long hold.
+minion_mercury_nabu:
+  role: support
+  use: Chip a hull down to the verdict on Nabu’s tablet.
+  watch: Even 260 damage can tip the verdict.
+  detail: The wand deals flat base damage while Nabu punishes low hull.
+minion_mercury_odin:
+  role: raider
+  use: Harass nearby pilots under the long reach of Gungnir.
+  watch: Wand bolts fly straight, unlike Gungnir.
+  detail: The courier weaves at medium range and pauses to cast a 75 m/s bolt.
+minion_mercury_anubis:
+  role: hunter
+  use: Chase a wounded mech fleeing the weighing of the heart.
+  watch: A retreating courier can still cast.
+  detail: It backs off inside 11 m without trading the wand for a melee strike.
+minion_mercury_hanuman:
+  role: interceptor
+  use: Race to cover the landing of Hanuman’s Ocean Leap.
+  watch: Amber glow interrupts the sprint.
+  detail: A 2,000 HP courier relies on speed to bring its cyan shots to the landing site.
+army_venus:
+  role: duelist
+  use: Defend the garden paths in close combat.
+  watch: The red glow still creeps forward.
+  detail: The Rose Warden closes at 5 m/s for a 650 damage slash.
+minion_venus_aphrodite:
+  role: finisher
+  use: Cut down frames held by Aphrodite’s charm.
+  watch: Charm can outlast the 1.2 s windup.
+  detail: Her guard must still cross the gap to land a 4.5 m strike.
+minion_venus_ishtar:
+  role: breaker
+  use: Widen the breach left by the Bull of Heaven.
+  watch: A red pulse precedes the lunge.
+  detail: The Venus escort commits to melee where Ishtar’s lunar escort would draw a bow.
+minion_venus_hathor:
+  role: escort
+  use: Keep brawlers off Hathor during the sistrum song.
+  watch: Servo growl means a slash is coming.
+  detail: The guard brings a 650 damage close strike to a court that can fight at range.
+minion_venus_freya:
+  role: duelist
+  use: Wear down a challenger for Freya’s Chooser of the Slain.
+  watch: A guarded slash can stagger the guard.
+  detail: A 3,200 HP frame can trade several light hits while it closes to swing.
+minion_venus_lakshmi:
+  role: interceptor
+  use: Meet pilots who rush through Lakshmi’s rain of gold.
+  watch: Watch for red among the gold coins.
+  detail: The escort advances directly for a slash rather than adding to the coin spread.
+army_sun:
+  role: tank
+  use: Hold the solar legion’s line against a rush.
+  watch: Its swing reaches 4.5 m before hull size.
+  detail: A 3,600 HP hull carries a 700 damage strike into the breach.
+minion_sun_helios:
+  role: escort
+  use: Clear the chariot’s path of close challengers.
+  watch: Look for red beneath the golden ray.
+  detail: The legionary slows to a crawl while winding up its melee blow.
+minion_sun_apollo:
+  role: interceptor
+  use: Meet a pilot who slips inside Apollo’s seven arrows.
+  watch: A rising growl signals a 700 point hit.
+  detail: The guard advances into the space beneath the spread with a 4.5 m slash.
+minion_sun_healing and song:
+  role: escort
+  use: Stand between the solar choir and incoming brawlers.
+  watch: The song guard strikes, not heals.
+  detail: Despite its title this legionary carries a standard 700 damage melee attack.
+minion_sun_ra:
+  role: tank
+  use: Absorb a rush while the Eye of Ra bears down.
+  watch: The guard needs contact, the Eye doesn’t.
+  detail: A 3,600 HP legionary can keep advancing under light fire until it reaches melee.
+minion_sun_shamash:
+  role: breaker
+  use: Drive a rival’s hull into range of the Saw of Judgment.
+  watch: A missed slash halves the cooldown.
+  detail: The legionary can start another windup quickly if its first swing falls short.
+minion_sun_surya:
+  role: duelist
+  use: Contest the ground inside Surya’s fan of rays.
+  watch: The red charge lasts 1.2 s.
+  detail: The legionary keeps edging closer through the windup of its 700 damage blow.
+minion_sun_mithras:
+  role: escort
+  use: Stand oath guard at Mithras’s side in a close fight.
+  watch: The slash needs an open path.
+  detail: This guard closes at 4.5 m/s and lunges on release.
+army_mars:
+  role: breaker
+  use: Break a deadlock at the red dust farms with heavy blows.
+  watch: A hoplite can strike from 5 m.
+  detail: The surplus frame puts 850 base damage behind each swing.
+minion_mars_ares:
+  role: raider
+  use: Drive through the opening made by Ares’s War Cry.
+  watch: The slower second rush is the hoplite.
+  detail: A steady 5 m/s advance follows the charge with a short melee lunge.
+minion_mars_tyr:
+  role: duelist
+  use: Take the close duel inside Tyr’s lunge minimum.
+  watch: The hoplite can swing at point blank.
+  detail: Its 5 m strike covers the gap below the god’s 6 m charge threshold.
+minion_mars_nergal:
+  role: finisher
+  use: Run down mechs slowed by Plague Noon.
+  watch: The slow outlasts the red windup.
+  detail: The hoplite needs only 1.2 s to wind up an 850 damage slash.
+minion_mars_horus:
+  role: interceptor
+  use: Challenge mechs gathering at the foot of Falcon Dive.
+  watch: The ground guard can still reach 5 m.
+  detail: This 4,000 HP escort walks into striking range rather than diving like Horus.
+minion_mars_sekhmet:
+  role: hunter
+  use: Pursue survivors of the lioness’s rampage.
+  watch: A whiff means only half the usual wait.
+  detail: A short one second base cooldown lets the hoplite recover quickly between blows.
+minion_mars_kartikeya:
+  role: tank
+  use: Keep a charging rival off the general’s six spears.
+  watch: Sparks draw inward before the slash.
+  detail: The general’s bodyguard pairs a 4,000 HP hull with a 5 m melee reach.
+minion_mars_thor:
+  role: breaker
+  use: Hammer a trapped frame inside Thor’s Fault Ring.
+  watch: The hoplite’s reach is 5 m, not 18.
+  detail: The Anvil Hoplite trades the Jovian escort’s lightning for an 850 damage swing.
+army_jupiter:
+  role: bombardment
+  use: Rain heavy lightning on the approaches to the storm court.
+  watch: The javelin reaches 55 m.
+  detail: A Lightning Javelin delivers 520 base damage at 85 m/s.
+minion_jupiter_zeus:
+  role: bombardment
+  use: Keep lightning falling between strikes of Keraunos.
+  watch: Amber charge means a traveling bolt.
+  detail: The guard throws straight at a mech rather than calling a strike from above.
+minion_jupiter_marduk:
+  role: pinner
+  use: Keep a captive under fire in the Net of Four Winds.
+  watch: The net pulls into javelin range.
+  detail: The guard prefers 22 m, just short of the net’s 24 m radius.
+minion_jupiter_amun:
+  role: escort
+  use: Cover the hidden king’s charge across open ground.
+  watch: The javelin outranges the ram by 10 m.
+  detail: A 55 m throw lets the guard contribute before Amun can charge.
+minion_jupiter_thor:
+  role: bombardment
+  use: Extend Mjolnir’s storm with heavy throws.
+  watch: A violet bolt can follow the storm.
+  detail: Thor’s Jovian guard throws 520 damage javelins instead of closing like the Anvil Hoplite.
+minion_jupiter_indra:
+  role: marksman
+  use: Catch a pilot dodging out of Vajra’s impact circle.
+  watch: The throw comes after a 1 s pause.
+  detail: A fast 85 m/s bolt threatens a single mech outside the blast.
+minion_jupiter_jupiter:
+  role: bombardment
+  use: Guard the court’s outer approach under Fulmen.
+  watch: The thrower steps back inside 13 m.
+  detail: A 3,800 HP frame keeps its Lightning Javelin ready even as it gives ground.
+army_saturn:
+  role: finisher
+  use: Reap wounded frames at the hourglass.
+  watch: One swing rates 2,000 before armor.
+  detail: The slow harvester has a long 5.5 m melee reach.
+minion_saturn_kronos:
+  role: finisher
+  use: Reap pilots slowed by the Devouring Hour.
+  watch: The slow lasts longer than the windup.
+  detail: Even a 3.5 m/s warden can close on a frame moving at quarter speed.
+minion_saturn_ninurta:
+  role: hunter
+  use: Catch a pilot doubling back to escape Sharur.
+  watch: Watch the red glow under the mace mark.
+  detail: The guard brings a 2,000 damage ground strike to Ninurta’s hunt.
+minion_saturn_ptah:
+  role: tank
+  use: Stand as the foundation of Ptah’s close guard.
+  watch: A stunned mech can take the full swing.
+  detail: A 4,600 HP frame can hold the approach while Ptah speaks the Word of Creation.
+minion_saturn_shani:
+  role: duelist
+  use: Contest a slow duel beneath Shani’s gaze.
+  watch: The guard creeps during its 1.2 s draw.
+  detail: Its 5.5 m reach compensates for the slow approach against a burdened rival.
+minion_saturn_nephthys:
+  role: finisher
+  use: Deliver the last blow beneath the Mourning Veil.
+  watch: The Veil can hide a 2,000 damage threat.
+  detail: The guard needs only a short opening in the hold to finish its heavy slash.
+minion_saturn_binah:
+  role: breaker
+  use: Stop the return rush after the Great Sea recedes.
+  watch: A returning mech meets a 5.5 m swing.
+  detail: The heavy guard advances back into contact after Binah pushes its target away.
+army_uranus:
+  role: controller
+  use: Keep challengers out of the resistance ranks with a live arc.
+  watch: Inside 10 m the arc hits for 900 per tick.
+  detail: The Tesla Rod channels for 3.2 s and checks for a clear path every quarter second.
+minion_uranus_ouranos:
+  role: tank
+  use: Anchor the storm line beside Ouranos.
+  watch: Closing in makes the rod stronger.
+  detail: An 11,000 HP chassis sustains a Tesla arc through a long exchange.
+minion_uranus_anu:
+  role: pinner
+  use: Keep a mech under continuous pressure during Anu’s decree.
+  watch: The arc ticks four times a second.
+  detail: The rod can keep channeling well past the decree’s one second delay.
+minion_uranus_varuna:
+  role: finisher
+  use: Cook frames pulled close by Varuna’s noose.
+  watch: The pull can cross the 10 m danger line.
+  detail: The Tesla Rod jumps from 260 to 900 damage per tick in its nearest band.
+minion_uranus_tengri:
+  role: escort
+  use: Catch a pilot weaving through the Eternal Sky volley.
+  watch: A wall breaks the arc, weaving won’t.
+  detail: The rod connects directly to a visible target within its 40 m reach.
+minion_uranus_nut:
+  role: controller
+  use: Make every second of Nut’s Swallowed Sun cost hull.
+  watch: Tesla damage climbs inside 28 m.
+  detail: A slowed frame in the middle band faces 260 damage every quarter second.
+army_pluto:
+  role: marksman
+  use: Patrol the hex-city crossings for the corporations.
+  watch: The lantern fires out to 50 m.
+  detail: The ferryman keeps about 20 m away and sends pale cyan bolts for 500 damage.
+army_neptune:
+  role: marksman
+  use: Guard the floating lab from the far edge of radar.
+  watch: White glint gives 0.8 s warning.
+  detail: The Harpoon Rifle switches from 50 m patrol shots to 190 m locks when provoked.
+minion_neptune_poseidon:
+  role: marksman
+  use: Catch mechs thrown clear by Earthshaker.
+  watch: The line marks the old aim point.
+  detail: An angry guard sends its harpoon down the marked line rather than tracking a dodge.
+minion_neptune_ea:
+  role: finisher
+  use: Pick off a sleeping hull under Ea’s incantation.
+  watch: Sleep can outlast a harpoon lock.
+  detail: The charged harpoon deals 1,600 base damage against a motionless or moving target alike.
+minion_neptune_njord:
+  role: marksman
+  use: Extend Njord’s sea-wind hunt past the god’s own reach.
+  watch: The white line can start at 190 m.
+  detail: An angered escort prefers 120 m, well beyond the sea-wind strike’s 80 m reach.
+minion_neptune_ryujin:
+  role: hunter
+  use: Follow the retreating tide with a long harpoon shot.
+  watch: The lock shot travels at 160 m/s.
+  detail: Provocation doubles harpoon speed to catch pilots swept away by the Tide Jewels.
+minion_neptune_mazu:
+  role: escort
+  use: Cover the approach to Mazu’s rescue lantern.
+  watch: Breaking sight cancels the lock.
+  detail: The escort can threaten a distant pursuer while Mazu tends the wounded.
+army_earth:
+  role: interceptor
+  use: Run down intruders in the ash between farms and bunkers.
+  watch: The axe closes at 8 m/s.
+  detail: Malkuth’s ember escort carries a 570 damage Cinder Axe with 4 m reach.

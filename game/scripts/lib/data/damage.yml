@@ -1,0 +1,123 @@
+# DAMAGE TYPES (creator 2026-11-22: "correct damage types and any exotic damage influences and percents of the total attack,
+# mapped versus defenses and abilities, weaknesses and resistances; flags you stick on the mechs as modifiers").
+# A hit's type is read off its weapon name (patterns, first match wins), else its weapon kind, else kinetic.
+# splits: a weapon that is part one thing, part another: shares of the total, summing to 1.
+# resist: per mech (frames.yml key) and per enemy (enemies.yml key): the share of that type that lands. 0.5 = resists half, 1.5 = weak.
+# A blended hit lands sum(share x resist). Unlisted = 1. Every number here is my pick unless marked.
+types: [kinetic, blast, beam, impact, fire, frost, electric, acid, psychic, wind]
+colors: { kinetic: "#e8e4dc", blast: "#ffb060", beam: "#ff8af0", impact: "#ffd84a", fire: "#ff6a3a", frost: "#9adfff", electric: "#fff27a", acid: "#7dff3a", psychic: "#c08aff", wind: "#bff5e0" }
+patterns:   # regex on the weapon name → type
+  - [frost, "frost|ice|cryo|freez|blizzard|snow"]
+  - [electric, "spark|electr|lightning|thunder|zap|volt|\\bEM |tornado|torus|hurricane"]
+  - [acid, "acid|venom|corro"]
+  - [fire, "fire|flame|burn|solar|sun |plasma|atomic|napalm"]
+  - [psychic, "aura|psy|mimic|crystal|halo|song"]
+  - [beam, "beam|ray|laser|lazer|photon|cannon|magi arc"]
+  - [blast, "rocket|missile|grenade|bazooka|bunker|pod|c4|bomb|launcher|wreck blast|shell"]
+  - [impact, "punch|kick|knuckle|fist|stomp|hammer|tomahawk|halberd|sword|saber|katana|cut|slash|horn|drill|grab|throw|grapple|tenseiga|whip|javelin|chain|gear|claw|yoyo|pounce|tentacle|bite|mace|coin|flurry"]
+  - [kinetic, "vulcan|gatling|autocannon|mg|rifle|slug|bolt|arrow|bow|shot"]
+kinds:      # weapon kind → type when no name matched
+  hitscan: kinetic
+  projectile: blast
+  missile: blast
+  pierce: beam
+  cone: fire
+  saber: impact
+  punch: impact
+  fist: impact
+splits:     # exotic blends, by weapon name (upper case, as in frames.yml)
+  ELECTRIC BEAM: { beam: 0.5, electric: 0.5 }
+  ATOMIC BURNER: { fire: 0.6, beam: 0.4 }
+  PLASMA HORN: { impact: 0.6, fire: 0.4 }
+  GATE TORNADO: { electric: 0.6, impact: 0.4 }
+  EM TORNADO: { electric: 0.7, impact: 0.3 }
+  EM YOYOS: { impact: 0.6, electric: 0.4 }
+  DRILL ARM: { impact: 0.7, electric: 0.3 }   # lightning only while it spins (creator rule): a third of the bite
+  DRILL TUNNEL: { impact: 0.8, blast: 0.2 }
+  ACID HURRICANE: { acid: 0.7, electric: 0.3 }
+  CHEST FIRE: { fire: 0.8, blast: 0.2 }
+  MAGI ARC: { beam: 0.5, psychic: 0.5 }
+  HYPER AURA SLASH: { psychic: 0.6, beam: 0.4 }
+  AURA SLASH: { psychic: 0.4, wind: 0.3, electric: 0.3 }   # aura energy, wind and lightning (creator 2026-11-26); shares my pick
+  AURA SWORD + SHIELD: { impact: 0.7, psychic: 0.3 }
+  WING SONG: { psychic: 0.5, fire: 0.5 }
+  SOLAR BURST: { fire: 0.6, beam: 0.4 }
+  SOLAR POD: { blast: 0.6, fire: 0.4 }
+  SUN JAVELIN: { impact: 0.5, fire: 0.5 }
+  SUN WHIP: { impact: 0.5, fire: 0.5 }
+  COIN SHOT: { kinetic: 0.7, electric: 0.3 }  # a magnet-driven coin
+  GEM RAY: { beam: 0.7, psychic: 0.3 }
+  TENSEIGA: { impact: 0.8, psychic: 0.2 }
+  venom spit: { acid: 1 }
+  # T.h.R.E.A.T. ACES' weapons (creator 2026-11-26); every split Savi's pick
+  KAISER CLAW: { impact: 0.8, psychic: 0.2 }
+  DEATH CLAW: { impact: 0.7, psychic: 0.3 }
+  COMET MACHINE GUN: { kinetic: 1 }
+  BEAM AXE: { beam: 0.6, fire: 0.4 }
+  HEAT WHIP: { fire: 0.6, electric: 0.4 }
+  HEAT SWORD: { impact: 0.5, fire: 0.5 }
+  HEAT ROD: { fire: 0.6, electric: 0.4 }
+  ARMOR MAGNUM: { kinetic: 1 }
+  ARM PUNCH: { impact: 0.6, blast: 0.4 }
+  FUSION BAZOOKA: { blast: 0.5, fire: 0.5 }
+  FUSION FIRE: { fire: 0.8, blast: 0.2 }
+  BEAM SABER: { beam: 0.7, fire: 0.3 }
+  FOUR-LIMB SABER FLURRY: { beam: 0.7, fire: 0.3 }
+  DOBER CANNON: { beam: 1 }
+  MEGA CANNON: { beam: 0.8, fire: 0.2 }
+  SCYLLA: { beam: 0.8, fire: 0.2 }
+  COMBINED GUN LAUNCHER: { beam: 0.5, kinetic: 0.5 }
+  GUN LAUNCHER: { kinetic: 0.6, blast: 0.4 }
+  SHOULDER MISSILES: { blast: 1 }
+  LANCER DARTS: { kinetic: 0.8, impact: 0.2 }
+  TEK LANCE: { impact: 0.7, psychic: 0.3 }
+  TEK LANCE SPIN-THROW: { impact: 0.7, psychic: 0.3 }
+  TWIN TEK LANCES: { impact: 0.7, psychic: 0.3 }
+  TEK LUNGE: { impact: 0.7, psychic: 0.3 }
+  PHONON-WAVE: { psychic: 0.6, beam: 0.4 }
+  TEK AXE: { impact: 0.8, psychic: 0.2 }
+  PSI-BLAST: { psychic: 0.7, impact: 0.3 }
+resist:
+  # our mechs
+  junk:   { kinetic: 0.9 }   # only a small kinetic resist, no weaknesses (creator 2026-11-22). tiny: she takes size damage, crits are her edge
+  beetle: { impact: 0.8, kinetic: 0.85, fire: 1.2 }               # the ladybug shell turns blows; a bird burns
+  real:   { kinetic: 0.85, beam: 1.15 }                            # surplus armor, no beam coating
+  gate:   { blast: 0.85, electric: 0.8, acid: 1.2 }                # getter alloy
+  djinn:  { acid: 0.5, fire: 0.75, frost: 1.25 }                   # breathes acid and fire
+  emp:    { electric: 0.5, kinetic: 0.85, psychic: 1.2 }           # EM-driven combiner
+  aura:   { psychic: 0.5, beam: 0.85, fire: 1.25 }                 # aura wings: bio-armor that burns
+  sun:    { fire: 0.3, beam: 0.85, frost: 1.4 }                    # the sun's own
+  mimi:   { fire: 0.6, psychic: 0.8, acid: 1.2 }                   # her second pilot's fire magic
+  # T.h.R.E.A.T. and the rest
+  reaper: { fire: 1.3, frost: 1.2, acid: 0.6, kinetic: 1.1 }       # organic, acid-blooded
+  crab:   { kinetic: 0.75, impact: 0.85, blast: 1.2, electric: 1.25 }
+  trooper: { beam: 1.15 }
+  rex:    { kinetic: 0.7, blast: 0.85, frost: 1.3, electric: 1.2 }
+  grunt:  { kinetic: 0.9, beam: 1.2, electric: 1.15 }              # tan Zaku/Leo: thick plate, no beam coat
+  unseen: { beam: 0.7, kinetic: 0.8, impact: 1.3, psychic: 1.4 }   # a blow or a mind finds it (pairs with its reveal rule)
+  scout:  { kinetic: 1.2, blast: 1.3, electric: 1.25 }
+  digger: { impact: 0.8, kinetic: 0.85, frost: 1.25 }
+  facewearer: { psychic: 0.6, fire: 1.2 }
+  god_moon:    { frost: 0.5, psychic: 0.6, fire: 1.3 }
+  god_mercury: { electric: 0.4, kinetic: 0.8, acid: 1.3 }
+  god_venus:   { psychic: 0.5, acid: 0.6, frost: 1.3 }
+  god_sun:     { fire: 0.2, beam: 0.6, frost: 1.6 }
+  god_mars:    { impact: 0.6, blast: 0.7, psychic: 1.3 }
+  god_jupiter: { electric: 0.3, blast: 0.8, acid: 1.3 }
+  god_saturn:  { frost: 0.5, kinetic: 0.7, fire: 1.4 }
+  army_moon:    { frost: 0.75, fire: 1.15 }
+  army_mercury: { electric: 0.7, acid: 1.15 }
+  army_venus:   { psychic: 0.75, frost: 1.15 }
+  army_sun:     { fire: 0.6, frost: 1.25 }
+  army_mars:    { impact: 0.8, psychic: 1.15 }
+  army_jupiter: { electric: 0.6, acid: 1.15 }
+  army_saturn:  { frost: 0.75, fire: 1.2 }
+  astral_ghost: { kinetic: 0.5, blast: 0.6, psychic: 1.6, beam: 1.2 }
+  astral_husk:  { fire: 1.3 }
+# what enemy attacks deal to pilots (attack → type); a bolt is beam unless it's a steel slug
+enemyAttacks: { melee: impact, close: impact, pounce: impact, tangle: impact, stomp: impact, blast: blast, bolt: beam, slug: kinetic, spit: acid }
+
+# ARMOR PIERCING (creator 2026-11-28: "such is the curse of renown armor, armor piercing attempts ... the pilot understanding what part of the mech will hold up the most"): an attack whose name matches skips the mech's plating and shields; a parry still stops it, and the pilot's DEFENSE still divides it. Savi's pick of the words
+armorPierce: "drill|rail|lance|pierc|slug|spear|javelin|needle|rocket fist|rocket punch|rocket arm|harpoon"
+# melee-only foes (creator 2026-12-03: "beef up its armor and aggressiveness by a little bit"): Savi's pick of a little
+meleeOnly: { armor: 0.85, speed: 1.1, rate: 1.15 }

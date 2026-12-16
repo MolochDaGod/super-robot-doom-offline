@@ -1,0 +1,15 @@
+# spawn-scene v2 yaml x0z1
+rec_deck_track/fakeSun:
+  feetPosition: {x: 8, y: 34, z: 12}
+  id: rec_deck_track/fakeSun
+  material: {color: "#fff6d8", emissive: "#ffe9b0", emissiveIntensity: 6}
+  parent: rec_deck_track
+  primitive: {kind: sphere, radius: 1.6}
+  visible: false
+rec_deck_track/neptune:
+  castShadow: false
+  feetPosition: {x: -6, y: 32, z: 4}
+  id: rec_deck_track/neptune
+  material: {color: "#2a64ff", emissive: "#2f6dff", emissiveIntensity: 1.4, unlit: true}
+  parent: rec_deck_track
+  primitive: {kind: sphere, radius: 4}

@@ -1,0 +1,28 @@
+# The hangar's locked heavy hitters and the shop. Creator 2026-11-17: the stronger mechs unlock by beating the
+# game with certain characters, or by spending enough in-game currency, or by buying them. Pairings, scrap costs
+# and Spoin prices are Savi's picks.
+scrapPerScore: 1      # every point a kill scores is a scrap in the pilot's pocket
+clearBonus: 1000      # scrap for every pilot standing in the room when wave 8 falls
+locked:
+  beetle: { clearWith: junk, clearName: JUNKDOG, scrap: 6000, buy: unlock-beetle }
+  aura:   { clearWith: real, clearName: SKS ACE, scrap: 9000, buy: unlock-aura }
+  sun:    { clearWith: djinn, clearName: STARDUST DJINN, scrap: 12000, buy: unlock-sun }
+  # GATOROBO (creator 2026-12-04): the secret unit hidden inside JunkDog. Any one of: beat the game (the credits) as JunkDog,
+  # beat THE ARREST with anyone, beat THE SUN with anyone. scrap price is Savi's pick
+  gato:   { secret: true, clearAny: [junk, arrest, sun], clearName: "JUNKDOG (the ending), THE ARREST or THE SUN", hint: "something is hiding inside JunkDog", scrap: 15000, buy: unlock-gato }
+garage: # one Spoin unlock opens the paint garage; then every colour part of every mech repaints, one at a time
+  buy: paint-garage
+  parts: [MAIN, SECOND, FRAME, TRIM, ACCENT, DETAIL]
+  swatches: ["#f4f0e6", "#b8bcc6", "#5a5e68", "#1a1a20", "#c41e2e", "#ff7a2a", "#e8b830", "#3cbf5a", "#3a6a3a", "#2a5ad8", "#40c8f0", "#7a2ee0", "#f28fb0", "#8a5a2a"]
+  slots: # each mech's own paint, read off scripts/mech-body.js, most-used first
+    "junk": ["#e8e8ec", "#2a4aa8", "#2a2a32", "#c8282a", "#f0c020", "#40ffb0"]
+    "beetle": ["#c41e1e", "#9aa0a8", "#2a2a32", "#1a1a1e", "#f0a020", "#ffffff"]
+    "real": ["#e8e8ec", "#2a4aa8", "#2a2a32", "#c8282a", "#f0c020", "#40ffb0"]
+    "gate:1": ["#8d8f94", "#6f7176", "#2c3038", "#a9bad6", "#c81e1e", "#7d7a70"]
+    "gate:2": ["#1c1c22", "#8cc4ec", "#b4161c", "#d8a838", "#7a0c10", "#b8b8c0"]
+    "gate:3": ["#a9bad6", "#6d7fa0", "#c42020", "#151518", "#8a1414", "#2a2a32"]
+    "aura": ["#8fa77a", "#4a2a78", "#2a2a32", "#ffb030", "#ff9ae0"]
+    "mimi": ["#dcdce2", "#f28fb0", "#2a2a32", "#7cc4f0", "#8a5a2a", "#f0e0c0"]
+    "djinn": ["#9aa2b0", "#1c1c26", "#2a2a32", "#7a2ee0", "#ffe060", "#e0d0a0"]
+    "emp": ["#1e2f6e", "#e8e8ee", "#f0c020", "#2a2a32", "#26262c", "#b8642a"]
+    "sun": ["#b8222a", "#ececf0", "#f0c020", "#2a2a32", "#2a2a30", "#ffe060"]

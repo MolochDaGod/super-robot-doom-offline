@@ -1,0 +1,2 @@
+// the FIELD MANUAL button every menu draws (creator 2026-11-26); on its own so the manual's pages can arrive after the pilot stands
+export const MANUAL_BUTTON = `<button class="srd-man-btn" onclick="sendAction('title',{go:'manual'})" style="pointer-events:auto;padding:.5em 1.1em;border:2px solid #ffd84a;background:#1a1408;color:#ffd84a;font:800 14px/1 ui-monospace,monospace;letter-spacing:.12em;cursor:pointer">FIELD MANUAL</button>`;

@@ -1,0 +1,9 @@
+# Enemy wind-ups (creator 2026-12-03: "wind up animations that play a second or two before they do their attack and then their attack being animated").
+# Every hostile foe's plain swing, close hit and shot winds up first: it glows, shakes, gathers sparks at its weapon, then lunges or recoils on release.
+# Numbers are Savi's picks. A foe row may set windMs to override.
+melee: 1200     # ms: a blade, claw or fist foe rears back
+ranged: 1000    # ms: a gun or bolt charges at the muzzle
+heavy: 1600     # ms: anything 9 m or taller (gods, iron rex, behemoths) takes longer to heave
+early: 0.6      # share of the wind-up taken out of the cooldown, so the fight keeps nearly its old pace
+creep: 0.35     # a winding melee foe still edges in at this share of its speed
+colors: { melee: "#ff3a2a", ranged: "#ffb030" }

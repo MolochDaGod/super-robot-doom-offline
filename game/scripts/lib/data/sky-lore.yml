@@ -1,0 +1,1019 @@
+# SKY LORE (creator 2026-12-09): "scour the internets" for the real pictures, what a backyard observer sees, and the
+# "weird alien structures" the game plays up for fun, "so people interested in the subject can snapshot it and image
+# search it or follow the keywords". Every feature is a real photograph or a real piece of internet folklore, source kept.
+# kind: real = a thing a probe or telescope photographed; folklore = a story people tell about a photo (the photo is real,
+# the reading is the legend). lat/lon in degrees, lon east-positive -180..180; storms drift, so their lon is a pick.
+# null lat/lon = it is not on the globe (a moon, a ring, a satellite, a tail). sizeDeg = real angular extent on the globe.
+# au 0 on the sun; the moon rides Earth's au (orbitKm says how far from Earth). 'signal' lines are fiction: the game's
+# own beings talking. Nothing here is a medical or factual claim about near-death, telepathy or meditation.
+paintStyle: "Square plate on pure black, photoreal space-probe photograph, slightly caricatured so the feature reads at a glance, no text, no logos."
+bodies:
+  neptune:
+    au: 30.07
+    radiusKm: 24622
+    tiltDeg: 28.32
+    scope: "In an 8-inch she's a tiny steel-blue bead, 2.3 arcseconds, no storms, no rings; Triton is a 13.5-magnitude speck you find with a chart and patience."
+    features:
+      - id: great-dark-spot
+        name: Great Dark Spot
+        kind: real
+        keywords: ["Neptune Great Dark Spot Voyager 2", "PIA01492 Neptune", "Neptune dark spot 1989", "Neptune Hubble dark vortex"]
+        lat: -22
+        lon: 20
+        sizeDeg: 30
+        boost: 2
+        look: "An Earth-sized indigo oval bruise in azure cloud, with bright white methane cirrus hugging its southern rim."
+        paint: "Neptune as Voyager 2 saw it in 1989: an azure-blue globe with a huge darker indigo oval storm left of centre, crisp white wispy cirrus clouds curling along the oval's lower edge, faint darker latitude bands, soft limb darkening. Square plate on pure black, photoreal space-probe photograph, slightly caricatured so the storm reads at a glance, no text, no logos."
+        source: https://images.nasa.gov/details/PIA01492
+      - id: scooter
+        name: The Scooter
+        kind: real
+        keywords: ["Neptune Scooter cloud Voyager 2", "PIA01142 Neptune Scooter", "Neptune Dark Spot 2 Scooter"]
+        lat: -42
+        lon: 60
+        sizeDeg: 6
+        boost: 4
+        look: "A small bright white triangular cloud patch that laps the planet faster than the storms, with a little dark-eyed spot south of it."
+        paint: "Close view of Neptune's southern blue cloud deck: one small brilliant white triangular cloud streak (the Scooter) racing above deep blue bands, a smaller dark oval with a white core below it, fine streaky texture. Square plate on pure black, photoreal space-probe photograph, slightly caricatured, no text, no logos."
+        source: https://www.jpl.nasa.gov/images/pia01142-neptune-scooter/
+      - id: ring-arcs
+        name: Adams Ring Arcs
+        kind: real
+        keywords: ["Neptune rings JWST 2022", "Neptune ring arcs Voyager 2", "Adams ring arcs Liberte Egalite Fraternite"]
+        lat: null
+        lon: null
+        sizeDeg: 300
+        boost: 1.5
+        look: "Hair-thin dusty hoops, the outer one clumped into three bright beads instead of a full circle."
+        paint: "Neptune in near-infrared like the 2022 Webb image: a pearly ghost-white globe with bright methane cloud streaks, circled by several razor-thin luminous rings, the outermost ring broken into three brighter bead-like arcs, a few tiny moons as points. Square plate on pure black, photoreal telescope photograph, slightly caricatured, no text, no logos."
+        source: https://www.planetary.org/space-images/neptunes-rings-2
+      - id: triton-cantaloupe
+        name: Triton Cantaloupe Terrain
+        kind: real
+        keywords: ["Triton cantaloupe terrain Voyager 2", "PIA00060 Triton", "Triton global mosaic Voyager"]
+        lat: null
+        lon: null
+        sizeDeg: 90
+        boost: 1.5
+        look: "A pinkish-tan ice moon whose western half is dimpled like melon rind, crossed by long ridged grooves."
+        paint: "Neptune's moon Triton from Voyager 2: a half-lit icy sphere, pale pink and cream south polar cap, the rest a grey-green skin dimpled like cantaloupe rind with criss-crossing ridges and shallow pits. Square plate on pure black, photoreal space-probe photograph, slightly caricatured so the melon texture reads, no text, no logos."
+        source: https://www.jpl.nasa.gov/images/pia00060-triton-false-color-of-cantaloupe-terrain/
+      - id: triton-geysers
+        name: Triton Geyser Plumes
+        kind: real
+        keywords: ["Triton dark plume Voyager 2", "PIA14448 Triton plume", "Triton geysers dark streaks south pole"]
+        lat: null
+        lon: null
+        sizeDeg: 4
+        boost: 6
+        look: "Thin black smoke columns rising straight up 8 km from pink nitrogen ice, then shearing sideways into long dark wind streaks."
+        paint: "Triton's pink-white south polar ice seen obliquely: a dozen dark soot-coloured streaks all pointing the same way, and one thin black geyser column rising straight up then bending flat into a long horizontal trail. Square plate on pure black, photoreal space-probe photograph, slightly caricatured, no text, no logos."
+        source: https://www.jpl.nasa.gov/images/pia14448-tritons-dark-plume/
+    moons:
+      - { id: triton, name: Triton, radiusKm: 1353, orbitKm: 354759, look: "pink-capped ice ball, melon-skin west, orbits backwards", keywords: ["Triton Voyager 2 mosaic", "Triton retrograde captured moon"] }
+      - { id: proteus, name: Proteus, radiusKm: 210, orbitKm: 117647, look: "dark grey lumpy polyhedron with one huge dent", keywords: ["Proteus moon Voyager 2"] }
+      - { id: nereid, name: Nereid, radiusKm: 170, orbitKm: 5513818, look: "a faint grey point on a wildly stretched orbit", keywords: ["Nereid moon Neptune Voyager"] }
+  uranus:
+    au: 19.19
+    radiusKm: 25362
+    tiltDeg: 97.77
+    scope: "An 8-inch shows a small pale sea-green disc, 3.7 arcseconds, smooth as a pool ball; no rings, and Titania and Oberon only on a dark steady night."
+    features:
+      - id: sideways-rings
+        name: Sideways Rings
+        kind: real
+        keywords: ["Uranus rings JWST NIRCam", "Uranus rings Voyager 2 epsilon ring", "Uranus tilted rings Keck infrared"]
+        lat: null
+        lon: null
+        sizeDeg: 360
+        boost: 1.5
+        look: "Thirteen narrow charcoal-dark rings standing nearly upright, like a bullseye when the pole faces you."
+        paint: "Uranus in near-infrared like the Webb portrait: a glowing ice-blue globe with a bright white polar cap facing the viewer, surrounded by thin concentric rings seen almost face-on like a target, the outer epsilon ring brightest, small moons as blue points. Square plate on pure black, photoreal telescope photograph, slightly caricatured, no text, no logos."
+        source: https://esawebb.org/images/weic2332a/
+      - id: polar-cap
+        name: North Polar Cap
+        kind: real
+        keywords: ["Uranus north polar cap Webb", "Uranus polar hood Hubble 2022", "Uranus bright storms Keck"]
+        lat: 90
+        lon: 0
+        sizeDeg: 70
+        boost: 1.5
+        look: "A broad milky-white haze cap over the pole that faces the sun, with small bright storm dots on its edge."
+        paint: "Uranus tipped on its side with a large soft milky-white polar cap covering the sunward hemisphere, a brighter inner core at the pole, two tiny brilliant white storm clouds at the cap's rim, cyan globe fading to deeper teal. Square plate on pure black, photoreal telescope photograph, slightly caricatured, no text, no logos."
+        source: https://www.nasa.gov/missions/nasas-webb-rings-in-holidays-with-ringed-planet-uranus/
+      - id: uranus-dark-spot
+        name: Uranus Dark Spot
+        kind: real
+        keywords: ["Uranus dark spot Hubble 2006", "Hubble dark cloud atmosphere of Uranus", "Uranus Great Dark Spot 2006"]
+        lat: 27
+        lon: 40
+        sizeDeg: 8
+        boost: 4
+        look: "A faint elongated navy smudge on the pale cyan disc, the only storm Uranus ever admitted to."
+        paint: "Pale cyan-green Uranus, almost featureless, with one small elongated dark navy oval smudge in the northern hemisphere and very faint parallel bands. Square plate on pure black, photoreal telescope photograph, slightly caricatured so the spot reads, no text, no logos."
+        source: https://www.stsci.edu/contents/news-releases/2006/news-2006-47
+      - id: verona-rupes
+        name: Verona Rupes
+        kind: real
+        keywords: ["Verona Rupes Miranda Voyager 2", "tallest cliff in the solar system", "Miranda cliff 20 km"]
+        lat: null
+        lon: null
+        sizeDeg: 10
+        boost: 5
+        look: "A sheer pale-grey ice cliff about 20 km tall catching sunlight at the ragged edge of a small battered moon."
+        paint: "The limb of Uranus's moon Miranda from Voyager 2: grey cratered ice plains ending in an enormous sheer bright cliff face twenty kilometres tall with fluted grooves running down it, black space beyond the edge. Square plate on pure black, photoreal space-probe photograph, slightly caricatured so the cliff towers, no text, no logos."
+        source: https://apod.nasa.gov/apod/ap201129.html
+      - id: miranda-chevron
+        name: Miranda's Chevron
+        kind: real
+        keywords: ["Miranda Inverness Corona chevron", "Miranda Voyager 2 mosaic", "Miranda Frankenstein moon"]
+        lat: null
+        lon: null
+        sizeDeg: 60
+        boost: 2
+        look: "A bright V-shaped tick mark stamped into a patchwork grey moon that looks assembled from spare parts."
+        paint: "Uranus's moon Miranda full disc from Voyager 2: a jumbled grey patchwork ice moon with racetrack-grooved oval regions and one bright sharp V-shaped chevron marking near the centre, deep canyons at the edge. Square plate on pure black, photoreal space-probe photograph, slightly caricatured, no text, no logos."
+        source: https://en.wikipedia.org/wiki/Inverness_Corona
+    moons:
+      - { id: miranda, name: Miranda, radiusKm: 236, orbitKm: 129390, look: "patchwork grey ice with a white chevron and a 20 km cliff", keywords: ["Miranda Voyager 2 mosaic", "Verona Rupes"] }
+      - { id: ariel, name: Ariel, radiusKm: 579, orbitKm: 190900, look: "bright grey, split by long rift valleys", keywords: ["Ariel moon Voyager 2"] }
+      - { id: titania, name: Titania, radiusKm: 788, orbitKm: 435910, look: "dusky grey-tan with a great canyon scar", keywords: ["Titania moon Voyager 2 Messina Chasmata"] }
+      - { id: oberon, name: Oberon, radiusKm: 761, orbitKm: 583520, look: "dark, heavily cratered, one mountain on the limb", keywords: ["Oberon moon Voyager 2"] }
+  saturn:
+    au: 9.58
+    radiusKm: 58232
+    tiltDeg: 26.73
+    scope: "The showstopper in an 8-inch: butter-yellow globe, rings with the black Cassini Division drawn in ink, the globe's shadow on the rings, Titan and three or four moons."
+    features:
+      - id: north-pole-hexagon
+        name: North Pole Hexagon
+        kind: real
+        keywords: ["Saturn north pole hexagon Cassini", "PIA09186 Saturn hexagon", "Saturn streaming hexagon", "Saturn hexagon amateur telescope"]
+        lat: 78
+        lon: 0
+        sizeDeg: 24
+        boost: 2.5
+        look: "A six-sided jet stream wider than two Earths, sharp-cornered, gold-and-teal, with a red-eyed hurricane dead centre."
+        paint: "Looking straight down on Saturn's north pole like Cassini: a crisp six-sided hexagonal jet stream in gold, tan and teal cloud bands, a small dark rose-red hurricane eye at the exact centre, the rings as a thin arc at one corner. Square plate on pure black, photoreal space-probe photograph, slightly caricatured so the hexagon is unmistakable, no text, no logos."
+        source: https://photojournal.jpl.nasa.gov/catalog/PIA09186
+      - id: black-cube
+        name: The Black Cube of Saturn
+        kind: folklore
+        keywords: ["Saturn black cube symbolism", "Saturn hexagon cube projection", "Kronos black cube"]
+        lat: 90
+        lon: 0
+        sizeDeg: 10
+        boost: 3
+        look: "The legend: tilt a cube on its corner and its outline is a hexagon, so the pole storm must be a cube's shadow."
+        paint: "A playful legend plate: Saturn's golden polar hexagon seen from above, and floating just over its centre the faint ghostly outline of a matte-black cube balanced on one corner so its silhouette matches the hexagon exactly, rings in the corner. Square plate on pure black, photoreal space-probe photograph with a wink, slightly caricatured, no text, no logos."
+        source: https://alistairatrus.substack.com/p/the-truth-about-the-black-cube-of
+      - id: great-white-spot
+        name: Great White Spot
+        kind: real
+        keywords: ["Saturn Great White Spot 2010 Cassini", "Saturn storm 2011 encircles planet", "Saturn Great Springtime Storm"]
+        lat: 35
+        lon: -90
+        sizeDeg: 15
+        boost: 2
+        look: "A churning white thunderhead with a long curling tail that chased itself all the way around the planet."
+        paint: "Saturn's northern hemisphere from Cassini: butterscotch bands interrupted by a huge turbulent bright white storm head trailing a long swirling ribbon of white and pale blue cloud around the globe, ring shadows as dark stripes below. Square plate on pure black, photoreal space-probe photograph, slightly caricatured, no text, no logos."
+        source: https://en.wikipedia.org/wiki/Great_White_Spot
+      - id: ring-spokes
+        name: Ring Spokes
+        kind: real
+        keywords: ["Saturn ring spokes Voyager", "Hubble Saturn spoke season", "Cassini spokes B ring"]
+        lat: null
+        lon: null
+        sizeDeg: 20
+        boost: 3
+        look: "Ghostly dark radial smudges, like finger streaks, drifting across the bright B ring and gone within hours."
+        paint: "A close slice of Saturn's bright cream B ring with hundreds of fine concentric grooves like a vinyl record, crossed by several ghostly dark wedge-shaped radial smudges (spokes) fanning outward. Square plate on pure black, photoreal space-probe photograph, slightly caricatured so the spokes read, no text, no logos."
+        source: https://science.nasa.gov/resource/finally-spokes/
+      - id: iapetus-ridge
+        name: Iapetus Equatorial Ridge
+        kind: real
+        keywords: ["Iapetus equatorial ridge Cassini", "Iapetus walnut moon", "Iapetus two-tone yin yang moon"]
+        lat: null
+        lon: null
+        sizeDeg: 110
+        boost: 2
+        look: "A two-tone moon, snow-white one side and cocoa-black the other, with a 13 km mountain seam around its equator like a walnut."
+        paint: "Saturn's moon Iapetus from Cassini: a cratered sphere half bright white ice and half dark chocolate brown, with a raised straight mountain ridge running exactly along the equator like the seam of a walnut. Square plate on pure black, photoreal space-probe photograph, slightly caricatured so the seam reads, no text, no logos."
+        source: https://science.nasa.gov/image-article/apod-2007-september-15-iapetus-3d-equatorial-ridge/
+      - id: mimas-herschel
+        name: Mimas, the Death Star Moon
+        kind: real
+        keywords: ["Mimas Herschel crater Cassini", "Mimas Death Star moon", "Mimas Pac-Man thermal map"]
+        lat: null
+        lon: null
+        sizeDeg: 40
+        boost: 2
+        look: "A small grey ice ball with one enormous round crater a third of its width and a peak in the middle. You know the one."
+        paint: "Saturn's moon Mimas from Cassini: a small pale grey heavily cratered ice sphere dominated by one giant circular crater with a sharp central peak in the upper right, giving it the look of a famous movie battle station. Square plate on pure black, photoreal space-probe photograph, slightly caricatured, no text, no logos."
+        source: https://www.nasa.gov/image-article/flying-by-death-star-moon/
+    moons:
+      - { id: titan, name: Titan, radiusKm: 2575, orbitKm: 1221870, look: "fuzzy orange smog ball with dark methane seas at the pole", keywords: ["Titan Cassini natural color", "Kraken Mare Titan lakes"] }
+      - { id: enceladus, name: Enceladus, radiusKm: 252, orbitKm: 237948, look: "blinding white, blue tiger stripes at the south pole spraying ice jets", keywords: ["Enceladus tiger stripes plumes Cassini"] }
+      - { id: mimas, name: Mimas, radiusKm: 198, orbitKm: 185539, look: "grey ice ball with one giant crater", keywords: ["Mimas Herschel crater Death Star"] }
+      - { id: iapetus, name: Iapetus, radiusKm: 735, orbitKm: 3560820, look: "half white, half cocoa, walnut seam at the equator", keywords: ["Iapetus equatorial ridge Cassini"] }
+  jupiter:
+    au: 5.20
+    radiusKm: 69911
+    tiltDeg: 3.13
+    scope: "In an 8-inch: a cream disc with two rust belts, the Great Red Spot as a salmon notch, four moons in a row and their black shadows crossing like punctuation."
+    features:
+      - id: great-red-spot
+        name: Great Red Spot
+        kind: real
+        keywords: ["Jupiter Great Red Spot Juno", "PIA21775 Great Red Spot true color", "Great Red Spot Voyager 1", "Great Red Spot amateur telescope"]
+        lat: -22
+        lon: 0
+        sizeDeg: 14
+        boost: 2
+        look: "A brick-red oval hurricane wider than Earth set in a white hollow, with braided cream turbulence trailing to its west."
+        paint: "Jupiter's Great Red Spot from Juno: a deep brick-orange oval vortex with spiral inner streaks, seated in a pale hollow, surrounded by marbled cream, tan and blue-grey swirling bands and small white ovals. Square plate on pure black edges, photoreal space-probe photograph, slightly caricatured so the red eye glares, no text, no logos."
+        source: https://images.nasa.gov/details/PIA21775
+      - id: polar-cyclone-octagon
+        name: North Pole Cyclone Octagon
+        kind: real
+        keywords: ["Jupiter north pole cyclones Juno JIRAM", "Jupiter eight circumpolar cyclones", "Jupiter polar polygons"]
+        lat: 90
+        lon: 0
+        sizeDeg: 12
+        boost: 3.5
+        look: "One cyclone at the pole ringed by eight more shoulder to shoulder, an octagon of storms each the size of a continent."
+        paint: "Jupiter's north pole in Juno infrared: one central cyclone surrounded by a tight ring of eight equal spiral cyclones forming an octagon, glowing molten orange and yellow with dark red gaps like lava pinwheels. Square plate on pure black, photoreal space-probe infrared photograph, slightly caricatured, no text, no logos."
+        source: https://britastro.org/node/12656
+      - id: south-pole-pentagon
+        name: South Pole Pentagon
+        kind: real
+        keywords: ["A Pentagon of Jovian Cyclones PIA23557", "Jupiter south pole cyclones Juno", "Jupiter pentagon turns hexagon"]
+        lat: -90
+        lon: 0
+        sizeDeg: 12
+        boost: 3.5
+        look: "Five blue-white cyclones in a pentagon around a sixth; in 2019 a newcomer squeezed in and made it a hexagon."
+        paint: "Jupiter's south pole from Juno in visible light: a mosaic of swirling teal-blue and cream cyclones, five large spiral storms arranged in a pentagon around a central one, lit from the side with the night half falling to dark. Square plate on pure black, photoreal space-probe photograph, slightly caricatured, no text, no logos."
+        source: https://www.jpl.nasa.gov/images/pia23557-a-pentagon-of-jovian-cyclones/
+      - id: sl9-scars
+        name: Shoemaker-Levy 9 Scars
+        kind: real
+        keywords: ["Shoemaker-Levy 9 impact scars Hubble", "Jupiter comet impact 1994 G fragment", "Jupiter black eye 1994"]
+        lat: -44
+        lon: 120
+        sizeDeg: 9
+        boost: 3
+        look: "A row of sooty black bruises, some ringed like bullseyes, where a broken comet hit in July 1994."
+        paint: "Jupiter's southern hemisphere as Hubble saw it in July 1994: tan and cream bands with a chain of dark brown-black impact bruises along one latitude, the largest a black dot inside a thin dark ring and crescent. Square plate on pure black, photoreal telescope photograph, slightly caricatured, no text, no logos."
+        source: https://www.planetary.org/space-images/sl9-dg-impact-scars
+      - id: io-tvashtar
+        name: Io's Tvashtar Plume
+        kind: real
+        keywords: ["Io Tvashtar plume New Horizons", "PIA09665 Tvashtar in motion", "Io volcano umbrella plume"]
+        lat: null
+        lon: null
+        sizeDeg: 20
+        boost: 4
+        look: "A pizza-yellow moon with a pale blue umbrella of sulphur fountaining 330 km off its north pole."
+        paint: "Jupiter's moon Io from New Horizons: a mottled yellow, orange and olive sphere with black volcanic dots, and at the top limb a huge delicate pale-blue umbrella-shaped volcanic plume arcing into space with a glowing point at its base. Square plate on pure black, photoreal space-probe photograph, slightly caricatured, no text, no logos."
+        source: https://photojournal.jpl.nasa.gov/catalog/pia09665
+      - id: europa-lineae
+        name: Europa's Lineae
+        kind: real
+        keywords: ["Europa lineae Galileo", "Conamara Chaos Europa", "Europa attempt no landing there"]
+        lat: null
+        lon: null
+        sizeDeg: 120
+        boost: 1.5
+        look: "A cue-ball white ice moon scribbled all over with long rust-brown cracks, as if someone tried to cross it out."
+        paint: "Jupiter's moon Europa from Galileo: a smooth bright white-blue ice sphere covered in long criss-crossing rust-brown crack lines and a few mottled reddish chaos patches, no big craters. Square plate on pure black, photoreal space-probe photograph, slightly caricatured so the scribbles read, no text, no logos."
+        source: https://photojournal.jpl.nasa.gov/catalog/PIA01177
+    moons:
+      - { id: io, name: Io, radiusKm: 1822, orbitKm: 421700, look: "yellow-orange pizza moon with black vents and blue plumes", keywords: ["Io Galileo true color", "Io Loki Pele red ring"] }
+      - { id: europa, name: Europa, radiusKm: 1561, orbitKm: 670900, look: "white ice scribbled with rust cracks", keywords: ["Europa Galileo global", "Europa lineae"] }
+      - { id: ganymede, name: Ganymede, radiusKm: 2634, orbitKm: 1070400, look: "grey-brown with pale grooved swaths and bright ray craters", keywords: ["Ganymede Juno 2021", "Ganymede Galileo Regio"] }
+      - { id: callisto, name: Callisto, radiusKm: 2410, orbitKm: 1882700, look: "dark chocolate, sprinkled edge to edge with bright craters", keywords: ["Callisto Valhalla basin Voyager"] }
+  mars:
+    au: 1.524
+    radiusKm: 3390
+    tiltDeg: 25.19
+    scope: "At a good opposition an 8-inch shows a peach-orange disc, a white polar cap, and the dark wedge of Syrtis Major; Phobos and Deimos hide in the glare."
+    features:
+      - id: face-on-mars
+        name: The Face on Mars
+        kind: folklore
+        keywords: ["Face on Mars Viking 1 035A72", "Cydonia Face on Mars 1976", "Face on Mars MGS 2001 high resolution", "Cydonia D&M pyramid"]
+        lat: 40.75
+        lon: -9.46
+        sizeDeg: 0.04
+        boost: 6
+        look: "A 2 km mesa that in Viking's low sun showed two eye hollows, a nose ridge and a straight mouth; in later sharp photos, an ordinary butte."
+        paint: "The 1976 Viking orbiter view of Cydonia, Mars: a grainy tan desert plain with scattered mesas and one oval mesa lit from the side so shadows form two eye sockets, a nose and a mouth like a stone mask staring up, a five-sided pyramid-like hill nearby. Square plate on pure black border, photoreal grainy orbiter photograph, slightly caricatured so the face reads, no text, no logos."
+        source: https://science.nasa.gov/resource/face-on-mars/
+      - id: olympus-mons
+        name: Olympus Mons
+        kind: real
+        keywords: ["Olympus Mons Viking mosaic", "PIA00300 Olympus Mons", "Olympus Mons caldera Mars Express"]
+        lat: 18.65
+        lon: -133.8
+        sizeDeg: 10
+        boost: 2
+        look: "A shield volcano the size of Arizona, a pale orange dome with a nested crater pit on top and a cliff skirt all around."
+        paint: "Olympus Mons on Mars seen from orbit: a vast round pale-orange shield volcano with fine radial lava flow texture, a nested multi-ring caldera pit at its summit, a sharp cliff scarp around its base and thin white clouds on one flank. Square plate on pure black, photoreal orbiter photograph, slightly caricatured so its height reads, no text, no logos."
+        source: https://www.jpl.nasa.gov/images/pia00300-olympus-mons/
+      - id: valles-marineris
+        name: Valles Marineris
+        kind: real
+        keywords: ["Valles Marineris hemisphere Viking", "PIA00003 Valles Marineris", "Mars grand canyon from orbit"]
+        lat: -13.9
+        lon: -59.2
+        sizeDeg: 68
+        boost: 1.5
+        look: "A 4000 km gash across the rusty globe, like a scar from a sword stroke, with three volcano dots to its west."
+        paint: "The classic Viking hemisphere view of Mars: a rust-orange globe with a long dark branching canyon system slashed horizontally across the centre, three round dark volcano spots at the left limb, pale haze on the edge. Square plate on pure black, photoreal orbiter photograph, slightly caricatured so the scar is bold, no text, no logos."
+        source: https://www.jpl.nasa.gov/images/pia00003-valles-marineris-hemisphere/
+      - id: galle-happy-face
+        name: Happy Face Crater
+        kind: real
+        keywords: ["Galle crater happy face Mars", "PIA04520 Happy Face Crater", "Mars smiley face crater Viking"]
+        lat: -51.2
+        lon: -30.9
+        sizeDeg: 3.9
+        boost: 4
+        look: "A 230 km crater whose inner mountain arc makes a smile and two knobs make the eyes; Mars grinning since Viking."
+        paint: "Galle crater on Mars from orbit: a large round crater on tan cratered terrain, inside it a curved arc of mountains forming a wide smile and two small dark clusters as eyes, a perfect smiley face. Square plate on pure black, photoreal orbiter photograph, slightly caricatured so the smile reads, no text, no logos."
+        source: https://www.jpl.nasa.gov/images/pia04520-happy-face-crater/
+      - id: blueberries
+        name: Martian Blueberries
+        kind: real
+        keywords: ["Martian blueberries Opportunity", "Mars hematite spherules Meridiani", "Opportunity berry bowl"]
+        lat: -1.95
+        lon: -5.53
+        sizeDeg: 0.01
+        boost: 6
+        look: "Millions of BB-sized grey-blue iron beads scattered on pale rock and rusty sand, some still stuck in the stone like berries in a muffin."
+        paint: "Rover microscope view of the Martian ground at Meridiani: dozens of small smooth grey-blue spherical pebbles scattered over pale layered bedrock and fine rust-red sand, a few half embedded in the rock. Square plate with pure black border, photoreal rover photograph, slightly caricatured so the berries look juicy, no text, no logos."
+        source: https://science.nasa.gov/resource/martian-blueberries-2/
+      - id: phobos-monolith
+        name: The Phobos Monolith
+        kind: folklore
+        keywords: ["Phobos monolith HiRISE", "Phobos monolith MGS SP2-55103", "Buzz Aldrin Phobos monolith"]
+        lat: null
+        lon: null
+        sizeDeg: 0.5
+        boost: 6
+        look: "A lone bright boulder about 85 m tall on a grey potato moon, throwing a long needle shadow so it looks like a standing slab."
+        paint: "The grooved grey potato-shaped moon Phobos with its big crater at one end, and on the dusty surface one small bright upright rectangular boulder casting a very long thin black shadow like a monolith. Square plate on pure black, photoreal orbiter photograph, slightly caricatured so the slab stands tall, no text, no logos."
+        source: https://en.wikipedia.org/wiki/Phobos_monolith
+    moons:
+      - { id: phobos, name: Phobos, radiusKm: 11, orbitKm: 9376, look: "grooved grey potato with one big crater, Stickney", keywords: ["Phobos HiRISE color", "Stickney crater"] }
+      - { id: deimos, name: Deimos, radiusKm: 6, orbitKm: 23463, look: "smooth tan pebble, dust-filled craters", keywords: ["Deimos HiRISE"] }
+  earth:
+    au: 1.0
+    radiusKm: 6371
+    tiltDeg: 23.44
+    scope: "No telescope needed: you're the one being observed. From the Moon she's a blue-white marble four times wider than the Moon looks from home."
+    features:
+      - id: eye-of-the-sahara
+        name: Eye of the Sahara
+        kind: real
+        keywords: ["Richat Structure ISS photo", "Eye of the Sahara NASA", "Richat Structure Atlantis theory"]
+        lat: 21.11
+        lon: -11.39
+        sizeDeg: 0.36
+        boost: 6
+        look: "A 40 km bullseye of blue-grey and ochre rock rings in the Mauritanian desert; the internet says Atlantis, geology says eroded dome."
+        paint: "The Richat Structure from the space station: a giant bullseye of concentric blue-grey, tan and ochre rock rings in orange Sahara sand, dune streaks blowing past it. Square plate on pure black border, photoreal astronaut photograph, slightly caricatured so the eye stares, no text, no logos."
+        source: https://www.nasa.gov/image-article/eye-of-the-sahara/
+      - id: aurora-oval
+        name: Aurora Oval
+        kind: real
+        keywords: ["aurora from ISS", "aurora oval from space IMAGE satellite", "aurora borealis astronaut photo"]
+        lat: 67
+        lon: -95
+        sizeDeg: 40
+        boost: 1.5
+        look: "A rippling green crown of light around the pole, edged in crimson, city lights glittering beneath it."
+        paint: "Earth's night limb from orbit: a glowing green aurora ribbon with red upper fringe curling around the polar horizon, thin amber airglow line above the curve of the planet, golden city lights below, stars beyond. Square plate on pure black, photoreal astronaut photograph, slightly caricatured, no text, no logos."
+        source: https://www.nasa.gov/image-article/huge-aurora-photographed-from-iss/
+      - id: bermuda-triangle
+        name: Bermuda Triangle
+        kind: folklore
+        keywords: ["Bermuda Triangle map", "Flight 19 Bermuda Triangle", "South Atlantic Anomaly satellites"]
+        lat: 25
+        lon: -71
+        sizeDeg: 15
+        boost: 2
+        look: "A triangle of ordinary blue Atlantic between Miami, Bermuda and Puerto Rico that swallows ships mostly in paperbacks."
+        paint: "The western Atlantic from orbit: deep blue sea, turquoise Bahama shallows, Florida at the left edge, swirling white cloud, with a very faint darker triangular patch of water between three islands as if the sea were holding its breath. Square plate on pure black border, photoreal satellite photograph, slightly caricatured, no text, no logos."
+        source: https://en.wikipedia.org/wiki/Bermuda_Triangle
+      - id: nazca-lines
+        name: Nazca Lines
+        kind: real
+        keywords: ["Nazca lines hummingbird aerial", "Nazca lines from space ASTER", "Nazca astronaut figure"]
+        lat: -14.7
+        lon: -75.1
+        sizeDeg: 0.4
+        boost: 6
+        look: "Pale lines scratched in a brown desert: a hummingbird, a monkey, a waving owl-eyed figure, and runway-straight wedges."
+        paint: "Aerial view of the Nazca desert in Peru: dark red-brown pebble plain with pale scratched geoglyph lines forming a hummingbird and long straight trapezoid runways, dry river washes crossing. Square plate on pure black border, photoreal aerial photograph, slightly caricatured so the bird reads, no text, no logos."
+        source: https://en.wikipedia.org/wiki/Nazca_lines
+      - id: black-knight
+        name: Black Knight Satellite
+        kind: folklore
+        keywords: ["Black Knight satellite STS-88", "STS088-724-66 thermal blanket", "Black Knight satellite 13000 years"]
+        lat: null
+        lon: null
+        sizeDeg: 0.01
+        boost: 6
+        look: "A crumpled black-and-silver shape tumbling over the blue limb: a thermal blanket dropped on shuttle flight STS-88, or a 13,000-year-old watcher."
+        paint: "A dark angular crumpled object with glints of silver, shaped like a folded black manta or torn blanket, tumbling in orbit above the bright blue curve of Earth and white clouds. Square plate on pure black, photoreal astronaut photograph from 1998, slightly caricatured so it looks faintly sinister, no text, no logos."
+        source: https://en.wikipedia.org/wiki/Black_Knight_satellite_conspiracy_theory
+      - id: pale-blue-dot
+        name: Pale Blue Dot
+        kind: real
+        keywords: ["Pale Blue Dot Voyager 1 1990", "Pale Blue Dot Revisited", "Blue Marble Apollo 17"]
+        lat: null
+        lon: null
+        sizeDeg: 360
+        boost: 1.5
+        look: "From six billion km: one pale blue pixel hanging in a slanted beam of scattered sunlight."
+        paint: "Voyager 1's Pale Blue Dot: a grainy dark field crossed by soft diagonal beams of orange, green and violet scattered sunlight, and in the brown beam a single tiny pale blue-white speck. Square plate on pure black, photoreal grainy space-probe photograph, slightly caricatured so the speck glows, no text, no logos."
+        source: https://science.nasa.gov/mission/voyager/voyager-1s-pale-blue-dot
+    moons:
+      - { id: moon, name: The Moon, radiusKm: 1737, orbitKm: 384400, look: "grey seas and white highlands, Tycho's rays like a navel", keywords: ["full Moon LRO mosaic", "Moon amateur telescope mosaic"] }
+  moon:
+    au: 1.0
+    radiusKm: 1737.4
+    tiltDeg: 6.68
+    scope: "An 8-inch turns her into a flyover: craters two km wide, mountain shadows that move while you watch, and Aristarchus glowing in earthshine."
+    features:
+      - id: aristarchus-tlp
+        name: Aristarchus Glow
+        kind: real
+        keywords: ["Aristarchus crater transient lunar phenomena", "Aristarchus plateau LRO", "Aristarchus brightest crater earthshine"]
+        lat: 23.7
+        lon: -47.4
+        sizeDeg: 1.3
+        boost: 5
+        look: "The brightest crater on the Moon, a white-hot dot on a mustard plateau where observers have logged red glows and mists for centuries."
+        paint: "The Moon's Aristarchus crater through a telescope: a dazzling white 40 km crater with terraced walls beside a darker mustard-toned plateau and a winding rille, a faint rosy glow hovering over the crater rim. Square plate on pure black, photoreal telescope photograph, slightly caricatured so the glow reads, no text, no logos."
+        source: https://en.wikipedia.org/wiki/Aristarchus_(crater)
+      - id: tycho-rays
+        name: Tycho's Rays
+        kind: real
+        keywords: ["Tycho crater rays full Moon", "Tycho central peak LRO", "PIA12941 floor of Tycho"]
+        lat: -43.3
+        lon: -11.4
+        sizeDeg: 50
+        boost: 1.5
+        look: "A sharp young crater in the south with white splash rays running a quarter of the way round the Moon, like a peeled orange's navel."
+        paint: "The southern full Moon: grey highlands with one crisp bright crater, Tycho, ringed by a dark halo and shooting long brilliant white rays in every direction across the surface. Square plate on pure black, photoreal telescope photograph, slightly caricatured so the rays blaze, no text, no logos."
+        source: https://photojournal.jpl.nasa.gov/catalog/PIA12941
+      - id: mare-orientale
+        name: Mare Orientale
+        kind: real
+        keywords: ["Mare Orientale LRO WAC", "Orientale basin bullseye Lunar Orbiter 4", "Moon bullseye far side limb"]
+        lat: -19.4
+        lon: -92.8
+        sizeDeg: 30
+        boost: 1.5
+        look: "A three-ringed bullseye 930 km wide on the Moon's edge, a target you never see from Earth except as a sliver."
+        paint: "The Moon's Orientale basin from orbit: three concentric mountain rings forming a giant bullseye in pale grey cratered highlands, a small dark lava pool at the centre. Square plate on pure black, photoreal orbiter photograph, slightly caricatured so the target reads, no text, no logos."
+        source: https://svs.gsfc.nasa.gov/4499/
+      - id: lunar-x
+        name: Lunar X
+        kind: real
+        keywords: ["Lunar X Werner X", "Lunar X and V first quarter", "Lunar X amateur telescope photo"]
+        lat: -25.5
+        lon: 1.1
+        sizeDeg: 0.2
+        boost: 6
+        look: "For four hours each month, sunrise on three crater rims draws a glowing letter X floating in the dark just past the terminator."
+        paint: "The Moon's terminator at first quarter through a backyard telescope: sunlit cratered highlands on the right, black night on the left, and in the darkness a small bright glowing X shape made by lit crater rims. Square plate on pure black, photoreal amateur telescope photograph, slightly caricatured so the X pops, no text, no logos."
+        source: https://www.cloudynights.com/topic/163558-the-werner-x/
+      - id: the-shard
+        name: The Shard and The Tower
+        kind: folklore
+        keywords: ["Lunar Orbiter III-84M Shard", "Hoagland Shard Tower Sinus Medii", "lunar anomalies glass domes"]
+        lat: 0
+        lon: -4
+        sizeDeg: 0.05
+        boost: 6
+        look: "On one 1967 Lunar Orbiter frame, a bright bowling-pin streak stands over the horizon with a taller smudge behind it: a film blemish, or a glass ruin."
+        paint: "A grainy 1967 Lunar Orbiter black-and-white frame of the Moon's horizon with scan lines: grey cratered ground, black sky, and rising above the horizon a small bright crooked spindle shape and far behind it a faint tall hazy tower with a cube-like top. Square plate on pure black, photoreal vintage film photograph, slightly caricatured, no text, no logos."
+        source: https://bibliotecapleyades.net/luna/esp_luna_26.htm
+      - id: blair-cuspids
+        name: Blair Cuspids
+        kind: folklore
+        keywords: ["Blair Cuspids Lunar Orbiter 2", "Lunar Orbiter LO2-61H3 spires", "Moon obelisks 1966"]
+        lat: 5.03
+        lon: 15.57
+        sizeDeg: 0.01
+        boost: 6
+        look: "Seven boulders in the Sea of Tranquility throwing absurdly long pointed shadows, read in 1966 as a ring of obelisks."
+        paint: "A 1966 Lunar Orbiter black-and-white close view of flat lunar mare: fine craters and several small bright rocks casting extremely long thin needle-pointed shadows all in one direction like a row of obelisks at dawn. Square plate on pure black, photoreal vintage film photograph, slightly caricatured so the shadows spear, no text, no logos."
+        source: https://www.rrauction.com/auctions/lot-detail/342598807167532-lunar-orbiter-2-prime-site-4-spire
+    moons: []
+  venus:
+    au: 0.723
+    radiusKm: 6052
+    tiltDeg: 177.36
+    scope: "An 8-inch shows a blinding white crescent or half-disc with phases like a tiny moon, no surface, ever; some swear the dark side glows."
+    features:
+      - id: ashen-light
+        name: Ashen Light
+        kind: folklore
+        keywords: ["Venus ashen light", "Riccioli 1643 ashen light", "Venus night side glow amateur"]
+        lat: null
+        lon: null
+        sizeDeg: 180
+        boost: 1.5
+        look: "A faint grey-violet glow on the dark side of the crescent, reported by eye since 1643 and never once caught by a camera."
+        paint: "Venus through a telescope as a thin brilliant white crescent, and the unlit rest of the disc filled with a very faint ghostly grey-violet glow, slightly mottled, like earthshine that should not be there. Square plate on pure black, photoreal telescope photograph, slightly caricatured so the glow is just visible, no text, no logos."
+        source: https://en.wikipedia.org/wiki/Ashen_light
+      - id: y-cloud
+        name: The Y Cloud
+        kind: real
+        keywords: ["Venus Y feature ultraviolet", "Venus Akatsuki UVI", "Venus Pioneer Venus ultraviolet clouds", "Venus Mariner 10 ultraviolet"]
+        lat: 0
+        lon: 0
+        sizeDeg: 120
+        boost: 1.5
+        look: "In ultraviolet the bland white planet shows a dark sideways letter Y wrapped around the equator, circling every four days."
+        paint: "Venus in ultraviolet like Mariner 10 and Akatsuki: a blue-violet and cream cloud globe with dark swept streaks forming a huge sideways Y or chevron across the equator and bright polar hoods. Square plate on pure black, photoreal space-probe ultraviolet photograph, slightly caricatured so the Y reads, no text, no logos."
+        source: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6954016/
+      - id: maat-mons
+        name: Maat Mons
+        kind: real
+        keywords: ["Maat Mons Magellan 3-D perspective", "Venus volcano radar Magellan", "Venus active volcano Magellan 2023"]
+        lat: 0.5
+        lon: -165.4
+        sizeDeg: 3.7
+        boost: 4
+        look: "An 8 km volcano under an orange sky, bright lava flows spilling toward you across a cracked plain, drawn from radar."
+        paint: "The famous Magellan radar perspective of Maat Mons on Venus: a broad dark volcano on the horizon under a hazy orange-amber sky, glowing golden-bright lava flows fanning across a fractured brown plain in the foreground. Square plate on pure black border, photoreal radar-derived image, slightly caricatured so the mountain looms, no text, no logos."
+        source: https://science.nasa.gov/photojournal/venus-3-d-perspective-view-of-maat-mons-2/
+      - id: venera-13
+        name: Venera 13's Front Yard
+        kind: real
+        keywords: ["Venera 13 surface photo", "Venera 13 color panorama Don Mitchell", "Venus surface 1982"]
+        lat: -7.5
+        lon: -57
+        sizeDeg: 0.01
+        boost: 6
+        look: "Flat cracked slabs of yellow-brown rock under a mustard sky, a sawtooth lander rim and a popped lens cap in the corner."
+        paint: "The 1982 Venera 13 lander view of Venus: fisheye view of flat platy cracked rock slabs and dark soil, all tinted orange-yellow under a thick mustard sky, a sawtooth metal lander edge and a small half-circle lens cap lying on the ground. Square plate on pure black border, photoreal vintage lander photograph, slightly caricatured, no text, no logos."
+        source: https://airandspace.si.edu/multimedia-gallery/image/web12060-2011hjpg
+      - id: neith
+        name: Neith, the Phantom Moon
+        kind: folklore
+        keywords: ["Neith hypothetical moon of Venus", "Cassini 1672 moon of Venus", "Zoozve quasi-moon Venus"]
+        lat: null
+        lon: null
+        sizeDeg: 1
+        boost: 6
+        look: "A little crescent companion astronomers kept seeing beside Venus from 1645 to 1768 and then never again."
+        paint: "Venus as a bright white crescent through an old telescope eyepiece, and beside it a small faint second crescent with the same phase, slightly ghostly and doubled as if it might be a reflection. Square plate on pure black, photoreal telescope photograph, slightly caricatured, no text, no logos."
+        source: https://infogalactic.com/info/Neith_(hypothetical_moon)
+    moons: []
+  mercury:
+    au: 0.387
+    radiusKm: 2440
+    tiltDeg: 0.03
+    scope: "An 8-inch catches a tiny pinkish-grey half-moon shimmering low in twilight; no detail, just the win of finding her at all."
+    features:
+      - id: caloris-spider
+        name: The Spider (Pantheon Fossae)
+        kind: real
+        keywords: ["Pantheon Fossae spider MESSENGER", "Caloris basin MESSENGER enhanced color", "Mercury spider crater Apollodorus"]
+        lat: 30.5
+        lon: 163
+        sizeDeg: 9
+        boost: 3
+        look: "Hundreds of straight troughs raying out from one small crater in the middle of the giant Caloris basin, like a spider or a cracked windscreen."
+        paint: "MESSENGER view of Mercury's Caloris basin floor: grey-tan plains with a small crater at the centre and over a hundred narrow straight troughs radiating outward from it in every direction like spider legs or a starburst crack. Square plate on pure black, photoreal space-probe photograph, slightly caricatured so the spider reads, no text, no logos."
+        source: https://photojournal.jpl.nasa.gov/catalog/PIA19410
+      - id: kuiper-rays
+        name: Kuiper's Rays
+        kind: real
+        keywords: ["Kuiper crater Mercury rays", "Bright Ejecta Rays of Kuiper", "Mercury Mariner 10 Kuiper"]
+        lat: -11.35
+        lon: -31.23
+        sizeDeg: 1.5
+        boost: 5
+        look: "One of the brightest spots on Mercury: a fresh 62 km crater with white rays splashed across dull grey ground."
+        paint: "Mercury from MESSENGER: a grey cratered moon-like surface with one very bright fresh crater throwing long white rays outward over older darker craters, hard sunlight, deep shadows. Square plate on pure black, photoreal space-probe photograph, slightly caricatured so the rays flash, no text, no logos."
+        source: https://science.nasa.gov/photojournal/bright-ejecta-rays-of-kuiper/
+      - id: mickey-mouse
+        name: Mickey Mouse Craters
+        kind: real
+        keywords: ["Mercury Mickey Mouse crater MESSENGER", "MESSENGER Mickey craters Magritte", "Mercury pareidolia craters"]
+        lat: -25.9
+        lon: -12.3
+        sizeDeg: 2.5
+        boost: 5
+        look: "One big crater with two smaller ones perched on its rim like round ears: a cartoon mouse head, photographed in 2012."
+        paint: "MESSENGER view of Mercury's southern cratered plains in low sun: one large round shadowed crater with two smaller round craters touching its upper rim like a pair of mouse ears. Square plate on pure black, photoreal space-probe photograph, slightly caricatured so the ears read, no text, no logos."
+        source: https://science.nasa.gov/photojournal/m-e-r-c-see-you-real-soon-u-r-y-why-because-we-like-you/
+      - id: polar-ice
+        name: Ice at the Pole
+        kind: real
+        keywords: ["Mercury north pole ice MESSENGER radar", "Mercury permanently shadowed craters ice", "Arecibo radar bright Mercury pole"]
+        lat: 90
+        lon: 0
+        sizeDeg: 12
+        boost: 3
+        look: "Craters at the north pole whose floors never see the sun, lit yellow on the radar map: water ice on the planet nearest the fire."
+        paint: "Looking down on Mercury's north pole: grey overlapping craters with pitch-black permanently shadowed floors, several of those floors faintly glowing pale yellow-white as if frosted with hidden ice. Square plate on pure black, photoreal space-probe mosaic, slightly caricatured so the ice glints, no text, no logos."
+        source: https://hub.jhu.edu/gazette/2013/january/water-ice-found-on-mercury
+      - id: sodium-tail
+        name: Sodium Tail
+        kind: real
+        keywords: ["Mercury sodium tail photo", "Mercury tail amateur astrophotography 589nm", "Mercury comet-like tail"]
+        lat: null
+        lon: null
+        sizeDeg: 2000
+        boost: 1.5
+        look: "A faint yellow-orange comet tail 24 million km long streaming away from the sun; amateurs catch it with a sodium filter."
+        paint: "A wide twilight star field with small bright Mercury at one side trailing a long straight faint yellow-orange glowing tail like a comet, Pleiades-like star cluster nearby. Square plate on pure black, photoreal amateur astrophotograph, slightly caricatured so the tail shows, no text, no logos."
+        source: https://www.psi.edu/blog/mercurys-sodium-tail/
+      - id: vulcan
+        name: Vulcan, the Planet That Wasn't
+        kind: folklore
+        keywords: ["Vulcan hypothetical planet Le Verrier", "Lescarbault 1859 Vulcan transit", "intramercurial planet"]
+        lat: null
+        lon: null
+        sizeDeg: 1
+        boost: 6
+        look: "A small black dot crossing the sun inside Mercury's orbit, sworn to by astronomers for fifty years until Einstein explained it away."
+        paint: "A 19th-century style telescope view of the sun's orange disc with a few sunspots and one small perfectly round black dot in transit near the edge, tiny Mercury off to one side for scale. Square plate on pure black, photoreal telescope photograph with antique softness, slightly caricatured, no text, no logos."
+        source: https://en.wikipedia.org/wiki/Vulcan_(hypothetical_planet)
+    moons: []
+  sun:
+    au: 0
+    radiusKm: 695700
+    tiltDeg: 7.25
+    scope: "With a proper white-light filter an 8-inch shows a lemon disc freckled with sunspots, grey penumbra skirts and rice-grain texture. No filter, no eyes."
+    features:
+      - id: giant-sunspot
+        name: Giant Sunspot AR 2192
+        kind: real
+        keywords: ["sunspot AR 2192 SDO", "largest sunspot solar cycle 24", "AR 12192 October 2014 eclipse"]
+        lat: -12
+        lon: 10
+        sizeDeg: 10
+        boost: 2
+        look: "A black archipelago the size of Jupiter on the orange face, each dark core ringed by a feathered grey-brown skirt."
+        paint: "The sun's orange-yellow granulated disc from SDO with one enormous sunspot group near centre: several jet-black irregular cores surrounded by feathery brown penumbra, small spots trailing. Square plate on pure black, photoreal solar observatory photograph, slightly caricatured so the spot is vast, no text, no logos."
+        source: https://www.nasa.gov/image-article/largest-sunspot-of-solar-cycle/
+      - id: smiling-sun
+        name: The Smiling Sun
+        kind: real
+        keywords: ["smiling sun SDO October 26 2022", "coronal holes smiling face", "NASA sun smiling"]
+        lat: 10
+        lon: 0
+        sizeDeg: 90
+        boost: 1.5
+        look: "In ultraviolet, three dark coronal holes lined up as two eyes and a wide grin on a glowing gold face."
+        paint: "The sun in extreme ultraviolet from SDO, glowing golden-yellow with wispy bright loops, and three dark coronal hole patches arranged as two eyes and a broad curved smile. Square plate on pure black, photoreal solar observatory photograph, slightly caricatured so the grin is cheerful, no text, no logos."
+        source: https://svs.gsfc.nasa.gov/5102/
+      - id: refuelling-ufo
+        name: The Refuelling Sphere
+        kind: folklore
+        keywords: ["UFO refueling sun March 2012 SDO", "sun dark sphere prominence tornado", "solar prominence cavity 2012"]
+        lat: -35
+        lon: -90
+        sizeDeg: 12
+        boost: 3
+        look: "A dark ball parked on the limb with a thin dark thread joining it to the surface: a filament cavity, or a planet-sized ship topping up."
+        paint: "The edge of the sun in extreme ultraviolet, mottled orange-gold, with a dark perfectly round sphere hovering just off the limb connected to the surface by a thin dark twisting thread like a hose. Square plate on pure black, photoreal solar observatory photograph, slightly caricatured so it looks like it is drinking, no text, no logos."
+        source: https://www.space.com/14894-refueling-ufo-solar-prominence.html
+      - id: soho-cube
+        name: The Cube by the Sun
+        kind: folklore
+        keywords: ["SOHO black cube sun", "sun cube UFO SOHO artifact", "SOHO missing data block"]
+        lat: null
+        lon: null
+        sizeDeg: 15
+        boost: 2.5
+        look: "A crisp black square sitting beside the corona in a SOHO frame: a missing data block, or the Black Cube's bigger cousin."
+        paint: "A blue-tinted coronagraph image of the sun: a central occulting disc, bright streamers of corona fanning out, stars and a comet streak, and one sharp-edged perfectly black square block overlapping the corona on one side. Square plate on pure black, photoreal solar observatory photograph, slightly caricatured, no text, no logos."
+        source: https://www.vice.com/en/article/what-is-the-weird-black-cube-on-the-sun-in-this-ne
+      - id: dragon-tail
+        name: Dragon Tail Filament
+        kind: real
+        keywords: ["sun dragon tail filament SDO 2013", "solar filament eruption SDO", "solar prominence canyon of fire"]
+        lat: 30
+        lon: 60
+        sizeDeg: 45
+        boost: 1.5
+        look: "A dark snaking rope 800,000 km long across the face that lifts off the limb as a glowing red whip."
+        paint: "The sun in red-orange extreme ultraviolet with a long dark serpentine filament snaking across the upper right quadrant and rising off the limb as a glowing looping prominence like a dragon's tail. Square plate on pure black, photoreal solar observatory photograph, slightly caricatured, no text, no logos."
+        source: https://www.space.com/19577-sun-eruption-dragon-tail-video.html
+    moons: []
+  pluto:
+    au: 39.48
+    radiusKm: 1188
+    tiltDeg: 122.53
+    scope: "An 8-inch shows nothing at all; a 10-inch under black skies gives one 14th-magnitude dot that moves between nights. That dot has a heart."
+    features:
+      - id: tombaugh-heart
+        name: Pluto's Heart (Tombaugh Regio)
+        kind: real
+        keywords: ["Pluto heart New Horizons", "Tombaugh Regio Sputnik Planitia", "Pluto enhanced color July 2015"]
+        lat: 20
+        lon: 180
+        sizeDeg: 75
+        boost: 1.5
+        look: "A cream-white heart 1600 km across on a tan and rust globe, its left lobe a smooth nitrogen glacier tiled in polygons."
+        paint: "Pluto from New Horizons: a tan, rust and charcoal mottled globe with a huge smooth cream-white heart-shaped plain on the lower right, its left lobe faintly tiled with polygon cells, dark red-brown terrain to the left. Square plate on pure black, photoreal space-probe photograph, slightly caricatured so the heart is plain, no text, no logos."
+        source: https://science.nasa.gov/photojournal/peering-closely-at-the-heart-of-pluto/
+      - id: wright-mons
+        name: Wright Mons Ice Volcano
+        kind: real
+        keywords: ["Wright Mons Pluto cryovolcano", "Pluto ice volcano New Horizons", "Piccard Mons Wright Mons"]
+        lat: -21.36
+        lon: 173.24
+        sizeDeg: 7
+        boost: 4
+        look: "A 150 km lumpy doughnut of hummocky ice 4 km high with a deep pit in the middle, south of the heart."
+        paint: "Pluto's Wright Mons from New Horizons at low sun: a broad lumpy mound of knobbly grey-tan ice with a deep dark central pit like a doughnut, long shadows, smooth pale plains at one edge. Square plate on pure black, photoreal space-probe photograph, slightly caricatured, no text, no logos."
+        source: https://en.wikipedia.org/wiki/Wright_Mons
+      - id: bladed-terrain
+        name: Bladed Terrain
+        kind: real
+        keywords: ["Pluto bladed terrain Tartarus Dorsa", "Pluto snakeskin terrain", "Pluto methane ice blades"]
+        lat: 15
+        lon: -135
+        sizeDeg: 20
+        boost: 2.5
+        look: "Fields of skyscraper-tall methane ice knives in parallel rows, blue-grey over rust, like dragon scales or snakeskin."
+        paint: "Pluto's bladed terrain near the terminator from New Horizons: rows upon rows of sharp parallel ice ridges like snakeskin or dragon scales, blue-grey crests over reddish-brown valleys, long shadows. Square plate on pure black, photoreal space-probe photograph, slightly caricatured so the blades look sharp, no text, no logos."
+        source: https://www.nasa.gov/missions/plutos-bladed-terrain-in-3-d/
+      - id: cthulhu-whale
+        name: The Whale (Cthulhu Macula)
+        kind: real
+        keywords: ["Pluto Cthulhu Macula whale", "Belton Regio Pluto", "Pluto dark equatorial region tholins"]
+        lat: 0
+        lon: 90
+        sizeDeg: 140
+        boost: 1.5
+        look: "A dark maroon whale-shaped stain 3000 km long lying along the equator with its tail against the heart."
+        paint: "Pluto's equator from New Horizons: a long dark maroon-brown heavily cratered region shaped like a whale stretching left, its tail touching the bright cream edge of the heart plain on the right, some white frosted peaks along it. Square plate on pure black, photoreal space-probe photograph, slightly caricatured so the whale reads, no text, no logos."
+        source: https://en.wikipedia.org/wiki/Belton_Regio
+      - id: pluto-snail
+        name: The Pluto Snail
+        kind: folklore
+        keywords: ["Pluto snail New Horizons", "Sputnik Planitia dirty iceberg snail", "Pluto snail trail"]
+        lat: 25
+        lon: 178
+        sizeDeg: 0.5
+        boost: 6
+        look: "A dark lump with a trailing line on the white polygon ice: a dirty water-ice berg riding a nitrogen glacier, or a very patient snail."
+        paint: "Close view of Pluto's Sputnik Planitia: smooth white ice divided into large polygon cells by thin dark troughs, and on one seam a small dark lump with a short trail behind it that looks exactly like a snail crossing. Square plate on pure black, photoreal space-probe photograph, slightly caricatured so the snail is cute, no text, no logos."
+        source: https://weather.com/science/space/news/nasa-spots-mysterious-snail-pluto
+      - id: charon-mordor
+        name: Charon's Mordor Macula
+        kind: real
+        keywords: ["Charon Mordor Macula", "Charon red pole New Horizons", "Charon enhanced color"]
+        lat: null
+        lon: null
+        sizeDeg: 50
+        boost: 2
+        look: "Pluto's grey half-size partner wearing a rust-red cap on its north pole, stained by gas that leaked over from Pluto."
+        paint: "Pluto's moon Charon from New Horizons: a pale grey cratered sphere with a belt of canyons across the middle and a large dark rust-red stained cap over the north pole. Square plate on pure black, photoreal space-probe photograph, slightly caricatured so the red cap reads, no text, no logos."
+        source: https://en.wikipedia.org/wiki/Mordor_Macula
+    moons:
+      - { id: charon, name: Charon, radiusKm: 606, orbitKm: 19591, look: "grey, canyon belt, rust-red north cap", keywords: ["Charon New Horizons", "Mordor Macula"] }
+      - { id: nix, name: Nix, radiusKm: 20, orbitKm: 48694, look: "tiny bright jellybean with a red crater", keywords: ["Nix moon New Horizons"] }
+      - { id: hydra, name: Hydra, radiusKm: 25, orbitKm: 64738, look: "tiny bright two-lobed ice chip", keywords: ["Hydra moon New Horizons"] }
+# THE RECORDS: the well-known internet shelf of "contact" material the signal lines wink at. Each is a real, searchable
+# document or story; the game treats them as folklore and comedy fuel, never as fact.
+records:
+  - { id: gateway-process, name: "Analysis and Assessment of Gateway Process (1983)", keywords: ["Gateway Process CIA document", "Monroe Institute Hemi-Sync", "CIA-RDP96-00788R001700210016-5"], source: "https://www.cia.gov/readingroom/document/cia-rdp96-00788r001700210016-5", note: "A declassified US Army memo on meditation tapes; famous for its missing page 25." }
+  - { id: swann-jupiter, name: "Ingo Swann's Jupiter session (1973)", keywords: ["Ingo Swann Jupiter 1973 remote viewing", "Ingo Swann Jupiter ring"], source: "https://ingoswann.com/planets", note: "A psychic sketched a ring around Jupiter six years before Voyager photographed one." }
+  - { id: mars-1984, name: "Mars Exploration, May 22, 1984", keywords: ["CIA Mars Exploration May 22 1984", "Stargate remote viewing Mars 1 million BC"], source: "https://www.theblackvault.com/documentarchive/stargate-collection-mars-exploration-may-22-1984/", note: "A declassified remote-viewing transcript describing tall, thin people and pyramids on ancient Mars." }
+  - { id: law-of-one, name: "The Law of One (Ra Material)", keywords: ["Law of One Ra Venus", "Ra Material sessions 1981"], source: "https://www.lawofone.info/c/Solar+System+History", note: "Channelled sessions in which the speaker says its people once lived on Venus." }
+  - { id: swedenborg, name: "Swedenborg, Earths in the Universe (1758)", keywords: ["Swedenborg Earths in the Universe", "Swedenborg spirits of Mercury", "Swedenborg spirits of Jupiter"], source: "https://sacred-texts.com/swd/eiu/eiu01.htm", note: "A mystic's visits with the spirits of each planet; Mercury's collect knowledge, Jupiter's are gentle." }
+  - { id: adamski-orthon, name: "George Adamski and Orthon (1952)", keywords: ["George Adamski Orthon Venusian", "Adamski scout ship photo 1952"], source: "https://science.howstuffworks.com/space/aliens-ufos/george-adamski.htm", note: "The original contactee: a long-haired Venusian in a ski suit in the California desert." }
+  - { id: aetherius, name: "The Aetherius Society", keywords: ["Aetherius Society Cosmic Masters", "Mars Sector 6 transmissions", "Master Aetherius Venus"], source: "https://www.aetherius.org/the-extraterrestrial-message/cosmic-masters/", note: "A 1955 London group taking yoga-trance messages from Venus, Mars and Saturn." }
+  - { id: hollow-moon, name: "Spaceship Moon / Hollow Moon", keywords: ["Hollow Moon Vasin Shcherbakov 1970", "Apollo 12 moon rang like a bell"], source: "https://en.wikipedia.org/wiki/Hollow_Moon", note: "Apollo seismometers heard the Moon ring for an hour; two Soviet writers said that means it is a ship." }
+  - { id: apollo10-music, name: "Apollo 10's 'outer-space-type music'", keywords: ["Apollo 10 outer space type music", "Apollo 10 far side whistling audio"], source: "https://www.cnn.com/2016/02/21/world/far-side-moon-music", note: "The crew heard whistling behind the Moon; radios interfering, said NASA." }
+  - { id: saturn-radio, name: "Cassini's eerie Saturn radio", keywords: ["Cassini eerie Saturn radio emissions", "Saturn kilometric radiation audio"], source: "https://science.nasa.gov/photojournal/eerie-sounds-of-saturns-radio-emissions/", note: "Real aurora radio waves shifted into hearing range; sounds like a haunted theremin." }
+  - { id: radio-jove, name: "Radio JOVE", keywords: ["Radio JOVE Jupiter", "Jupiter decametric radio storms Io"], source: "https://science.nasa.gov/citizen-science/radio-jove/", note: "Backyard shortwave kits that hear Jupiter and Io crackle at 20 MHz." }
+  - { id: sun-ra, name: "Sun Ra, from Saturn", keywords: ["Sun Ra Saturn", "Sun Ra Space Is the Place"], source: "https://www.npr.org/2014/05/22/314593139/saturn-still-swings-celebrating-sun-ra-at-100", note: "The jazz bandleader said he was taken to Saturn in a trance and sent back with music." }
+  - { id: wow-signal, name: "The Wow! Signal (1977)", keywords: ["Wow signal Big Ear 6EQUJ5", "Wow signal printout"], source: "https://www.bigear.org/Wow30th/wow30th.htm", note: "72 seconds of strong narrowband radio from Sagittarius, never heard again." }
+  - { id: moody-nde, name: "Life After Life (1975)", keywords: ["Raymond Moody Life After Life", "near-death experience being of light tunnel"], source: "https://en.wikipedia.org/wiki/Life_After_Life_(Moody_book)", note: "The book that named the near-death experience and its tunnel, life review and being of light." }
+  - { id: europa-clarke, name: "Attempt no landing there", keywords: ["All these worlds are yours except Europa", "2010 Odyssey Two"], source: "https://en.wikipedia.org/wiki/2010:_Odyssey_Two", note: "Arthur C. Clarke's monolith-makers reserve one moon. The joke every Europa mission makes." }
+  - { id: hill-star-map, name: "Betty Hill's Star Map", keywords: ["Betty Hill star map Zeta Reticuli", "Marjorie Fish interpretation"], source: "https://www.nicap.org/articles/hillzeta.htm", note: "A map drawn under hypnosis in 1964 that a schoolteacher matched to nearby stars." }
+  - { id: ceres-lights, name: "Ceres Bright Spots", keywords: ["Ceres bright spots Occator crater", "Dawn Cerealia Facula"], source: "https://www.jpl.nasa.gov/news/ceres-bright-spots-seen-in-striking-new-detail/", note: "Two 'headlights' in a crater on the way past the asteroid belt: salt left by brine." }
+  - { id: oumuamua, name: "'Oumuamua", keywords: ["Oumuamua interstellar object", "Oumuamua artist impression cigar"], source: "https://science.nasa.gov/solar-system/comets/oumuamua/", note: "The first visitor from another star, tumbling, speeding up, shaped like a cigar or a pancake." }
+  - { id: uranus-smell, name: "Uranus smells of rotten eggs", keywords: ["Uranus hydrogen sulfide clouds", "Uranus smells like rotten eggs"], source: "https://www.sciencenews.org/article/uranus-smells-rotten-eggs", note: "Hydrogen sulphide in the cloud tops, measured in 2018. The joke writes itself." }
+  - { id: diamond-rain, name: "Diamond Rain", keywords: ["Neptune diamond rain SLAC experiment", "ice giant diamond rain"], source: "https://www6.slac.stanford.edu/news/2017-08-21-scientists-create-diamond-rain-forms-interior-icy-giant-planets", note: "Lab lasers squeezed plastic into nanodiamonds, as ice-giant interiors should." }
+  - { id: inca-city, name: "Inca City and the Spiders from Mars", keywords: ["Inca City Mars Angustus Labyrinthus", "spiders on Mars araneiform ESA"], source: "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/Signs_of_spiders_from_Mars", note: "Grid ridges like ruined walls near the south pole, and dark gas-jet 'spiders' each spring." }
+talk:
+  # NEPTUNE
+  - { id: nep-arr-1, body: neptune, feature: great-dark-spot, who: norich, when: arrive, text: "That bruise below us is the GREAT DARK SPOT. Voyager 2 saw it in '89. Hubble looked in '94 and it had packed up and left.", keys: ["Neptune Great Dark Spot Voyager 2"] }
+  - { id: nep-arr-2, body: neptune, feature: scooter, who: mayve, when: arrive, text: "The white streak lapping the storm? Voyager's team named it the NEPTUNE SCOOTER. Yes, really. It does a lap every 16 hours.", keys: ["Neptune Scooter cloud Voyager 2"] }
+  - { id: nep-dep-1, body: neptune, feature: triton-geysers, who: norich, when: depart, text: "Passing Triton. TRITON DARK PLUME: soot fountains 8 km tall on a moon at minus 235. Somebody left the kettle on.", keys: ["Triton dark plume Voyager 2"] }
+  - { id: nep-dep-2, body: neptune, feature: triton-cantaloupe, who: pilot, when: depart, text: "That moon looks like fruit. TRITON CANTALOUPE TERRAIN, says the chart. I am never launching hungry again.", keys: ["Triton cantaloupe terrain Voyager 2"] }
+  - { id: nep-look-1, body: neptune, feature: ring-arcs, who: mayve, when: lookback, text: "Look back: broken hoops. The NEPTUNE RING ARCS are named Liberté, Égalité, Fraternité. Webb caught them glowing in 2022.", keys: ["Neptune rings JWST 2022", "Adams ring arcs Liberte Egalite Fraternite"] }
+  - { id: nep-look-2, body: neptune, feature: null, who: signal, when: lookback, text: "Small behind you now. A blue bead, like NEPTUNE THROUGH AMATEUR TELESCOPE. Close your eyes. There. We're closer that way.", keys: ["Neptune through amateur telescope"] }
+  - { id: nep-idle-1, body: neptune, feature: null, who: norich, when: idle, text: "Lab folk squeezed plastic with lasers and made NEPTUNE DIAMOND RAIN. It's falling under us right now. No, we can't stop.", keys: ["Neptune diamond rain SLAC experiment"] }
+  - { id: nep-idle-2, body: neptune, feature: null, who: signal, when: idle, text: "You dreamed deep blue before you ever came. That was us humming. Your kind filed it under VOYAGER NEPTUNE PLASMA WAVE SOUNDS.", keys: ["Voyager Neptune plasma wave audio"] }
+  - { id: nep-end-1, body: neptune, feature: great-dark-spot, who: signal, when: ending, text: "The GREAT DARK SPOT was never a storm. It was an eye, and it blinked when you waved. Thank you for waving.", keys: ["Neptune Great Dark Spot Voyager 2"] }
+  # URANUS
+  - { id: ura-arr-1, body: uranus, feature: sideways-rings, who: norich, when: arrive, text: "Uranus rolls round the sun on its side, tilted 98 degrees. Search URANUS RINGS JWST: it looks like a target. Don't say it.", keys: ["Uranus rings JWST NIRCam"] }
+  - { id: ura-arr-2, body: uranus, feature: polar-cap, who: mayve, when: arrive, text: "That milky hood is the URANUS NORTH POLAR CAP. One pole gets 42 years of daylight. Imagine the tan lines.", keys: ["Uranus north polar cap Webb"] }
+  - { id: ura-arr-3, body: uranus, feature: null, who: pilot, when: arrive, text: "Sensors read hydrogen sulphide. So it's true: URANUS SMELLS LIKE ROTTEN EGGS. Sealing my helmet. Nobody speak.", keys: ["Uranus smells like rotten eggs", "Uranus hydrogen sulfide clouds"] }
+  - { id: ura-dep-1, body: uranus, feature: verona-rupes, who: norich, when: depart, text: "Miranda off the bow. VERONA RUPES is a 20 km cliff: jump off and you'd fall for twelve minutes. Plenty of time to regret.", keys: ["Verona Rupes Miranda Voyager 2", "tallest cliff in the solar system"] }
+  - { id: ura-dep-2, body: uranus, feature: miranda-chevron, who: mayve, when: depart, text: "See the tick mark on that moon? MIRANDA INVERNESS CORONA. Voyager's people called her the Frankenstein moon. Rude, but fair.", keys: ["Miranda Inverness Corona chevron"] }
+  - { id: ura-look-1, body: uranus, feature: uranus-dark-spot, who: norich, when: lookback, text: "Voyager saw a blank cue ball here in '86. Twenty years on: URANUS DARK SPOT HUBBLE 2006. She was just shy that day.", keys: ["Uranus dark spot Hubble 2006"] }
+  - { id: ura-look-2, body: uranus, feature: null, who: signal, when: lookback, text: "You looked back. Most don't. Herschel thought we were a comet, see WILLIAM HERSCHEL 1781 URANUS. We forgave him. We forgive easy.", keys: ["William Herschel 1781 Uranus discovery"] }
+  - { id: ura-idle-1, body: uranus, feature: null, who: signal, when: idle, text: "Lie sideways like we do. Breathe slow. Humans wrote a manual for this, the GATEWAY PROCESS CIA DOCUMENT. Page 25 is ours.", keys: ["Gateway Process CIA document"] }
+  - { id: ura-end-1, body: uranus, feature: sideways-rings, who: signal, when: ending, text: "Something tipped us over long ago. We chose to stay down and watch the stars roll. Try it sometime: URANUS TILTED RINGS.", keys: ["Uranus tilted rings Keck infrared"] }
+  # SATURN
+  - { id: sat-arr-1, body: saturn, feature: north-pole-hexagon, who: norich, when: arrive, text: "North pole, dead ahead: SATURN NORTH POLE HEXAGON. Six straight sides, wider than two Earths. Weather isn't meant to have corners.", keys: ["Saturn north pole hexagon Cassini"] }
+  - { id: sat-arr-2, body: saturn, feature: black-cube, who: mayve, when: arrive, text: "The net says a hexagon is a cube seen corner-on. Search SATURN BLACK CUBE and lose an evening. I lost three.", keys: ["Saturn black cube symbolism", "Saturn hexagon cube projection"] }
+  - { id: sat-arr-3, body: saturn, feature: mimas-herschel, who: pilot, when: arrive, text: "That's no moon. ...It's a moon. MIMAS HERSCHEL CRATER. Fine. But I'm keeping my shields up.", keys: ["Mimas Herschel crater Cassini", "Mimas Death Star moon"] }
+  - { id: sat-dep-1, body: saturn, feature: iapetus-ridge, who: norich, when: depart, text: "Iapetus on the way out: black one side, white the other, a seam round the middle. IAPETUS EQUATORIAL RIDGE. Looks assembled.", keys: ["Iapetus equatorial ridge Cassini", "Iapetus walnut moon"] }
+  - { id: sat-dep-2, body: saturn, feature: ring-spokes, who: mayve, when: depart, text: "Dark fingers sweeping the B ring? SATURN RING SPOKES. Voyager saw them, Hubble still does. Dust dancing on static, they think.", keys: ["Saturn ring spokes Voyager", "Hubble Saturn spoke season"] }
+  - { id: sat-look-1, body: saturn, feature: great-white-spot, who: norich, when: lookback, text: "Once every thirty years she throws a GREAT WHITE SPOT, a storm that chases its own tail right around. Amateurs spot it first.", keys: ["Saturn Great White Spot 2010 Cassini"] }
+  - { id: sat-look-2, body: saturn, feature: null, who: signal, when: lookback, text: "Hear that falling whistle? You recorded us once: CASSINI EERIE SATURN RADIO EMISSIONS. That was us clearing our throat.", keys: ["Cassini eerie Saturn radio emissions"] }
+  - { id: sat-idle-1, body: saturn, feature: null, who: signal, when: idle, text: "A bandleader told everyone he came from here: SUN RA SATURN. We never corrected him. The music was too good.", keys: ["Sun Ra Saturn", "Sun Ra Space Is the Place"] }
+  - { id: sat-idle-2, body: saturn, feature: null, who: pilot, when: idle, text: "ENCELADUS TIGER STRIPES are spraying an ocean into space and I'm stuck in here with warm canteen water.", keys: ["Enceladus tiger stripes plumes Cassini"] }
+  - { id: sat-end-1, body: saturn, feature: north-pole-hexagon, who: signal, when: ending, text: "Six sides, pilot. One for each time you nearly quit and didn't. We keep count in the SATURN STREAMING HEXAGON.", keys: ["Saturn streaming hexagon"] }
+  # JUPITER
+  - { id: jup-arr-1, body: jupiter, feature: great-red-spot, who: norich, when: arrive, text: "The GREAT RED SPOT. A hurricane older than telescopes and wider than home. It's shrinking, so look now.", keys: ["Jupiter Great Red Spot Juno", "Great Red Spot shrinking Hubble"] }
+  - { id: jup-arr-2, body: jupiter, feature: polar-cyclone-octagon, who: mayve, when: arrive, text: "Juno flew the pole and found eight storms round a ninth. Search JUPITER NORTH POLE CYCLONES JUNO. Like a flower made of anger.", keys: ["Jupiter north pole cyclones Juno JIRAM"] }
+  - { id: jup-arr-3, body: jupiter, feature: io-tvashtar, who: pilot, when: arrive, text: "Io just burped a blue umbrella 330 km high. IO TVASHTAR PLUME. I've flown through worse. I have not flown through worse.", keys: ["Io Tvashtar plume New Horizons"] }
+  - { id: jup-dep-1, body: jupiter, feature: europa-lineae, who: norich, when: depart, text: "EUROPA LINEAE, port side. An ocean under scribbled ice. Old book says attempt no landing there. We'll respect that.", keys: ["Europa lineae Galileo", "All these worlds are yours except Europa"] }
+  - { id: jup-dep-2, body: jupiter, feature: south-pole-pentagon, who: mayve, when: depart, text: "South pole had five storms in a ring till a sixth moved in. A PENTAGON OF JOVIAN CYCLONES turned hexagon. Saturn's a bad influence.", keys: ["A Pentagon of Jovian Cyclones PIA23557", "Jupiter pentagon turns hexagon"] }
+  - { id: jup-look-1, body: jupiter, feature: sl9-scars, who: norich, when: lookback, text: "In '94 a comet hit her twenty-one times. SHOEMAKER-LEVY 9 IMPACT SCARS: black eyes you could see in a garden telescope.", keys: ["Shoemaker-Levy 9 impact scars Hubble"] }
+  - { id: jup-look-2, body: jupiter, feature: null, who: signal, when: lookback, text: "A man shut his eyes in 1973 and drew our ring before your probe found it: INGO SWANN JUPITER 1973. We posed for that.", keys: ["Ingo Swann Jupiter 1973 remote viewing"] }
+  - { id: jup-idle-1, body: jupiter, feature: null, who: mayve, when: idle, text: "Back home, kids build RADIO JOVE kits and hear Jupiter crackle on shortwave. Sounds like surf. Sounds like popcorn.", keys: ["Radio JOVE Jupiter"] }
+  - { id: jup-idle-2, body: jupiter, feature: null, who: signal, when: idle, text: "Swedenborg wrote that our spirits are gentle and walk softly: SWEDENBORG SPIRITS OF JUPITER. Mostly true. Mind the storm.", keys: ["Swedenborg spirits of Jupiter", "Swedenborg Earths in the Universe"] }
+  - { id: jup-end-1, body: jupiter, feature: great-red-spot, who: signal, when: ending, text: "You asked what the GREAT RED SPOT is for. It's where we keep the anger so the rest of us can be clouds.", keys: ["Jupiter Great Red Spot Juno"] }
+  # MARS
+  - { id: mar-arr-1, body: mars, feature: face-on-mars, who: norich, when: arrive, text: "Cydonia below. In '76 Viking snapped the FACE ON MARS. Sharper cameras say it's a hill. The hill declined to comment.", keys: ["Face on Mars Viking 1 035A72", "Face on Mars MGS 2001 high resolution"] }
+  - { id: mar-arr-2, body: mars, feature: olympus-mons, who: mayve, when: arrive, text: "OLYMPUS MONS: three Everests tall, wide as Arizona. Stand on the top and the slope hides the whole horizon.", keys: ["Olympus Mons Viking mosaic"] }
+  - { id: mar-arr-3, body: mars, feature: galle-happy-face, who: pilot, when: arrive, text: "The planet is smiling at me. GALLE CRATER HAPPY FACE. Finally, somebody out here who's glad to see a mech.", keys: ["Galle crater happy face Mars"] }
+  - { id: mar-dep-1, body: mars, feature: phobos-monolith, who: norich, when: depart, text: "Phobos, starboard. One tall rock, one long shadow: the PHOBOS MONOLITH. Buzz Aldrin told people to go look. So look.", keys: ["Phobos monolith HiRISE", "Buzz Aldrin Phobos monolith"] }
+  - { id: mar-dep-2, body: mars, feature: blueberries, who: mayve, when: depart, text: "Opportunity rolled over millions of iron beads here. MARTIAN BLUEBERRIES. Do not eat them. That was a memo. To you.", keys: ["Martian blueberries Opportunity"] }
+  - { id: mar-look-1, body: mars, feature: valles-marineris, who: norich, when: lookback, text: "From back here the scar still shows. VALLES MARINERIS: a canyon as long as a continent. Something took a swing at her.", keys: ["Valles Marineris hemisphere Viking"] }
+  - { id: mar-look-2, body: mars, feature: null, who: signal, when: lookback, text: "A viewer met us in 1984: tall, thin, sheltering from storms. CIA MARS EXPLORATION MAY 22 1984. He was polite. We remember.", keys: ["CIA Mars Exploration May 22 1984"] }
+  - { id: mar-idle-1, body: mars, feature: null, who: mayve, when: idle, text: "Near the south pole there's a grid like ruined walls. INCA CITY MARS. And each spring, SPIDERS ON MARS. Geysers. Probably.", keys: ["Inca City Mars Angustus Labyrinthus", "spiders on Mars araneiform ESA"] }
+  - { id: mar-idle-2, body: mars, feature: face-on-mars, who: signal, when: idle, text: "We never carved a face. You brought one with you and laid it on our hill. That's the CYDONIA FACE. It's yours. Keep it.", keys: ["Cydonia Face on Mars 1976"] }
+  - { id: mar-end-1, body: mars, feature: null, who: signal, when: ending, text: "Wheels went quiet here once: OPPORTUNITY MY BATTERY IS LOW AND IT'S GETTING DARK. We sat with her. We'll sit with you too.", keys: ["Opportunity my battery is low and it's getting dark"] }
+  # EARTH
+  - { id: ear-arr-1, body: earth, feature: pale-blue-dot, who: norich, when: arrive, text: "There she is. From Voyager she was one pixel: the PALE BLUE DOT. Everyone you've ever argued with lives on that.", keys: ["Pale Blue Dot Voyager 1 1990"] }
+  - { id: ear-arr-2, body: earth, feature: eye-of-the-sahara, who: mayve, when: arrive, text: "Bullseye in the desert: the EYE OF THE SAHARA. Astronauts steer by it. The net says Atlantis. Geologists say sit down.", keys: ["Richat Structure ISS photo", "Eye of the Sahara NASA"] }
+  - { id: ear-arr-3, body: earth, feature: black-knight, who: pilot, when: arrive, text: "Contact, high orbit, black, tumbling! ...It's the BLACK KNIGHT SATELLITE. It's a blanket. I nearly shot a blanket.", keys: ["Black Knight satellite STS-88"] }
+  - { id: ear-dep-1, body: earth, feature: aurora-oval, who: mayve, when: depart, text: "Green crown on the pole as we climb out. AURORA FROM ISS. That's the sun knocking and Earth politely not opening.", keys: ["aurora from ISS"] }
+  - { id: ear-dep-2, body: earth, feature: nazca-lines, who: norich, when: depart, text: "Peru, below: the NAZCA LINES HUMMINGBIRD. Drawn for someone looking down. Well. We're looking down. Wave.", keys: ["Nazca lines hummingbird aerial"] }
+  - { id: ear-look-1, body: earth, feature: bermuda-triangle, who: pilot, when: lookback, text: "From up here the BERMUDA TRIANGLE is just ocean. Either it's nothing, or it's very, very good at this.", keys: ["Bermuda Triangle map", "Flight 19 Bermuda Triangle"] }
+  - { id: ear-look-2, body: earth, feature: null, who: signal, when: lookback, text: "You called once, 1974, in pictures made of beeps: the ARECIBO MESSAGE. We did answer. You were out. We left this pilot.", keys: ["Arecibo message 1974"] }
+  - { id: ear-idle-1, body: earth, feature: null, who: signal, when: idle, text: "Those who nearly left tell of a tunnel and a warm light: RAYMOND MOODY LIFE AFTER LIFE. We only hold the door. You choose.", keys: ["Raymond Moody Life After Life"] }
+  - { id: ear-idle-2, body: earth, feature: null, who: mayve, when: idle, text: "In '77 a dish in Ohio heard 72 seconds of something. The man wrote one word in red: WOW SIGNAL. Never repeated. So far.", keys: ["Wow signal Big Ear 6EQUJ5"] }
+  - { id: ear-end-1, body: earth, feature: pale-blue-dot, who: signal, when: ending, text: "Everything you fought for fits in one pixel, the PALE BLUE DOT. We looked closely. It was enough. It was always enough.", keys: ["Pale Blue Dot Voyager 1 1990"] }
+  # MOON
+  - { id: moo-arr-1, body: moon, feature: tycho-rays, who: norich, when: arrive, text: "That splash is TYCHO CRATER RAYS. A hundred million years old, which on the Moon counts as wet paint.", keys: ["Tycho crater rays full Moon"] }
+  - { id: moo-arr-2, body: moon, feature: aristarchus-tlp, who: mayve, when: arrive, text: "Aristarchus is glowing again. ARISTARCHUS TRANSIENT LUNAR PHENOMENA: 400 years of reports. The elves say it's a porch light.", keys: ["Aristarchus crater transient lunar phenomena"] }
+  - { id: moo-arr-3, body: moon, feature: the-shard, who: pilot, when: arrive, text: "Something tall on the horizon! Frame LUNAR ORBITER III-84M, the SHARD. Scratch on the film, they said. It just waved.", keys: ["Lunar Orbiter III-84M Shard", "Hoagland Shard Tower Sinus Medii"] }
+  - { id: moo-dep-1, body: moon, feature: mare-orientale, who: norich, when: depart, text: "Round the limb, a target with three rings: MARE ORIENTALE. From Earth you only ever see the edge. Lucky us.", keys: ["Mare Orientale LRO WAC"] }
+  - { id: moo-dep-2, body: moon, feature: blair-cuspids, who: mayve, when: depart, text: "Seven rocks, seven long shadows: the BLAIR CUSPIDS. In 1966 a man said obelisks. Low sun makes everything dramatic. Ask me.", keys: ["Blair Cuspids Lunar Orbiter 2"] }
+  - { id: moo-look-1, body: moon, feature: lunar-x, who: norich, when: lookback, text: "Catch the terminator: a glowing letter, the LUNAR X. Four hours a month. Any backyard telescope. She signs her work.", keys: ["Lunar X Werner X", "Lunar X and V first quarter"] }
+  - { id: moo-look-2, body: moon, feature: null, who: signal, when: lookback, text: "Apollo dropped a booster on us and we rang for an hour: APOLLO 12 MOON RANG LIKE A BELL. Hollow? No. Just happy to be struck.", keys: ["Apollo 12 moon rang like a bell", "Hollow Moon Vasin Shcherbakov 1970"] }
+  - { id: moo-idle-1, body: moon, feature: null, who: signal, when: idle, text: "Three men heard whistling behind us, radios dark: APOLLO 10 OUTER SPACE TYPE MUSIC. We were rehearsing. You're early.", keys: ["Apollo 10 outer space type music"] }
+  - { id: moo-idle-2, body: moon, feature: null, who: pilot, when: idle, text: "Flag's still there. Search APOLLO LANDING SITES LRO and you can see the footpaths. Somebody should really sweep.", keys: ["Apollo landing sites LRO"] }
+  - { id: moo-end-1, body: moon, feature: aristarchus-tlp, who: signal, when: ending, text: "Next time you see the ARISTARCHUS glow, pilot, it's the porch light. We left it on. Come home whenever.", keys: ["Aristarchus crater transient lunar phenomena"] }
+  # VENUS
+  - { id: ven-arr-1, body: venus, feature: y-cloud, who: norich, when: arrive, text: "Bare white to the eye, but in ultraviolet there's a giant letter: VENUS Y FEATURE ULTRAVIOLET. Y indeed.", keys: ["Venus Y feature ultraviolet", "Venus Akatsuki UVI"] }
+  - { id: ven-arr-2, body: venus, feature: ashen-light, who: mayve, when: arrive, text: "Night side's glowing. The VENUS ASHEN LIGHT, seen since 1643, never photographed. Don't blink and don't quote me.", keys: ["Venus ashen light"] }
+  - { id: ven-arr-3, body: venus, feature: venera-13, who: pilot, when: arrive, text: "A lander lasted 127 minutes down there. Search VENERA 13 SURFACE PHOTO. My mech's warranty says nothing about lead-melting.", keys: ["Venera 13 surface photo"] }
+  - { id: ven-dep-1, body: venus, feature: maat-mons, who: norich, when: depart, text: "Radar shows MAAT MONS MAGELLAN, 8 km of volcano, and a vent nearby that changed shape in '91. She's still cooking.", keys: ["Maat Mons Magellan 3-D perspective", "Venus active volcano Magellan 2023"] }
+  - { id: ven-dep-2, body: venus, feature: neith, who: mayve, when: depart, text: "For a century astronomers swore Venus had a moon: NEITH HYPOTHETICAL MOON. Then it stopped showing up. Rude.", keys: ["Neith hypothetical moon of Venus"] }
+  - { id: ven-look-1, body: venus, feature: null, who: norich, when: lookback, text: "In 2020 a telescope smelled something in those clouds: VENUS PHOSPHINE. Still arguing. Something up there enjoys the attention.", keys: ["Venus phosphine 2020 clouds"] }
+  - { id: ven-look-2, body: venus, feature: null, who: signal, when: lookback, text: "A man met one of us in the desert in 1952, long hair, ski suit: GEORGE ADAMSKI ORTHON. The suit was a phase. We've moved on.", keys: ["George Adamski Orthon Venusian"] }
+  - { id: ven-idle-1, body: venus, feature: null, who: signal, when: idle, text: "Some sat in silence in 1981 and wrote down a voice saying it once lived here: LAW OF ONE RA VENUS. Rent was reasonable then.", keys: ["Law of One Ra Venus"] }
+  - { id: ven-end-1, body: venus, feature: ashen-light, who: signal, when: ending, text: "The VENUS ASHEN LIGHT is us reading in bed. No camera catches it because we hide the lamp. You, though, may look.", keys: ["Venus ashen light"] }
+  # MERCURY
+  - { id: mer-arr-1, body: mercury, feature: caloris-spider, who: norich, when: arrive, text: "Dead centre of the Caloris basin: PANTHEON FOSSAE, the Spider. A hundred cracks from one point. Something knocked. Hard.", keys: ["Pantheon Fossae spider MESSENGER"] }
+  - { id: mer-arr-2, body: mercury, feature: mickey-mouse, who: pilot, when: arrive, text: "Is that... ears? MERCURY MICKEY MOUSE CRATER, MESSENGER, 2012. Nobody tell the lawyers we were here.", keys: ["Mercury Mickey Mouse crater MESSENGER"] }
+  - { id: mer-arr-3, body: mercury, feature: polar-ice, who: mayve, when: arrive, text: "Four hundred degrees in the sun, and still MERCURY NORTH POLE ICE in craters that never see it. Bring a cup.", keys: ["Mercury north pole ice MESSENGER radar"] }
+  - { id: mer-dep-1, body: mercury, feature: sodium-tail, who: norich, when: depart, text: "She has a tail like a comet, 24 million km of yellow. Amateurs photograph the MERCURY SODIUM TAIL with a streetlight filter.", keys: ["Mercury sodium tail photo"] }
+  - { id: mer-dep-2, body: mercury, feature: kuiper-rays, who: mayve, when: depart, text: "Bright splash to port: KUIPER CRATER MERCURY. Mariner 10's first landmark. Shines like somebody dropped a mirror.", keys: ["Kuiper crater Mercury rays"] }
+  - { id: mer-look-1, body: mercury, feature: vulcan, who: norich, when: lookback, text: "They hunted a planet inside her orbit for fifty years: VULCAN HYPOTHETICAL PLANET. Einstein killed it with arithmetic.", keys: ["Vulcan hypothetical planet Le Verrier"] }
+  - { id: mer-look-2, body: mercury, feature: null, who: signal, when: lookback, text: "Swedenborg said we collect knowledge and travel light: SWEDENBORG SPIRITS OF MERCURY. Correct. We've been reading over your shoulder.", keys: ["Swedenborg spirits of Mercury"] }
+  - { id: mer-idle-1, body: mercury, feature: null, who: signal, when: idle, text: "A day here outlasts the year. MERCURY SPIN ORBIT RESONANCE. We sit still through the noon. You say meditation. We say Tuesday.", keys: ["Mercury spin orbit resonance 3:2"] }
+  - { id: mer-end-1, body: mercury, feature: polar-ice, who: signal, when: ending, text: "Closest to the fire and we kept the ice. See MERCURY PERMANENTLY SHADOWED CRATERS. Keep one cool place in you, pilot.", keys: ["Mercury permanently shadowed craters ice"] }
+  # SUN
+  - { id: sun-arr-1, body: sun, feature: giant-sunspot, who: norich, when: arrive, text: "That freckle is SUNSPOT AR 2192, wide as Jupiter. Folks saw it bare-eyed through eclipse glasses. Visors down. All of you.", keys: ["sunspot AR 2192 SDO"] }
+  - { id: sun-arr-2, body: sun, feature: smiling-sun, who: mayve, when: arrive, text: "It's grinning at us. Truly: SMILING SUN SDO OCTOBER 26 2022. Coronal holes. The solar wind off that smile hit Earth by Halloween.", keys: ["smiling sun SDO October 26 2022"] }
+  - { id: sun-arr-3, body: sun, feature: refuelling-ufo, who: pilot, when: arrive, text: "Dark sphere on the limb, hose down to the surface! UFO REFUELING SUN 2012. NASA said filament. NASA didn't see the nozzle.", keys: ["UFO refueling sun March 2012 SDO"] }
+  - { id: sun-dep-1, body: sun, feature: dragon-tail, who: norich, when: depart, text: "Filament lifting off behind us, 800,000 km of it. SUN DRAGON TAIL FILAMENT. Prettiest thing that can cook a power grid.", keys: ["sun dragon tail filament SDO 2013"] }
+  - { id: sun-dep-2, body: sun, feature: soho-cube, who: mayve, when: depart, text: "Every year someone finds the SOHO BLACK CUBE by the sun. A dropped data block. I've decided it's Saturn's cube on holiday.", keys: ["SOHO black cube sun", "SOHO missing data block"] }
+  - { id: sun-look-1, body: sun, feature: null, who: norich, when: lookback, text: "Amateurs at home have found thousands of comets diving in there, on public pictures: SOHO SUNGRAZER COMETS. No telescope needed.", keys: ["SOHO sungrazer comets Sungrazer Project"] }
+  - { id: sun-look-2, body: sun, feature: null, who: signal, when: lookback, text: "Don't look straight back. Feel it on your neck. That warmth took 100,000 years to climb out: SUN PHOTON RANDOM WALK. Handmade.", keys: ["sun photon random walk 100000 years"] }
+  - { id: sun-idle-1, body: sun, feature: null, who: signal, when: idle, text: "Those who come back from the edge always mention a light, warm, knowing: NEAR-DEATH EXPERIENCE BEING OF LIGHT. Hello. Hi.", keys: ["near-death experience being of light tunnel"] }
+  - { id: sun-end-1, body: sun, feature: smiling-sun, who: signal, when: ending, text: "You flew nine worlds to ask what we are. Search SMILING SUN SDO. That's the whole answer. We were just glad you came.", keys: ["smiling sun SDO October 26 2022"] }
+  # PLUTO
+  - { id: plu-arr-1, body: pluto, feature: tombaugh-heart, who: norich, when: arrive, text: "They demoted her in 2006. In 2015 the probe arrived and found PLUTO'S HEART, 1600 km wide. No hard feelings, evidently.", keys: ["Pluto heart New Horizons", "Tombaugh Regio Sputnik Planitia"] }
+  - { id: plu-arr-2, body: pluto, feature: pluto-snail, who: pilot, when: arrive, text: "Movement on the ice! Slow! Very slow! ...The PLUTO SNAIL. It's a dirty iceberg. Standing down. Slowly.", keys: ["Pluto snail New Horizons"] }
+  - { id: plu-arr-3, body: pluto, feature: bladed-terrain, who: mayve, when: arrive, text: "Do not land on the PLUTO BLADED TERRAIN. Methane knives as tall as towers. The other name is snakeskin. Lovely. No.", keys: ["Pluto bladed terrain Tartarus Dorsa", "Pluto snakeskin terrain"] }
+  - { id: plu-dep-1, body: pluto, feature: charon-mordor, who: norich, when: depart, text: "Charon's red cap is officially MORDOR MACULA. One does not simply fly past it. We're flying past it.", keys: ["Charon Mordor Macula"] }
+  - { id: plu-dep-2, body: pluto, feature: wright-mons, who: mayve, when: depart, text: "South of the heart, WRIGHT MONS: a volcano that erupts ice. Named for the brothers. First flight, farthest mountain.", keys: ["Wright Mons Pluto cryovolcano"] }
+  - { id: plu-look-1, body: pluto, feature: cthulhu-whale, who: norich, when: lookback, text: "That dark stain on the equator was nicknamed CTHULHU MACULA, the Whale. Renamed since. The whale didn't sign off on it.", keys: ["Pluto Cthulhu Macula whale", "Belton Regio Pluto"] }
+  - { id: plu-look-2, body: pluto, feature: tombaugh-heart, who: signal, when: lookback, text: "The man who found us rode your probe out here as ashes: CLYDE TOMBAUGH NEW HORIZONS. He visits. We have tea. It's cold.", keys: ["Clyde Tombaugh ashes New Horizons"] }
+  - { id: plu-idle-1, body: pluto, feature: null, who: signal, when: idle, text: "Out here the sun is one bright star: SUN FROM PLUTO. Quiet enough to hear yourself. That's all listening ever was.", keys: ["sun from Pluto artist view"] }
+  - { id: plu-end-1, body: pluto, feature: tombaugh-heart, who: signal, when: ending, text: "Called not-a-planet, we grew a heart anyway: TOMBAUGH REGIO. Whatever they call you after this, pilot, do the same.", keys: ["Tombaugh Regio Sputnik Planitia"] }
+choices:
+  - id: hexagon-count
+    body: saturn
+    prompt: "The hexagon turns one corner toward you. Something is counting your heartbeats, out loud, in your own voice."
+    options:
+      - { text: "Count along with it.", tag: listen }
+      - { text: "\"Seven. You skipped one.\"", tag: answer }
+      - { text: "Radio off. Eyes on the gate.", tag: refuse }
+      - { text: "\"Weather with corners. Sure. Why not.\"", tag: laugh }
+  - id: red-spot-anger
+    body: jupiter
+    prompt: "The Great Red Spot offers to hold your anger for you. It has room. It has had room for 350 years."
+    options:
+      - { text: "Hand it over. All of it.", tag: answer }
+      - { text: "Ask what it does with the anger afterward.", tag: listen }
+      - { text: "\"I need mine. I'm a mecha pilot.\"", tag: refuse }
+      - { text: "\"Does it take coupons?\"", tag: laugh }
+  - id: face-yours
+    body: mars
+    prompt: "\"The face on the hill is yours,\" says the hill. \"You brought it. Do you want it back?\""
+    options:
+      - { text: "Take it back. Look at it properly.", tag: answer }
+      - { text: "Leave it. Let the next visitor find one too.", tag: listen }
+      - { text: "\"It's a mesa. I've seen the sharp photo.\"", tag: refuse }
+      - { text: "\"Does it have my good side?\"", tag: laugh }
+  - id: porch-light
+    body: moon
+    prompt: "Aristarchus brightens as you pass. The elves insist it is a porch light and that someone left it on for you."
+    options:
+      - { text: "Flash your running lights back.", tag: answer }
+      - { text: "Cut engines and drift a minute in the glow.", tag: listen }
+      - { text: "Log it as earthshine and move on.", tag: refuse }
+      - { text: "\"Tell them I'll bring the electric bill.\"", tag: laugh }
+  - id: door-light
+    body: earth
+    prompt: "Systems dark for four seconds after the hit. A warm light, a door held open, a voice: \"Not yet, unless you'd like to.\""
+    options:
+      - { text: "\"Not yet. But thank you for holding it.\"", tag: answer }
+      - { text: "Say nothing. Remember the warmth.", tag: listen }
+      - { text: "Slam the reboot switch.", tag: refuse }
+      - { text: "\"Do you validate parking?\"", tag: laugh }
+  - id: reading-lamp
+    body: venus
+    prompt: "The ashen light flickers like a page turning. \"We are reading your logs,\" it admits. \"Chapter Neptune was very good.\""
+    options:
+      - { text: "Read them the next chapter aloud.", tag: answer }
+      - { text: "Ask what happens at the end.", tag: listen }
+      - { text: "Encrypt everything.", tag: refuse }
+      - { text: "\"No spoilers for the pilot, please.\"", tag: laugh }
+  - id: long-noon
+    body: mercury
+    prompt: "\"Sit one noon with us,\" say the spirits of Mercury. \"It only lasts eighty-eight of your days.\""
+    options:
+      - { text: "Sit for one breath of it.", tag: listen }
+      - { text: "\"Teach me the short version.\"", tag: answer }
+      - { text: "\"I have a sun to catch.\"", tag: refuse }
+      - { text: "\"I get paid by the hour. Deal.\"", tag: laugh }
+  - id: refuel-queue
+    body: sun
+    prompt: "A dark sphere the size of a planet is drinking from the sun. It notices you. It politely moves over to make room."
+    options:
+      - { text: "Pull alongside and top up.", tag: answer }
+      - { text: "Hold position and listen to its engine hum.", tag: listen }
+      - { text: "\"It's a filament cavity.\" Fly on.", tag: refuse }
+      - { text: "\"Is this the queue? Who's last?\"", tag: laugh }
+  - id: sideways-rest
+    body: uranus
+    prompt: "\"Lie down,\" says the sideways planet. \"You've been upright since Neptune. Nobody is keeping score but you.\""
+    options:
+      - { text: "Roll the mech ninety degrees and coast.", tag: listen }
+      - { text: "\"Who knocked you over?\"", tag: answer }
+      - { text: "Stay upright. Stay sharp.", tag: refuse }
+      - { text: "\"Is that you I smell, or me?\"", tag: laugh }
+  - id: blue-hum
+    body: neptune
+    prompt: "Before the first gate opens, a low blue hum fills the cockpit. It is the tune from a dream you never told anyone."
+    options:
+      - { text: "Hum the second verse.", tag: answer }
+      - { text: "Close your eyes until it finishes.", tag: listen }
+      - { text: "Check the audio bus for faults.", tag: refuse }
+      - { text: "\"Play Neon Sky!\"", tag: laugh }
+  - id: heart-name
+    body: pluto
+    prompt: "The heart on the ice asks what they call you. Then it asks what you would rather be called."
+    options:
+      - { text: "Tell it the second name.", tag: answer }
+      - { text: "Ask what it calls itself.", tag: listen }
+      - { text: "\"Callsign only.\"", tag: refuse }
+      - { text: "\"Planet. Let's both go with planet.\"", tag: laugh }

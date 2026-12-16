@@ -1,0 +1,81 @@
+/* Super Robot DOOM offline runtime: page chrome. The game's own HUD brings its own styles (scripts/ui.js). */
+@font-face { font-family: "Geist Pixel Square"; src: url("/runtime/fonts/GeistPixel-Square.woff2") format("woff2"); font-display: block; }
+@font-face { font-family: "Geist Pixel"; src: url("/runtime/fonts/GeistPixel-Square.woff2") format("woff2"); font-display: block; }
+
+:root {
+  /* the offline window has no platform rail at the right edge: nothing is reserved there */
+  --spawn-chrome-reservation-right-inset: 0px;
+  --spawn-safe-area-top: 0px; --spawn-safe-area-bottom: 0px; --spawn-safe-area-left: 0px; --spawn-safe-area-right: 0px;
+  --spawn-viewport-unit-zoom: 1;
+  --t-family: "Geist Pixel Square", ui-monospace, monospace;
+}
+html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #05060a; color: #f4e6d0; font-family: var(--t-family); }
+#view { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; outline: none; }
+#world-ui { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; }
+#hud-root { position: fixed; inset: 0; pointer-events: none; z-index: 10; font-family: var(--t-family); -webkit-font-smoothing: none; }
+#hud-root button, [role="button"] { cursor: pointer; }
+#juice { position: fixed; inset: 0; pointer-events: none; z-index: 20; }
+#boot { position: fixed; inset: 0; z-index: 50; background: #05060a; display: flex; align-items: center; justify-content: center; transition: opacity .6s; overflow: hidden; }
+#boot.gone { opacity: 0; pointer-events: none; }
+/* the creator's marquee art, dimmed behind the start card */
+#boot .boot-art { position: absolute; inset: 0; background: url("/cdn/value.a5b69bea43d544ddea15e824319d123c4549036eea07cdfe1493ba440f9c65df.png") center / cover no-repeat; opacity: .38; filter: saturate(1.1) blur(1px); transform: scale(1.03); animation: bootDrift 40s ease-in-out infinite alternate; }
+#boot::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(5,6,10,.25), rgba(5,6,10,.92) 75%); pointer-events: none; }
+@keyframes bootDrift { from { transform: scale(1.03) translate(0, 0); } to { transform: scale(1.08) translate(-1.5%, -1%); } }
+@media (prefers-reduced-motion: reduce) { #boot .boot-art { animation: none; } }
+.boot-card { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 28px 32px; max-width: min(900px, 98vw); max-height: 100vh; box-sizing: border-box; overflow-y: auto; scrollbar-width: thin; }
+.boot-title { font-size: clamp(26px, 5.2vw, 58px); letter-spacing: .14em; color: #ff4a3a; text-shadow: 0 0 22px rgba(255,80,40,.5), 3px 3px 0 #000; text-align: center; }
+.boot-by { font-size: 14px; letter-spacing: .14em; color: #c9d0ea; text-shadow: 1px 1px 0 #000; }
+#boot-bar { width: min(420px, 80vw); height: 6px; margin-top: 10px; background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px rgba(246,193,119,.35); overflow: hidden; }
+#boot-bar > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #e07b39, #f6c177); box-shadow: 0 0 10px rgba(246,193,119,.6); transition: width .25s ease-out; }
+#boot-msg { font-size: 13px; color: #ffd84a; letter-spacing: .08em; min-height: 1.4em; max-width: 80vw; text-align: center; white-space: pre-wrap; text-shadow: 1px 1px 0 #000; }
+#boot-actions { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+#boot .boot-row { display: flex; gap: 12px; margin-top: 6px; }
+#boot.failed #boot-bar { display: none; }
+.boot-keys { display: grid; grid-template-columns: repeat(3, minmax(150px, 1fr)); gap: 4px 18px; margin-top: 8px; padding: 12px 16px; background: rgba(10,8,20,.72); box-shadow: inset 0 0 0 1px rgba(246,193,119,.28); font-size: 13px; }
+.boot-keys div { display: flex; justify-content: space-between; gap: 10px; white-space: nowrap; }
+.boot-keys b { font-weight: normal; color: #f6c177; }
+.boot-keys span { color: #b8b0c4; }
+@media (max-width: 560px) { .boot-keys { grid-template-columns: repeat(2, minmax(130px, 1fr)); } }
+.boot-err-title { font-size: 20px; color: #ff6a5a; letter-spacing: .08em; }
+.boot-err { max-width: 620px; padding: 10px 14px; background: rgba(40,8,8,.75); box-shadow: inset 0 0 0 1px rgba(255,90,90,.5); color: #ffd0c8; font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* the utility classes the game's HUD markup uses */
+.pointer-events-auto { pointer-events: auto; }
+.pointer-events-none { pointer-events: none; }
+.absolute { position: absolute; }
+.fixed { position: fixed; }
+.relative { position: relative; }
+.inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+.inset-x-0 { left: 0; right: 0; }
+.inset-y-0 { top: 0; bottom: 0; }
+.text-center { text-align: center; }
+.hidden { display: none; }
+.flex { display: flex; }
+
+/* damage numbers and other screen juice */
+.dmg-num, .srd-dmg { position: absolute; left: 0; top: 0; font-size: 18px; color: #fff; font-weight: 700; text-shadow: 0 2px 0 #000, 0 0 6px rgba(0,0,0,.8); white-space: nowrap; pointer-events: none; will-change: transform, opacity; }
+.screen-flash, .srd-flash { position: absolute; inset: 0; pointer-events: none; }
+.dmg-num.crit { color: #ffd84a; font-size: 24px; }
+.srd-vignette { position: absolute; inset: 0; pointer-events: none; }
+.srd-letterbox { position: absolute; left: 0; right: 0; height: 0; background: #000; transition: height .3s; }
+
+/* the one in-page dialog (never the browser's own) */
+#srd-dialog { background: #16131a; color: #f4e6d0; border: 2px solid #f6c177; padding: 18px 22px; font-family: var(--t-family); max-width: 520px; }
+#srd-dialog::backdrop { background: rgba(0,0,0,.6); }
+#srd-dialog .row { display: flex; justify-content: flex-end; gap: 10px; margin-top: 12px; }
+#srd-dialog button { background: #3a2a18; color: #f6c177; border: 1px solid #f6c177; padding: 6px 18px; font: inherit; cursor: pointer; }
+
+#hud-render { position: absolute; inset: 0; pointer-events: none; }
+#srd-dialog h2 { margin: 0 0 10px; font-size: 18px; color: #ffd84a; letter-spacing: .06em; }
+#srd-dialog p { margin: 6px 0; line-height: 1.4; font-size: 14px; }
+#srd-dialog label { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 8px 0; font-size: 14px; }
+#srd-dialog select, #srd-dialog input[type=range] { font: inherit; background: #221c28; color: #f4e6d0; border: 1px solid #6a5a40; }
+#boot button { background: #3a2a18; color: #f6c177; border: 2px solid #f6c177; padding: 10px 28px; font: inherit; font-size: 18px; letter-spacing: .1em; cursor: pointer; transition: background .12s, color .12s, box-shadow .12s; }
+#boot button:hover, #boot button:focus-visible { background: #f6c177; color: #1a1208; box-shadow: 0 0 18px rgba(246,193,119,.55); outline: none; }
+#boot button:disabled { opacity: .6; cursor: default; }
+#boot .boot-start { font-size: 22px; padding: 12px 44px; }
+#boot .boot-sub { font-size: 15px; padding: 12px 20px; background: rgba(20,16,28,.85); color: #c9d0ea; border-color: #6a6480; }
+#boot .boot-note { font-size: 12px; color: #9aa3c2; max-width: 640px; text-align: center; line-height: 1.5; text-shadow: 1px 1px 0 #000; }
+#srd-hint { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 30; pointer-events: none; color: #f6c177; font-family: var(--t-family); font-size: 13px; background: rgba(10,8,14,.7); padding: 6px 12px; border: 1px solid rgba(246,193,119,.4); opacity: 0; transition: opacity .3s; }
+#srd-hint.on { opacity: 1; }
+#srd-dialog input[type=range], #srd-dialog input[type=checkbox] { accent-color: #f6c177; }

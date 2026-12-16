@@ -1,0 +1,100 @@
+# each pilot's soundtrack (creator 2026-11-17): a mech's theme plays first, then the pool at random
+# no theme: the pool at random from the start. Enemies get no themes unless a boss or cutscene.
+gain: 0.55            # my pick, under the guns
+fallbackSeconds: 131  # uploads ~131 s; re-sung themes 160–210 s, read from assets
+tracks:
+  unitedWeRise: /cdn/value.4c6890cd08bc75513fda87522966ce50598aca321b8be6d556bcbdb78ecba2a9.mp3     # Getter-style anthem, the creator's
+  combatLoving: /cdn/value.cea396404483c9e4df41c3b548aeb8f1ea3edd4d8fca5671ab63bb1bbef626dd.mp3     # Combattler-style, the creator's
+  combatTheBeat: /cdn/value.fedff741465e7909b4826451756a95de496cfd82c8f3249a38279da03bc6d52b.mp3    # Combattler V, yoyos, the creator's
+  shiningSteel: /cdn/value.cdf82e71b0df95a62585fb3339d4226c257adde28f84c2c5701696ce50518e02.mp3     # Mazinger Z track 1, the creator's
+  legacyGuardian: /cdn/value.11d37e93bb9f4fc4c32baa01054292570acbfc46b99c3d8c2b406c76fd9caca9.mp3   # Mazinger Z track 2, the creator's
+  psychePilots: /cdn/value.09c58d1efadb21d21551598aac3ed47d646e72672f7581775c93e1825b382cd2.mp3     # jazz, the creator's
+  psychoPilot: /cdn/value.a7f7d0244723b0fa777c2304adc07154fa6e4e458bbee45c0387cb7fdb88141b.mp3      # jazz, the creator's
+themes:   # re-sung with our names and weapons (creator 2026-11-17); the creator's originals stay in the pool
+  emp: [/cdn/value.049f31be769b56a14dc0e7ea0f310ca737ed0fe28c57033cfc3c7a31fbf0dbca.mp3]   # retuned A=432 (creator 2026-11-17)
+  gate: [/cdn/value.37ab7c09128f0eb028cf1b1df9d46f7539d18742e5693aacf60ace2acf0f0a95.mp3, /cdn/value.2cb801b6d58c663020e117d8f1da05051d288969347c752bb2443a89b9a0bf38.mp3]   # big-band jazz rock + lounge jazz, both A=432, one at random (creator 2026-11-17); the metal take stays in the pool
+  djinn: [/cdn/value.5af0f588a7b8e83101e7662df74823d53f8955c5ae6b61aa576f6a7741bfab2b.mp3, /cdn/value.3aee49bc4b4f639beecb0ee53d95b43db7803c725cb5b1e8507c322690056831.mp3]
+pool:
+  - /cdn/value.2cb801b6d58c663020e117d8f1da05051d288969347c752bb2443a89b9a0bf38.mp3
+  - /cdn/value.4c6890cd08bc75513fda87522966ce50598aca321b8be6d556bcbdb78ecba2a9.mp3
+  - /cdn/value.cea396404483c9e4df41c3b548aeb8f1ea3edd4d8fca5671ab63bb1bbef626dd.mp3
+  - /cdn/value.fedff741465e7909b4826451756a95de496cfd82c8f3249a38279da03bc6d52b.mp3
+  - /cdn/value.cdf82e71b0df95a62585fb3339d4226c257adde28f84c2c5701696ce50518e02.mp3
+  - /cdn/value.11d37e93bb9f4fc4c32baa01054292570acbfc46b99c3d8c2b406c76fd9caca9.mp3
+  - /cdn/value.09c58d1efadb21d21551598aac3ed47d646e72672f7581775c93e1825b382cd2.mp3
+  - /cdn/value.a7f7d0244723b0fa777c2304adc07154fa6e4e458bbee45c0387cb7fdb88141b.mp3
+  - /cdn/value.049f31be769b56a14dc0e7ea0f310ca737ed0fe28c57033cfc3c7a31fbf0dbca.mp3
+  - /cdn/value.37ab7c09128f0eb028cf1b1df9d46f7539d18742e5693aacf60ace2acf0f0a95.mp3
+  - /cdn/value.85a327a84b17d45791bd8b1cdc9b69643fe103e5ad0df17286aa3cf052662c57.mp3
+  - /cdn/value.5af0f588a7b8e83101e7662df74823d53f8955c5ae6b61aa576f6a7741bfab2b.mp3
+  - /cdn/value.3aee49bc4b4f639beecb0ee53d95b43db7803c725cb5b1e8507c322690056831.mp3
+  - /cdn/solar-pyre-wellspring-ambient-l4ow8e9m.mp3
+  - /cdn/music-tempest-of-the-mind-remix-kb38eg3s.mp3
+  - /cdn/theta-apex-journey-ambient-drone-varr52ng.mp3
+  - /cdn/music-neon-sky-electronic-pop-j0e2xmim.mp3   # Neon Sky original (creator 2026-12-01)
+  - /cdn/value.90fe7dbc2772f13ca33914e6b208271673127f2793bd93d388e0a840ee5f35a4.mp3   # Neon Sky remade A=432, sings Beetle Bird Man (creator 2026-11-18)
+  - /cdn/music-healy-abun-dance-swing-gbz59o56.mp3
+  - /cdn/music-healy-abun-dance-swing-9orfzv3a.mp3
+  - /cdn/music-abundance-swing-good-luckyy-6rmbjqxc.mp3
+  - /cdn/music-infinite-abundance-ambient-pad-s6dof5o1.mp3
+  - /cdn/music-infinite-prosperity-ambient-pad-27y6dlaf.mp3
+# genre wheel (creator 2026-11-18): the radio drifts to neighbouring styles and plays every pool song once per rotation
+# 0 ambient, 1 synth/electronic, 2 chiptune, 3 anime rock, 4 orchestral/metal, 5 big band, 6 swing, 7 lounge jazz, then back to 0: my placements
+wheel: 8
+drift: 1.1      # how far a step likes to roam on the wheel: smaller = gentler crossings (my pick)
+style:
+  /cdn/value.2cb801b6d58c663020e117d8f1da05051d288969347c752bb2443a89b9a0bf38.mp3: 7
+  /cdn/value.4c6890cd08bc75513fda87522966ce50598aca321b8be6d556bcbdb78ecba2a9.mp3: 3
+  /cdn/value.cea396404483c9e4df41c3b548aeb8f1ea3edd4d8fca5671ab63bb1bbef626dd.mp3: 3.3
+  /cdn/value.fedff741465e7909b4826451756a95de496cfd82c8f3249a38279da03bc6d52b.mp3: 3.2
+  /cdn/value.cdf82e71b0df95a62585fb3339d4226c257adde28f84c2c5701696ce50518e02.mp3: 4.2
+  /cdn/value.11d37e93bb9f4fc4c32baa01054292570acbfc46b99c3d8c2b406c76fd9caca9.mp3: 3.8
+  /cdn/value.09c58d1efadb21d21551598aac3ed47d646e72672f7581775c93e1825b382cd2.mp3: 2
+  /cdn/value.a7f7d0244723b0fa777c2304adc07154fa6e4e458bbee45c0387cb7fdb88141b.mp3: 3.5
+  /cdn/value.049f31be769b56a14dc0e7ea0f310ca737ed0fe28c57033cfc3c7a31fbf0dbca.mp3: 3.1
+  /cdn/value.37ab7c09128f0eb028cf1b1df9d46f7539d18742e5693aacf60ace2acf0f0a95.mp3: 5
+  /cdn/value.85a327a84b17d45791bd8b1cdc9b69643fe103e5ad0df17286aa3cf052662c57.mp3: 4.5
+  /cdn/value.5af0f588a7b8e83101e7662df74823d53f8955c5ae6b61aa576f6a7741bfab2b.mp3: 4.3
+  /cdn/value.3aee49bc4b4f639beecb0ee53d95b43db7803c725cb5b1e8507c322690056831.mp3: 4
+  /cdn/solar-pyre-wellspring-ambient-l4ow8e9m.mp3: 0.3
+  /cdn/music-tempest-of-the-mind-remix-kb38eg3s.mp3: 1.8
+  /cdn/theta-apex-journey-ambient-drone-varr52ng.mp3: 0.6
+  /cdn/music-neon-sky-electronic-pop-j0e2xmim.mp3: 1
+  /cdn/value.90fe7dbc2772f13ca33914e6b208271673127f2793bd93d388e0a840ee5f35a4.mp3: 1
+  /cdn/music-healy-abun-dance-swing-gbz59o56.mp3: 6
+  /cdn/music-healy-abun-dance-swing-9orfzv3a.mp3: 6.1
+  /cdn/music-abundance-swing-good-luckyy-6rmbjqxc.mp3: 5.8
+  /cdn/music-infinite-abundance-ambient-pad-s6dof5o1.mp3: 7.6
+  /cdn/music-infinite-prosperity-ambient-pad-27y6dlaf.mp3: 0
+titles:   # what the player panel shows for each song
+  /cdn/value.4c6890cd08bc75513fda87522966ce50598aca321b8be6d556bcbdb78ecba2a9.mp3: United We Rise
+  /cdn/value.cea396404483c9e4df41c3b548aeb8f1ea3edd4d8fca5671ab63bb1bbef626dd.mp3: Unity in Motion
+  /cdn/value.fedff741465e7909b4826451756a95de496cfd82c8f3249a38279da03bc6d52b.mp3: Unity in Motion II
+  /cdn/value.cdf82e71b0df95a62585fb3339d4226c257adde28f84c2c5701696ce50518e02.mp3: Shining Steel Guardian
+  /cdn/value.11d37e93bb9f4fc4c32baa01054292570acbfc46b99c3d8c2b406c76fd9caca9.mp3: Legacy of the Guardian
+  /cdn/value.09c58d1efadb21d21551598aac3ed47d646e72672f7581775c93e1825b382cd2.mp3: Psyche Pilots
+  /cdn/value.a7f7d0244723b0fa777c2304adc07154fa6e4e458bbee45c0387cb7fdb88141b.mp3: Psycho Pilot Anthem
+  /cdn/value.f1219e281d052b482e61d30dfc19b4cadd5d8914a4cd2675faf87c183932d797.mp3: EMP V, Combine!
+  /cdn/value.85a327a84b17d45791bd8b1cdc9b69643fe103e5ad0df17286aa3cf052662c57.mp3: Gate Robot Is Calling
+  /cdn/value.5af0f588a7b8e83101e7662df74823d53f8955c5ae6b61aa576f6a7741bfab2b.mp3: Stardust Djinn, Steel Guardian
+  /cdn/value.3aee49bc4b4f639beecb0ee53d95b43db7803c725cb5b1e8507c322690056831.mp3: Stardust Djinn, Legacy
+  /cdn/value.2cb801b6d58c663020e117d8f1da05051d288969347c752bb2443a89b9a0bf38.mp3: Gate Robot Is Calling (Lounge 432)
+  /cdn/value.049f31be769b56a14dc0e7ea0f310ca737ed0fe28c57033cfc3c7a31fbf0dbca.mp3: EMP V, Combine! (432)
+  /cdn/value.37ab7c09128f0eb028cf1b1df9d46f7539d18742e5693aacf60ace2acf0f0a95.mp3: Gate Robot Is Calling (Big Band 432)
+  /cdn/solar-pyre-wellspring-ambient-l4ow8e9m.mp3: Solar Pyre Wellspring
+  /cdn/music-tempest-of-the-mind-remix-kb38eg3s.mp3: Tempest of the Mind (Remix)
+  /cdn/theta-apex-journey-ambient-drone-varr52ng.mp3: Theta Apex Journey
+  /cdn/music-neon-sky-electronic-pop-j0e2xmim.mp3: Neon Sky (Original)
+  /cdn/value.90fe7dbc2772f13ca33914e6b208271673127f2793bd93d388e0a840ee5f35a4.mp3: Neon Sky "Beetle Bird Man"
+  /cdn/music-healy-abun-dance-swing-gbz59o56.mp3: Healy Abun-Dance Swing
+  /cdn/music-healy-abun-dance-swing-9orfzv3a.mp3: Healy Abun-Dance Swing II
+  /cdn/music-abundance-swing-good-luckyy-6rmbjqxc.mp3: Abundance Swing, Good Luckyy
+  /cdn/music-infinite-abundance-ambient-pad-s6dof5o1.mp3: Infinite Abundance
+  /cdn/music-infinite-prosperity-ambient-pad-27y6dlaf.mp3: Infinite Prosperity
+# the radio's genre checklist, by wheel slot (creator 2026-11-26: REPEAT MECH asks genres)
+genres: ["AMBIENT", "SYNTH", "CHIPTUNE", "ANIME ROCK", "ORCHESTRAL / METAL", "BIG BAND", "SWING", "LOUNGE JAZZ"]
+# a mech's own songs beyond its theme, for REPEAT MECH (my picks: the songs that sing its name)
+mechExtra:
+  gate: [/cdn/value.85a327a84b17d45791bd8b1cdc9b69643fe103e5ad0df17286aa3cf052662c57.mp3, /cdn/value.2cb801b6d58c663020e117d8f1da05051d288969347c752bb2443a89b9a0bf38.mp3]
+  emp: [/cdn/value.f1219e281d052b482e61d30dfc19b4cadd5d8914a4cd2675faf87c183932d797.mp3]
+  beetle: [/cdn/value.90fe7dbc2772f13ca33914e6b208271673127f2793bd93d388e0a840ee5f35a4.mp3]

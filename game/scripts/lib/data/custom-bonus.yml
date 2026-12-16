@@ -1,0 +1,17 @@
+# Story MECH only. Threshold by creator; frame effects and percentages by Savi.
+level: 5
+frames:
+  junk: {name: SCRAP HUNTER, damage: 24, targetBelow: 35}
+  real: {name: FIRST CONTACT, damage: 18, targetAbove: 65}
+  'gate:1': {name: GOLD STANDARD, damage: 18, style: rng}
+  'gate:2': {name: MOUNTAIN EDGE, damage: 20, style: mel}
+  'gate:3': {name: IRON CITADEL, reduction: 15}
+  djinn: {name: WISH ENGINE, damage: 18, enBelow: 50}
+  emp: {name: FIVEFOLD FIELD, reduction: 20, enMin: 50}
+  aura: {name: CRESCENT OATH, damage: 25, style: both}
+  sun: {name: HIGH NOON, damage: 15, hpMin: 70}
+  beetle: {name: HALO RESONANCE, damage: 15, enMin: 50}
+  mimi: {name: CRYSTAL BASTION, reduction: 25, hpBelow: 50}
+  hiker: {name: COVERING FIRE, damage: 16, style: rng, enMin: 30}
+  solara: {name: WINTER SOLSTICE, damage: 30, cold: true}
+  gato: {name: NINE LIVES, damage: 25, hpBelow: 50}

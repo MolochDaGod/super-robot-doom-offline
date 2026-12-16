@@ -1,0 +1,152 @@
+# Books and page concordance for the archive. PDF counts include the front matter.
+books:
+  knight:
+    author: Gareth Knight
+    title: A Practical Guide to Qabalistic Symbolism
+    edition: 'One-volume ed. York Beach, ME: Samuel Weiser, Inc., 1978.'
+    isbn: 0-87728-397-4
+    guide: 'Vol. I · On the Spheres of the Tree of Life. Vol. II · On the Paths and the Tarot. The printed page count restarts in Vol. II. The PDF counts the title spread as page 1.'
+  crowley:
+    author: Aleister Crowley
+    title: '777 and Other Qabalistic Writings of Aleister Crowley'
+    edition: '“Liber 777.” Edited by Israel Regardie. York Beach, ME: Samuel Weiser, Inc., 1983 reprint.'
+    isbn: 0-87728-222-6
+    guide: 'First collected as The Qabalah of Aleister Crowley (1973), retitled in 1977. Use the page numbers within Liber 777. In Table I, follow the Roman numeral to the column, then the number to the row. Notes are printed separately.'
+# Volumes and printed spreads, not the scan counter. For the Malkuth chapter, the exact leaves.
+knight:
+  chart: 'Planet & sphere · PDF p. 133 · Vol. I, tables IIb–c, pp. 248–249'
+  malkuth: 'Malkuth · PDF pp. 102, 106 · Vol. I, ch. XVI, pp. 189, 197'
+  ashim: 'Souls of Fire · PDF p. 102 · Vol. I, ch. XVI, p. 189'
+  gaea: 'Gaea · PDF pp. 38–39 · Vol. I, pp. 60–63'
+  demeter: 'Earth Mother · PDF pp. 106, 145–146 · Vol. I, p. 197; Vol. II, pp. 2–5'
+  daughter: 'Persephone · PDF pp. 106, 145–148 · Vol. I, p. 197; Vol. II, pp. 2–9'
+  underworld: '32nd Path · PDF pp. 144–147 · Vol. II, pp. 1–7'
+  fruit: 'Pomegranate · PDF p. 147 · Vol. II, pp. 6–7'
+  lunar: 'Lunar figures · PDF p. 101 · Vol. I, pp. 186–187'
+  ishtar: 'Ishtar · PDF pp. 87–88, 99 · Vol. I, pp. 158–161, 182–183'
+  ea: 'Ea at Ur · PDF p. 99 · Vol. I, pp. 182–183'
+  thoth: 'Thoth · PDF pp. 94–95 · Vol. I, pp. 172–175'
+  hermes: 'Hermes · PDF p. 94 · Vol. I, pp. 172–173'
+  venus: 'Aphrodite · PDF p. 87 · Vol. I, pp. 158–159'
+  apollo: 'Apollo · PDF p. 232 · Vol. II, p. 164'
+  ares: 'Ares · PDF pp. 74–75 · Vol. I, pp. 132–135'
+  thor: 'Thor on Mars · PDF p. 75 · Vol. I, pp. 134–135'
+  zeus: 'Zeus · PDF p. 69 · Vol. I, pp. 122–123'
+  binah: 'Binah · PDF p. 56 · Vol. I, pp. 96–97'
+  nephthys: 'Nephthys · PDF p. 57 · Vol. I, pp. 98–99'
+readings:
+  army_earth: ashim
+  god_earth_sandalphon: malkuth
+  god_earth_adonai: malkuth
+  god_earth: gaea
+  god_earth_demeter: demeter
+  god_earth_persephone: daughter
+  god_pluto: underworld
+  god_pluto_persephone: fruit
+  god_moon: lunar
+  god_moon_artemis: lunar
+  god_moon_hecate: lunar
+  god_moon_ishtar: ishtar
+  god_venus_ishtar: ishtar
+  god_moon_ea: ea
+  god_neptune_ea: ea
+  god_moon_thoth: thoth
+  god_mercury_thoth: thoth
+  god_mercury: hermes
+  god_venus: venus
+  god_sun_apollo: apollo
+  god_mars: ares
+  god_mars_thor: thor
+  god_jupiter_thor: thor
+  god_jupiter: zeus
+  god_saturn_binah: binah
+  god_saturn_nephthys: nephthys
+# Keyed by the existing reference on each machine. Printed page in Liber 777, then scan page.
+columns:
+  XIX: 'p. 6 · PDF p. 100'
+  XX: 'p. 6 · PDF p. 100'
+  XXII: 'p. 9 · PDF p. 103'
+  XXXIII: 'p. 8 · PDF p. 102'
+  XXXIV: 'p. 8 · PDF p. 102'
+  XXXIV bracketed: 'p. 8 · PDF p. 102; see also p. 84 · PDF p. 178'
+  XXXV: 'p. 11 · PDF p. 105'
+  Notes XIX: 'p. 81 · PDF p. 175'
+  Notes XXXIV: 'p. 84 · PDF p. 178'
+  Planet XIX 13 (Chomse): 'p. 82 · PDF p. 176'
+# Direct credits (where an author says this) vs. passages we compared separately.
+trails:
+  - title: 'WHO KNIGHT CITES'
+    intro: 'Page numbers here refer to Knight’s PDF, not the books he names.'
+    notes:
+      - author: 'Society of the Inner Light'
+        title: 'Unpublished archive papers'
+        guide: 'Author’s preface, PDF p. 3. Knight thanks the Society for permission to use extracts, especially in Vol. I. He takes responsibility for his own interpretations.'
+      - author: 'William Wynn Westcott'
+        title: 'The Thirty-Two Paths of Wisdom'
+        guide: 'Vol. I, §44, PDF p. 31. Knight uses Westcott’s translations and traces them to a Hebrew text printed by Johann Stephan Rittangel in Amsterdam in 1642.'
+      - author: 'Dion Fortune'
+        title: 'The Mystical Qabalah'
+        guide: 'Vol. I, PDF p. 98. Knight cites Fortune in the Yesod discussion. For her own Malkuth entry, see Compare Tables, page 4 here.'
+      - author: 'Israel Regardie'
+        title: 'A Garden of Pomegranates and The Golden Dawn'
+        guide: 'Vol. I, PDF p. 132. Knight discusses Regardie’s views on Hebrew pronunciation. This is not a source for a particular guardian.'
+  - title: 'BEHIND 777'
+    intro: 'The editor and the author have different things to say. Neither gives a complete source for each cell of the tables.'
+    notes:
+      - author: 'Hermetic Order of the Golden Dawn'
+        title: 'Editorial preface to 777'
+        guide: 'PDF p. 73. The editor credits the Order’s teaching for much of the Hebrew material, the four colour scales and the Tarot trump correspondences.'
+      - author: 'Heinrich Cornelius Agrippa and James George Frazer'
+        title: 'Earlier tables and The Golden Bough'
+        guide: 'Crowley’s preface, p. x, PDF p. 76. Crowley criticizes Agrippa’s tables and praises Frazer’s comparative work. He does not say that Frazer supplied the planet chart.'
+      - author: 'Aleister Crowley'
+        title: 'Preface to 777, §2'
+        guide: 'P. xi, PDF p. 77. His own source list includes Pietro d’Abano, Éliphas Lévi, Richard Burton, Swami Vivekananda and the Egyptian Book of the Dead. It also names his own research.'
+  - title: 'COMPARE TABLES'
+    intro: 'Read across the rows for the sphere, not the mech. These authors share a tradition, so agreement is not independent proof.'
+    notes:
+      - author: 'Dion Fortune'
+        title: 'The Mystical Qabalah'
+        edition: 'London: Williams & Norgate, 1935.'
+        guide: 'Chs. XVII–XX and XXII–XXV. Look for “Mundane Chakra” at the start of each chapter. In XXV, the opening table and §§83–85 give Adonai, Sandalphon and the Ashim. The Briah colours are citrine, olive, russet and black.'
+      - author: 'Heinrich Cornelius Agrippa'
+        title: 'Three Books of Occult Philosophy'
+        edition: 'Translated by J. F. London: R. W. for Gregory Moule, 1651.'
+        guide: 'Book II, ch. XIII, “The Scale of the Number Ten.” Columns 3–10 pair the same seven planets and the elements with the spheres. The last pairs Adonai Melech with Malchuth, but the ruling figure is the soul of Messiah, not Sandalphon.'
+  - title: 'EARLIER STORIES'
+    intro: 'These texts tell stories about the figures. They do not assign machines to planets. The references are comparisons, not claims that Knight or Crowley used these editions.'
+    notes:
+      - author: 'Babylonian Talmud'
+        title: 'Chagigah 13b'
+        edition: 'William Davidson Edition, English, Sefaria, 13b:4.'
+        guide: 'Sandalfon stands behind the divine chariot and weaves crowns. The passage does not call him the archangel of Malkuth.'
+      - author: 'Hesiod'
+        title: 'Theogony'
+        edition: 'Translated by H. G. Evelyn-White. Loeb Classical Library 57, 1914.'
+        guide: 'Lines 116–133: Earth gives birth to starry Heaven. Lines 410–420: Hecate receives honours on land, at sea and in heaven, not just in one sphere.'
+      - author: 'Anonymous'
+        title: 'Homeric Hymn 2 to Demeter'
+        edition: 'Translated by H. G. Evelyn-White. Loeb Classical Library 57, 1914.'
+        guide: 'Lines 370–389: the pomegranate seed, Hermes driving the chariot and Persephone’s reunion with Demeter. Compare the Earth and Pluto frames.'
+fortune:
+  saturn: 'XVII · Binah'
+  jupiter: 'XVIII · Chesed'
+  mars: 'XIX · Geburah'
+  sun: 'XX · Tiphareth'
+  venus: 'XXII · Netzach'
+  mercury: 'XXIII · Hod'
+  moon: 'XXIV · Yesod'
+  earth: 'XXV · Malkuth'
+parallels:
+  god_earth_sandalphon: 'Fortune §84. Chagigah 13b:4 tells of Sandalfon weaving crowns, not a planetary posting.'
+  god_earth_adonai: 'Fortune §83. Agrippa’s tenth column pairs Adonai Melech with Malchuth.'
+  army_earth: 'Fortune §85 also calls the Ashim the Souls of Fire.'
+  god_earth: 'Hesiod, Theogony 116–133 · Earth and starry Heaven.'
+  god_uranus: 'Hesiod, Theogony 116–133 · Earth gives birth to Heaven.'
+  god_moon_hecate: 'Hesiod, Theogony 410–420 · Hecate’s honours extend to land, sea and heaven.'
+  god_saturn_hecate: 'Hesiod, Theogony 410–420 · Hecate’s honours extend to land, sea and heaven.'
+  god_earth_demeter: 'Homeric Hymn 2, lines 370–389 · the reunion with Persephone.'
+  god_earth_persephone: 'Homeric Hymn 2, lines 370–389 · the return to Demeter.'
+  god_pluto_persephone: 'Homeric Hymn 2, lines 370–389 · the pomegranate seed.'
+  god_pluto: 'Homeric Hymn 2, lines 370–389 · the ruler below gives Persephone the seed.'
+  god_mercury: 'Homeric Hymn 2, lines 370–389 · Hermes drives the chariot back.'

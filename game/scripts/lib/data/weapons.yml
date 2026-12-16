@@ -1,0 +1,90 @@
+# Super Robot DOOM arsenal. Damage is in SRW numbers (enemy HP in the thousands). All numbers: Savi's picks.
+# kind: hitscan | pierce (passes through every mech on the line) | projectile
+# en: energy per shot (EN max 200, regen 4/s, refilled on wave clear). 0 = free.
+1:
+  name: HEAD VULCANS
+  guard: 0.5   # the tower shield rides the left arm here too: half damage while it is out (creator 2026-11-26)
+  from: two tiny guns on top of the Real Robot's head
+  kind: hitscan
+  vm: none
+  damage: 120
+  rateMs: 90
+  en: 0
+  range: 80
+  spread: 0.025
+  head: true   # tiny twin guns on top of the head
+  rounds: 300  # Savi's pick inside the creator's 200-400; ammo crates refill
+  beam: { color: "#ffd27a", width: 0.025, life: 0.05 }
+  sound: cdn/moodboard-realistic-gritty/sfx-gatling-vulcan-burst-short.mp3
+  kick: 0.15
+2:
+  name: BEAM CARBINE
+  guard: 0.5   # the tower shield rides the left arm here too: half damage while it is out (creator 2026-11-26)
+  from: Mimi & Firax, six laser drones
+  kind: hitscan
+  damage: 1300
+  rateMs: 650
+  en: 8
+  range: 120
+  spread: 0
+  beam: { color: "#ff6fd8", width: 0.18, life: 0.18 }
+  sound: cdn/moodboard-scifi-neon/sfx-beam-rifle-shot-zap.mp3
+  kick: 0.5
+3:
+  name: BAZOOKA
+  guard: 0.5   # the tower shield rides the left arm here too: half damage while it is out (creator 2026-11-26)
+  twoHand: true   # F kicks while it is out (creator 2026-11-16)
+  from: the Real Robot's big single-barrel launcher, held in both hands
+  kind: projectile
+  shells: 40 # creator asked 20-60; my pick 40, ammo crates refill
+  damage: 3200
+  splash: 5
+  rateMs: 1300
+  en: 0
+  speed: 70
+  sound: cdn/moodboard-realistic-gritty/sfx-bazooka-rocket-launch-thump.mp3
+  vm: /cdn/value.55f2203b7db6f748d03dab3df708cd30b646ca4ed0a05e243c6c6ec5bf498711.png
+  kick: 1.1
+4:
+  name: SABER + SHIELD
+  twoHand: true   # saber in one hand, shield in the other: F kicks (creator 2026-11-16)
+  from: "beam saber in the right hand, tower shield in the left. fire swings, the shield halves hits while out"
+  guard: 0.5
+  kind: saber
+  damage: 2600
+  reach: 7
+  arc: 0.35
+  rateMs: 420
+  en: 4
+  color: "#ff4fc8"
+  sound: cdn/moodboard-scifi-neon/sfx-beam-saber-swing-hum-slash.mp3
+  vm: /cdn/value.093ac4719dca51f73b49465720b99f503533ce48abffaab92c7b23e622d21d4a.png
+  kick: 0.5
+5:
+  name: GIANT CANNON
+  from: "the planned docking: a giant cannon locks on for artillery fire"
+  kind: pierce
+  dock: 0.35   # move speed while docked
+  damage: 9000
+  splash: 9
+  rateMs: 2800
+  en: 90
+  range: 160
+  spread: 0
+  beam: { color: "#9fe8ff", width: 2.8, life: 0.7 }
+  sound: cdn/moodboard-scifi-neon/sfx-buster-rifle-massive-beam-discharge.mp3
+  dockSound: cdn/moodboard-scifi-neon/sfx-heavy-cannon-deploy-lock-clank.mp3
+  kick: 2.2
+6:
+  name: GIANT C4
+  from: "a robot-sized demolition charge: fire sticks it, fire again blows it"
+  kind: charge
+  damage: 7000
+  radius: 10
+  ammo: 3   # charges; an ammo crate reloads them (creator, 2026-11-16)
+  rateMs: 450
+  en: 0
+  range: 60
+  sound: cdn/moodboard-realistic-gritty/sfx-heavy-magnetic-clamp-thunk.mp3
+  vm: none
+  kick: 0.4

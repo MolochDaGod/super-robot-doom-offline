@@ -1,0 +1,463 @@
+# The three robot types a pilot picks on arrival (creator's design 2026-11-16). Numbers: Savi's picks.
+# arms: weapon rows (same shape as weapons.yml; kind adds nova = all around you, cone = a fan in front).
+# melee: F / right mouse / RB. special: G / middle mouse / B. dodge: shift / LT. transform: R / LB.
+real:
+  fly: true    # every mech flies, Mach 2 the floor (creator 2026-12-08 #226957/#227085: "Flight ... For ALL of the Mechs too"; "make sure this is applied to ALL mechs")
+  name: STAR KNIGHT SECURITY ACE
+  tag: "fast, six arms, rocket hammer, giant cannon"
+  card: /cdn/value.1946b89dc5d482b2eedc05f23607889fc9eb7c70141b7b03d5a034b60583705f.png
+  spaceCard: /cdn/value.0b98c57319b5c1311f6efcfa8539d0e4c75d78315c9fa03f1d58b63bf226a628.png # open space: the D4 ball thrusters on (creator 2026-11-27)
+  hp: 5000
+  en: 200
+  power: 0.85  # damage ladder: under gate, over junkdog (creator 2026-11-16); 0.85 and the cap my picks
+  cap: 3600    # no hit past this, beam saber aside
+  eye: 3.4     # a third to half the djinn's height (creator 2026-11-16)
+  speed: 1.5   # second only to Gate 2 (creator, 2026-11-16)
+  run: { maxMach: 5, vernier: true } # SKS: Mach 5 (creator 2026-12-08: "Mach 4 for small units, Gato Robo amd SKS get Mach 5 maximum"); held boost run (creator 2026-12-03): D4 ball thrusters, so vernier-held; mach 3 my pick
+  jump: 1
+  dodge: { name: BOOST, speed: 26, ms: 220, cooldownMs: 900 }
+  arms: real   # the six rows in weapons.yml
+  melee: { name: ROCKET HAMMER, windupMs: 220, damage: 3200, reach: 8, arc: 0.55, cooldownMs: 900, lunge: 14, knock: 9, art: /cdn/value.7ea86ef512fd298c9e13397278fa91299827300060451efe0b1fb5847830ac68.png, twoHand: { name: STOMP KICK, blow: kick, windupMs: 0, damage: 2200, stun: 700, reach: 5.5, arc: 0.5, cooldownMs: 600, lunge: 14, knock: 10, art: /cdn/value.cb201302ff4d939dd018a46c2ef8092a8c42c188b42a1b5d637d00dfa5605a97.png } } # twoHand: the giant cannon fills both hands, so F kicks (creator 2026-11-16; numbers my pick)
+gate:
+  fly: true    # every mech flies, Mach 2 the floor (creator 2026-12-08 #226957/#227085: "Flight ... For ALL of the Mechs too"; "make sure this is applied to ALL mechs")
+  name: GATE ROBOT
+  tag: "three jets, three modes, splits to dodge"
+  card: /cdn/value.c0f66ee288e081fe168aa14f88b9515e8e58284352481956b9d33ee676aa6835.png
+  spaceCard: /cdn/value.71fff4177b35300b2c92f31813e86e11bd2e09e8f20d9f077d2bd398e86be88b.png # open space: the D4 ball thrusters on (creator 2026-11-27)
+  hp: 6000
+  en: 240
+  power: 0.92  # under the djinn (creator 2026-11-16); my pick
+  cap: 3900
+  eye: 6.4     # gundam-to-getter class (creator 2026-11-16)
+  dodge: { name: BOOST, speed: 28, ms: 240, cooldownMs: 800 }  # shift / LT: just a burst of speed (creator 2026-11-16; numbers my pick)
+  split: { name: JET SPLIT, speed: 30, ms: 300, cooldownMs: 1100, invulnMs: 600 }  # R / LB, the old change-gate button: the jets come apart, nothing lands (creator 2026-11-16)
+  jetBurst: { name: JET BURST, holdMs: 450, speed: 2.3, climb: 10, ceiling: 45, enPerSec: 8, minEn: 20, rateMs: 200, black: { name: STEALTH GEM BOLT, damage: 95, range: 130, color: "#ff4fc8" }, red: { name: MINI DRILL MISSILE, damage: 175, splash: 2.5, speed: 75, every: 2 }, blue: { name: WING VULCAN BEAM, damage: 28, range: 95, spread: 0.02, color: "#ffd27a" }, forms: { 1: { name: HAWK, head: blue, speed: 2.7, climb: 13, ceiling: 60, ease: 7, stepMs: 1150, maxMach: 5, enPerSec: 7, blackMul: 1, redEvery: 2, blueMul: 1.5, blueSpread: 0.01 }, 2: { name: SAMURAI, head: red, speed: 2.4, climb: 10, ceiling: 45, ease: 5, stepMs: 850, maxMach: 5, enPerSec: 8, blackMul: 1, redEvery: 1, blueMul: 1, blueSpread: 0.02 }, 3: { name: KNIGHT, head: black, speed: 2.0, climb: 8, ceiling: 40, ease: 3.5, stepMs: 1333, maxMach: 5, enPerSec: 6, blackMul: 1.6, redEvery: 2, blueMul: 1, blueSpread: 0.03 } } } # JETS FORMATIONS (creator 2026-12-06): the lead gate is the head jet, center; middle jet left, legs jet right; HAWK nimble with tight vulcans, SAMURAI hits mach fastest with a drill missile every volley, KNIGHT heavy with a 1.6x gem bolt; all reach mach 5; numbers my pick # secret: hold R / LB or a gate key (4 5 6): the jets stay apart and strafe; numbers my pick, damage a quarter of my first pick (creator 2026-11-16)
+  modes:
+    1:
+      name: HAWK
+      card: /cdn/value.2567caa057411696cf2cfb0f47f309334339edf1347d1eaaa1e832fe425a9ea3.png
+      tag: "flight · hold jump to fly"
+      speed: 1.15
+      jump: 1.1
+      fly: true
+      shout: cdn/voice-azua-wrobaj-hot-blooded-young-pilot-saying-change-gate-one.mp3
+      melee: { name: GATE PUNCH, blow: punch, damage: 2600, stun: 450, reach: 5.5, arc: 0.45, cooldownMs: 550, lunge: 16, knock: 8, art: /cdn/value.90f67f6c311bd594c9b081089b4a016ec5e6e4bf2ecd4174cc0526f3605700a6.png } # was TOMAHAWK, already the special and the 4 throw; upper body: a punch (creator 2026-11-16)
+      axeSwing: { name: TOMAHAWK SWING, blow: chop, damage: 3000, stun: 450, reach: 6.5, arc: 0.5, cooldownMs: 600, lunge: 16, knock: 9, art: /cdn/value.787bd9a1e32892fa84ca1f67c31cb3ddebb08c0cdf41040380846b33b05ffa30.png } # F with the gem ray (1) or the tomahawk (4) out: swing the axe, not the fist (creator 2026-11-16); numbers my pick: a bit over the punch, a bit more reach
+      self: { name: MAGNET TOMAHAWK, kind: magnetAxe, damage: 2200, range: 40, speed: 50 } # 4 in Gate 1: throw, 4 again pulls it home through them (creator 2026-11-16)
+      special: { name: TOMAHAWK THROW, kind: throw, damage: 2000, range: 45, speed: 48, en: 15, cooldownMs: 1200 } # my pick: flies out through mechs and spins home, like the fists
+      arms:
+        - { name: GEM RAY, axeMelee: true, kind: pierce, damage: 2800, rateMs: 1200, en: 40, range: 190, spread: 0, beam: { color: "#ff4fc8", width: 1.0, life: 0.45 }, sound: cdn/moodboard-scifi-neon/sfx-getter-beam-roaring-blast.mp3, kick: 1.1, vm: /cdn/value.eecd885106020b63e072168bfb66a6d6a636e498164ff7e342f3eafdfb4829ee.png, vmFire: /cdn/value.c8dca8d29dd948273895dd05efa5e6dd85fa8c97471629a6df2d97f985175c08.png }
+        - { name: GATE VULCAN, melee: { name: VULCAN KICK, blow: kick, damage: 2000, stun: 800, reach: 5.5, arc: 0.45, cooldownMs: 420, lunge: 20, knock: 6, art: /cdn/value.1fa4d9514e4c25af9513b93483bf76cecfb591372d976e6ed525b634c68c9d12.png }, rounds: 300, kind: hitscan, damage: 120, rateMs: 90, en: 0, range: 80, spread: 0.025, beam: { color: "#ffd27a", width: 0.04, life: 0.05 }, sound: cdn/moodboard-realistic-gritty/sfx-gatling-vulcan-burst-short.mp3, kick: 0.15, vm: /cdn/value.06c11e00b928db19521753fd945bfb21a6b7d299c8b36ef49f42c06648d45eae.png }
+        - { name: COIN SHOT, axeMelee: true, kind: coin, coins: 160, damage: 600, chargeMs: 2000, chargeMult: 5, rateMs: 250, en: 0, range: 120, spread: 0, beam: { color: "#ffd84a", width: 0.05, life: 0.06 }, sound: cdn/moodboard-scifi-neon/sfx-telekinetic-coin-flick-ping.mp3, kick: 0.15, vm: /cdn/value.c8dca8d29dd948273895dd05efa5e6dd85fa8c97471629a6df2d97f985175c08.png } # F with coins up: a kick, the hand is busy flicking (creator 2026-11-19); numbers = gate kick
+    2:
+      name: SAMURAI
+      card: /cdn/value.4852c690deef3fea2e9e3f597d41daaa01e5e9aebac285d655bd40b36540b8f7.png
+      tag: "speed · G burrows to the nearest mech"
+      speed: 1.8   # fastest of all, a touch less nimble (creator, 2026-11-16)
+      agility: 0.7
+      jump: 1
+      split: { name: SAMURAI STEP, speed: 34, ms: 300, cooldownMs: 350, invulnMs: 500 } # Gate 2 dodges everything forever (creator #85546): each step is untouchable and the next is ready before it ends; numbers my pick
+      shout: cdn/voice-chirico-varthalon-cool-calm-swordsman-pilot-saying-change-gate-two.mp3
+      melee: { name: GATE KICK, blow: kick, damage: 2000, stun: 800, reach: 5.5, arc: 0.45, cooldownMs: 420, lunge: 20, knock: 6, art: /cdn/value.1fa4d9514e4c25af9513b93483bf76cecfb591372d976e6ed525b634c68c9d12.png } # was DRILL CUT, the drill already fires and burrows; fastest: a kick (creator 2026-11-16)
+      special: { name: DRILL BURROW, kind: burrow, damage: 5200, range: 40, en: 20, cooldownMs: 4000 } # drill EN halved (creator 11-19: it's just rotating a drill)
+      afterImage: { name: AFTER IMAGE MACH SPEED, damage: 600, range: 5 } # manual call only: the live numbers are player.yml vision/mach (ram 600 x mach); creator 2026-11-27
+      self: { name: MAGNETO-SAMURAI SWORD, kind: samuraiCut, pierce: 1.25, art: /cdn/value.bf842c0b0ef0fd55c85c8f8e10f33875de6f5938d642a51be8fbddd254502b15.png, artBack: /cdn/value.aa9034fb696da38d153e4c14f00e3024c87af30ee7674ffdcf2a20bcb1cc92d5.png, damage: 1300, reach: 9.5, arc: 0.1, lunge: 22, everyMs: 320, en: 4, guardArc: 0.2, flurry: { damage: 140, reach: 7.5, arc: 0.7, everyMs: 55, en: 0.7, afterMs: 260 } } # 5 in Gate 2, held: keeps cutting and cuts bolts from the front out of the air (creator 2026-11-16); tap = sweeping lunge, wide arc, drill folds to a 1/4 shield front+left while drawn, held melee multicuts too (creator 2026-11-25); numbers my pick
+      arms:
+        - { name: DRILL ARM, kind: projectile, recover: true, damage: 3400, splash: 2.5, rateMs: 1500, en: 28, speed: 55, spin: { name: DRILL SPIN, damage: 2400, radius: 10, cooldownMs: 2200, en: 35, hold: { dps: 1600, reach: 9, enPerSec: 2.5, tickMs: 250 } }, sound: cdn/moodboard-toon-vibrant/sfx-rocket-punch-launch-whoosh.mp3, kick: 0.9, vm: /cdn/value.70e525aa4005d78aeaa313c3edab9b6342b6356c27580a3965e850f7981c1690.png, vmSpin: /cdn/value.692b25d2dcffdcf1a77ec77a2e2bc7c5fff9efaacc9125cc43e1753be29672a9.png } # 1 in Gate 2: fire shoots the drill, melee with it out is DRILL SPIN (creator 2026-11-16)
+        - { name: GATE TORNADO, kind: cone, damage: 850, range: 22, arc: 0.5, storm: { stun: 2000, paralyze: { chance: 0.25, ms: 3000 } }, hold: { enPerSec: 2.5, tickMs: 250, delayMs: 350, speed: 11, range: 48, radius: 5.5, dps: 1400, stun: 700 }, swirl: { damage: 300, arc: 0.1, reach: 20, falloff: 0.6, stun: 1000 }, melee: { name: TORNADO DRILL, blow: drill, damage: 2400, stun: 900, reach: 7, arc: 0.5, cooldownMs: 520, lunge: 14, knock: 8, art: /cdn/value.692b25d2dcffdcf1a77ec77a2e2bc7c5fff9efaacc9125cc43e1753be29672a9.png }, rateMs: 1700, en: 45, color: "#3ab8ff", sound: cdn/moodboard-scifi-neon/sfx-plasma-tornado-whirl-crackle.mp3, kick: 0.6, vm: /cdn/value.70e525aa4005d78aeaa313c3edab9b6342b6356c27580a3965e850f7981c1690.png } # 3 in Gate 2: the acid hurricane in electric blue, stuns instead of corroding (creator 2026-11-16); held fire: it solidifies into a tornado walking forward from the mech, EN/s like the drill (creator 2026-11-23; speed 11 m/s, reach 48 m, 1400 dps my picks); melee with it in hand is the drill arm, spun with arcs, no kick (creator 2026-11-24; 2400 dmg, 900 ms stun, 7 m reach my picks); a hair less damage, more stun, a paralyze chance from the lightning (creator 2026-11-16): 1000→850, 1.4→2s, 25% for 3s are my picks
+        - { name: DRILL TUNNEL, kind: tunnel, damage: 7000, stun: 1500, range: 60, en: 40, rateMs: 1200, lockMs: 6000, mach: 3, diveMs: 250, rise: { behind: 5, speed: 24, lift: 19, pierce: 0.6, chainDamage: 3500, contact: 2.5, aura: 5, auraDps: 900, auraTickMs: 250, rockDamage: 300, rockReach: 2.5, maxMs: 4000 }, vmSpin: /cdn/value.692b25d2dcffdcf1a77ec77a2e2bc7c5fff9efaacc9125cc43e1753be29672a9.png, sound: cdn/moodboard-realistic-gritty/sfx-drill-burrow-into-rock-grind.mp3, kick: 0.9, vm: /cdn/value.70e525aa4005d78aeaa313c3edab9b6342b6356c27580a3965e850f7981c1690.png } # 3 in Gate 2: fire locks the mech under the crosshair, fire again spends 80 EN to tunnel and surface behind it, turn and drill up through its back on a diagonal, pierce onward, rocks along the path (creator 2026-11-16); damage, range, stun, rise numbers my pick
+    3:
+      name: KNIGHT
+      eye: 5.4     # the gnome sits lower: slightly under the frame's 6.4 (creator 2026-11-16); 5.4 my pick
+      card: /cdn/value.2f0af8076d7817c4da523cbdc88ed4e09d72ad15b39b62e4d826830392d015b3.png
+      tag: "heavy · G grabs a mech and throws it"
+      speed: 0.8
+      jump: 0.85
+      shout: cdn/voice-big-gruff-heavy-pilot-saying-change-gate-three.mp3
+      # GATE 3 KIT (creator 2026-11-23): melee is the halberd's hook-and-grab: one hit catches the mech, HOLD melee to keep it crushed in the arms
+      # (a stage every stageMs: grab, crush, shred, the old three hits), let go to toss it, farther the longer you held; numbers my pick
+      melee: { name: HALBERD GRAPPLE, grip: true, damage: 1600, reach: 8, stageMs: 800, maxHoldMs: 4000, toss: 30, launch: 20, cooldownMs: 700, art: /cdn/value.e8f1bcb002121f59a9433cd788f55328cbc06719d6625948c2916091ef6ad56f.png, sound: cdn/moodboard-realistic-gritty/sfx-heavy-mech-grab-and-hurl-grunt-whoosh.mp3 }
+      # halberd in hand (weapons 1 and 3, not thrown): melee swings it; hands empty (halberd flying, bow, thunderwave): melee is the grapple (creator 2026-11-23); swing numbers my pick
+      halberdSwing: { name: HALBERD SWING, blow: chop, damage: 3400, stun: 550, reach: 8.5, arc: 0.6, cooldownMs: 750, lunge: 14, knock: 14, art: /cdn/value.91c61e59f96f7eef353c79f205e3bebd75d8dc9e463802505f8f829fc92649e5.png }
+      openHands: /cdn/value.eff42cbf1cbf9a55509131efe76f4e7c21fd51a531a53a1b7d9ceceb008bfef9.png   # empty open hand: thunderwave up, or the halberd away
+      special: { name: GRAB & THROW, kind: grab, damage: 2600, range: 8, throw: 34, en: 20, cooldownMs: 2500 }
+      # 6 in Gate 3: THUNDERWAVE (creator 2026-11-23: weapon 6, LB stays the jet split, a full sphere around the mech, radius 12 m = Savi's pick), the 5e spell as first printed, mech-sized: a 15 m cube out front, 2d8 -> 1800 thunder,
+      # no saves (creator 2026-11-23): every mech in the cube takes full damage and is shoved; dodging out is the only defense; loose enemy shots in the cube are blown away;
+      # the boom carries (300 ft -> 90 m, every mech hears it). HOLD fire to upcast a slot level every 250 ms, 1st..9th, +1d8 (900) and +12 EN each; numbers my pick
+      self: { name: THUNDERWAVE, kind: thunder }
+      thunder: { name: THUNDERWAVE, radius: 12, damage: 1800, perLevel: 900, en: 30, enPerLevel: 12, levelMs: 250, maxLevel: 9, push: 24, cooldownMs: 1500, hear: 90 }
+      arms:
+        - { name: HALBERD, kind: halberdThrow, twoHand: true, damage: 3600, range: 42, speed: 46, missiles: { damage: 900, splash: 3.5, speed: 42 }, en: 0, sound: cdn/moodboard-realistic-gritty/sfx-heavy-chain-swing-whoosh.mp3, kick: 0.6, halberd: true, vm: /cdn/value.91c61e59f96f7eef353c79f205e3bebd75d8dc9e463802505f8f829fc92649e5.png } # the old gate-change throw is the halberd now (creator 2026-11-23); thrown out = fire again for a pair of shoulder missiles
+        - { name: GIANT BOW, twoHand: true, kind: arrow, draw: true, chargeMs: 1500, chargeMult: 3, range: 150, arrows: 20, damage: 2600, splash: 1.5, rateMs: 500, en: 0, speed: 90, sound: cdn/moodboard-realistic-gritty/sfx-giant-bow-string-release-thrum.mp3, kick: 0.5, vm: /cdn/value.66a5acdfe2bbde83f870f1f646e732975622ee15e4124ab644f1fe0b23e12a45.png } # draws like the coin shot (creator 2026-11-19); 1.5 s full draw, x3 damage, 150 m, pierces 4: my picks
+        - { name: GETTER MISSILES, kind: missile, shells: 12, salvo: 2, damage: 1500, splash: 3.5, rateMs: 1100, en: 0, speed: 40, range: 130, lockCone: 0.8, turn: 7, seek: 0.9, sound: cdn/moodboard-realistic-gritty/sfx-missile-launch-whoosh-short.mp3, kick: 0.7, holdsHalberd: true, tips: /cdn/value.c64a9d252a5ce4c1a7034f5457f4dd4fee50b2567f01191b331cdfb00f1b2986.png, vm: /cdn/value.91c61e59f96f7eef353c79f205e3bebd75d8dc9e463802505f8f829fc92649e5.png } # the same halberd arm as weapon 1; the missiles leave the shoulder pod (creator 2026-11-23) # Getter-3 style fire and forget (creator 2026-11-23): locks the mech nearest the crosshair, hard turn, an unlocked one finds its own; crates refill; numbers my pick
+djinn:
+  name: STARDUST DJINN
+  tag: "super robot · huge HP, huge hits, slow"
+  card: /cdn/value.9fa3cb110139553249c09abe3de5086a6eeef3e16d6e0b34a208c7167ecef3ff.png
+  spaceCard: /cdn/value.3c4687e66c75970038ee31a084f8161e5c039fb76c5ef1adc6f5c5a99c4a1db9.png # open space: the D4 ball thrusters on (creator 2026-11-27)
+  hp: 8200    # swapped with EMP V (creator 2026-11-18)
+  fly: true    # Djinn flies too (creator 2026-12-08: "can Stardust Djinn ALSO have Flight please?")
+  run: { maxMach: 2, vernier: true } # super robot: the Mach 2 floor (creator 2026-12-08: "flight give up to Mach 2 ... ALL of the Mechs ... baseline"; "mach 3 is for Normal sized units that are mid range speed")
+  en: 260
+  power: 1     # the top of the ladder (creator 2026-11-16)
+  cap: 4200    # its right hook: no robot hits harder than this
+  eye: 7.4     # a head under EMP V, swapped (creator 2026-11-18)
+  speed: 0.8
+  jump: 0.9
+  dodge: { name: STAR STEP, speed: 18, ms: 200, cooldownMs: 1400 }
+  melee: { name: RIGHT HOOK, blow: hook, damage: 4200, reach: 5.5, arc: 0.5, cooldownMs: 1000, lunge: 10, knock: 14, art: /cdn/value.f8a40c9c7e356fc7c14b385e9e5067f9d79de0bef7a4e38c0364395d3f1378cf.png, fistsOut: { name: PUSH KICK, blow: kick, damage: 3000, stun: 900, knock: 26, lunge: 8, art: /cdn/value.103a740d0ff963dab35397f3c0b9939932a1312b891146afcfacc67bb730908c.png }, twoHand: { name: STOMP KICK, blow: kick, windupMs: 0, damage: 3000, stun: 900, reach: 5.5, arc: 0.5, cooldownMs: 800, lunge: 10, knock: 18, art: /cdn/value.103a740d0ff963dab35397f3c0b9939932a1312b891146afcfacc67bb730908c.png } } # twoHand: Magi Arc fills both hands, so F kicks (creator 2026-11-16; numbers my pick, kick hits less and stuns longer than the hook); left fist stays up, F hooks with the right; any rocket fist out = a pushing kick, less damage, more stun and shove (creator 2026-11-16)
+  # DRY VOLLEYS (creator 2026-12-08): punch with both fists already out, or fire a beam with no EN: tiny spiked missiles from the fist ports, 8 a volley, alternating hands, 120 carried; the acid with no EN: shuriken plucked off the armor and thrown in handfuls of 8, piercing, no blast, 120 carried. Damage, speed, range and rate are Savi's picks
+  # THE THIRD WISH (creator 2026-12-08: "it goes dark then bursts into a super mode ... a size category smaller on speed and a size category larger on damage and stride length ... disco rave ... a minute and a half"):
+  # the last THREE WISHES missile leaves the djinn dark (no move, no shots) for darkMs, then wild for ms. speed: SUPER→MEDIUM pace, dmg and stride: one class past SUPER, cap lifted with it. darkMs, speed, stride, dmg my picks
+  wishRave: { darkMs: 3000, ms: 90000, speed: 1.5, stride: 1.45, dmg: 1.5, enRegen: 2, maxMach: 3 } # stride 1.45 + EN recharge x2 (creator 2026-12-08: "energy should recharge at double speed, stepping a little farther per step")
+  volleys:
+    spikes: { name: SPIKE MISSILES, ammo: 120, per: 8, damage: 320, splash: 2.5, speed: 62, range: 110, rateMs: 900, lock: true, fan: 0.035, spread: 0.06, color: "#c58aff", sound: cdn/moodboard-realistic-gritty/sfx-missile-launch-whoosh-short.mp3 }
+    stars: { name: NINJA STARS, ammo: 120, per: 8, damage: 380, through: 4, speed: 85, range: 80, rateMs: 800, fan: 0.06, spread: 0.03, color: "#e8ecff", sound: cdn/moodboard-toon-vibrant/sfx-anime-katana-shwing-sharp-bright-blade-draw-ring.mp3 } # eight swords drawn per handful (creator 2026-12-08)
+  arms:
+    - { name: ROCKET FISTS, kind: fist, damage: 1800, range: 38, rateMs: 250, en: 0, speed: 48, dry: spikes, sound: cdn/moodboard-toon-vibrant/sfx-rocket-punch-launch-whoosh.mp3, kick: 0.8, vm: /cdn/value.3dcfa8d6d5d64e3fe1197e3a393e85439f166b3faf905ae65968904040615dfe.png }
+    - { name: PHOTON RAY, kind: hitscan, damage: 170, rateMs: 60, en: 1.6, chargeMs: 2500, chargeMult: 1.5, range: 110, spread: 0, beam: { color: "#fff6a0", width: 0.1, life: 0.07 }, sound: cdn/moodboard-scifi-neon/sfx-beam-rifle-shot-zap.mp3, kick: 0.2, eyes: true, dry: spikes, vm: none }
+    # CHEST FIRE: a shotgun blast from the chest, wide (arc 0.3 ≈ 70° each side), 3800 point-blank fading to ~1100 at 28 m, past the hurricane's 24 (creator 2026-11-16; numbers my pick)
+    - { name: CHEST FIRE, kind: cone, damage: 3800, range: 28, arc: 0.3, falloff: 0.7, scatter: true, rateMs: 1500, en: 50, color: "#ff6a20", sound: cdn/moodboard-realistic-gritty/sfx-flamethrower-heat-blast-roar.mp3, kick: 1.2, vm: /cdn/value.5492e11282630890e57bf5980e1d4d9366c72ba335263ac0970961ca85208966.png, vmFire: /cdn/value.5e31b1fa4274cf4017c436ff123e537e6b4754137946e56e26b72d3bf41f9a51.png }
+    - { name: ACID HURRICANE, kind: cone, damage: 900, range: 24, arc: 0.55, acid: { dps: 500, seconds: 5, slow: 0.45 }, residue: { damage: 120, everyMs: 500, radius: 3, seconds: 2.5, at: [13] }, swirl: { damage: 380, arc: 0.1, reach: 22, falloff: 0.6 }, rateMs: 1700, en: 40, color: "#5cff1a", dry: stars, sound: cdn/moodboard-scifi-neon/sfx-acid-wind-hurricane-hiss.mp3, kick: 0.6, vm: none }
+    - { name: MAGI ARC, twoHand: true, kind: pierce, damage: 2400, rateMs: 1100, en: 30, dry: spikes, range: 120, spread: 0, beam: { color: "#7dff6a", width: 0.55, life: 0.35 }, sound: cdn/moodboard-scifi-neon/sfx-getter-beam-roaring-blast.mp3, kick: 1, vm: /cdn/value.3bc49818678f4483c8d55f1db26099ea8fc7bf73eded739a0b652c73290b1438.png }
+    # THREE WISHES (creator 2026-12-08): the final weapon, 3 missiles, near the farthest reach in the game, 2.69x EMP V's bunker buster (7500 x 2.69 = 20175), past the djinn's cap. Speed, splash and lock my picks
+    - { name: THREE WISHES, kind: missile, wish: true, raw: true, shells: 3, salvo: 1, damage: 20175, splash: 10, rateMs: 2500, en: 0, speed: 60, range: 185, lockCone: 0.97, turn: 3, sound: cdn/moodboard-realistic-gritty/sfx-missile-launch-whoosh-short.mp3, kick: 1.8, vm: none }
+junk:   # JUNKDOG: our own scrap trooper in the AT spirit, super small, high mobility (creator 2026-11-16); numbers my picks unless marked
+  fly: true    # every mech flies, Mach 2 the floor (creator 2026-12-08 #226957/#227085: "Flight ... For ALL of the Mechs too"; "make sure this is applied to ALL mechs")
+  name: JUNKDOG
+  tag: "super small scrap trooper · heel rollers, MG w/ launcher, rockets, lock-on missiles"
+  card: /cdn/value.fe64daa396ec35548db1708ef7424fab28896b608be58d70443915de73c53c28.png
+  spaceCard: /cdn/value.3f35de65c79c1fc57fa075561a8ef10d86dad82b229724e58e957fd9498078d6.png # open space: the D4 ball thrusters on (creator 2026-11-27)
+  hp: 3200
+  en: 160
+  power: 0.78  # bottom of the damage ladder, under the ace (creator 2026-11-16)
+  cap: 3300
+  eye: 1.5     # super small: a 4 m trooper beside the djinn's giants
+  stompedChance: 0.125  # 1 in 8 steps lands on it: too tiny to hit, and less the bigger the stomper (creator 2026-11-16)
+  stompedFrom: 3.8      # the 1-in-8 holds up to a 3.8 m mech, then shrinks by height (my pick: rex 11.5 m ≈ 1 in 24)
+  speed: 1.7   # high mobility; gate 2 stays the fastest (creator)
+  run: { maxMach: 4 } # small unit: Mach 4 (creator 2026-12-08: "Mach 4 for small units, Gato Robo amd SKS get Mach 5 maximum"); Mach 2 floor (creator 2026-12-08: "flight give up to Mach 2 ... ALL of the Mechs ... baseline"; "mach 3 is for Normal sized units that are mid range speed"); was 1: AT roller dash: the Scopedog's wheels top out ~83 km/h vs 51 walking (fan spec sheets), a burst not a jet: mach 1 afterimage, no vernier; my pick
+  agility: 1.4
+  # crit ladder (creator 2026-11-22: an ok crit rate, crazy multipliers, to make up for its size): 22% to crit at all, rarest first. my picks
+  # average hit x1.30 against everyone else's x1.025; crits break the 3300 cap
+  crits:
+    - { name: JACKPOT, chance: 0.002, mul: 15, color: "#ff4fd8" }
+    - { name: CORE HIT, chance: 0.008, mul: 8, color: "#ff5040" }
+    - { name: WEAK SPOT, chance: 0.03, mul: 4, color: "#ff9a3a" }
+    - { name: GREAT, chance: 0.06, mul: 2.5, color: "#ffd04a" }
+    - { name: GOOD, chance: 0.12, mul: 1.75, color: "#fff2a0" }
+  jump: 1.1
+  dodge: { name: ROLLER DASH, speed: 32, ms: 260, cooldownMs: 700 }
+  melee: { name: ROLLER KICK, blow: kick, damage: 1600, stun: 850, reach: 4.5, arc: 0.5, cooldownMs: 450, lunge: 22, knock: 7, art: /cdn/value.b19d31abcacf33dc414543adacd111e74840b45412e21c243f09296280ca68f7.png } # built for speed, so a kick (creator's rule)
+  arms:
+    - { name: MG W/ LAUNCHER, melee: { name: LAUNCHER GRENADE, grenade: true, blow: shot, damage: 2200, reach: 14, arc: 0.45, cooldownMs: 1400, burn: { damage: 260, everyMs: 400, seconds: 4, radius: 3, at: [5, 9, 13] } }, kind: hitscan, muzzle: { x: 0, y: -0.32 }, rounds: 400, damage: 131, rateMs: 110, en: 0, range: 90, spread: 0.02, beam: { color: "#ffd27a", width: 0.035, life: 0.05 }, sound: cdn/moodboard-realistic-gritty/sfx-heavy-rifle-burst-single-shot.mp3, kick: 0.2, vm: /cdn/value.6c0e4f70a6256bbc610acb7591a70eeadc46a70b1f0761eb1fb3f916b6df9ea6.png } # 131 x junkdog power 0.78 = 102 = 120 x ace power 0.85: one round lands exactly like one ace head-vulcan bullet (creator 2026-11-16)
+    - { name: HIP ROCKETS, kind: projectile, shells: 24, damage: 2000, splash: 3, rateMs: 450, en: 0, speed: 65, sound: cdn/moodboard-realistic-gritty/sfx-missile-launch-whoosh-short.mp3, kick: 0.5, vm: /cdn/value.8d90317a7f292b47453ad0c6e2e2417d8c7fe11d307fbf6042c8b42dced9d59d.png, vmWide: true, round: true, melee: { name: SCRAP JAB, blow: hook, damage: 1800, stun: 500, reach: 4.5, arc: 0.5, cooldownMs: 500, lunge: 14, knock: 9, art: /cdn/value.f3593c7878df5491c079be602643ff444f7399231fefc21e17811432f6da7769.png } } # pods ride the hips, hands free: F punches (creator 2026-11-18)
+    - { name: SHOULDER MISSILES, kind: missile, salvo: 2, damage: 1600, splash: 3, rateMs: 1300, en: 25, speed: 42, range: 100, lockCone: 0.95, turn: 5, sound: cdn/moodboard-realistic-gritty/sfx-missile-launch-whoosh-short.mp3, kick: 0.6, vm: /cdn/value.374ea4461d697043c987ae191fa9cf5a19e8f950674d7e45c45d0a7593a4e0b2.png, melee: { name: SCRAP JAB, blow: hook, damage: 1800, stun: 500, reach: 4.5, arc: 0.5, cooldownMs: 500, lunge: 14, knock: 9, art: /cdn/value.f3593c7878df5491c079be602643ff444f7399231fefc21e17811432f6da7769.png } }
+    - { name: SCRAP KNUCKLE, kind: punch, knuckles: 30, damage: 2900, stun: 650, reach: 5.5, arc: 0.55, rateMs: 300, lunge: 18, knock: 12, en: 0, vm: /cdn/value.00b8a874a141053a8bbe9a80da2f2df2a6ca3c3ebeccf3a9eb05d830d29a430d.png, art: /cdn/value.5941d9db664346ba248005b649934f9fbc21ecf22103df758acfc4cf31d0a451.png, sound: cdn/moodboard-realistic-gritty/sfx-heavy-metal-wrecking-ball-impact-crunch.mp3 } # its own charges, harder (2900 vs kick 1600) and faster (300 ms vs 450) than F; the fist is busy so F stays the roller kick (creator 2026-11-18; numbers my pick) # aim near a mech: locks and curves on; aim at nothing: free fire (creator 2026-11-16)
+emp:    # EMP V (Ee Emm Vee): the creator's five-module combiner in the Combattler spirit (creator 2026-11-16). Slot order, colours and numbers: my picks
+  name: EMP V
+  run: { maxMach: 2, vernier: true } # super robot: the Mach 2 floor (creator 2026-12-08: "flight give up to Mach 2 ... ALL of the Mechs ... baseline"; "mach 3 is for Normal sized units that are mid range speed")
+  tag: "super robot · five modules, yoyos, chain gear, em tornado, driver-drill"
+  card: /cdn/value.615a966a0607fb76b3772a4ce3921ad3049e15e1fcc69ccd018f04ec33b916b7.png
+  spaceCard: /cdn/value.5a36c4163f143b20a1d21e3403732fc074c43e9164d0c4d093b93ce1d0ae4ccf.png # open space: the D4 ball thrusters on (creator 2026-11-27)
+  hp: 9000    # bigger and tougher than the djinn: values swapped (creator 2026-11-18)
+  en: 250
+  power: 0.96  # just under the djinn, the top of the ladder (creator's rule); my pick
+  cap: 4100
+  eye: 8.2     # the biggest frame, over the djinn (creator 2026-11-18)
+  # EM DISTORTION (creator 2026-12-01): story PP skill emag. BeetleBirdMan's field at a much reduced rate (his: 20% deflect, null under 250 for 10 EN), only at minEnFrac of max EN or above. my picks
+  emField: { deflect: 0.0625, nullBelow: 120, en: 15, minEnFrac: 0.5 }
+  speed: 0.95
+  jump: 0.9
+  fly: true      # MAGNETISM ANTIGRAVITY (creator 2026-11-26): hold jump to rise on the field
+  flyFall: 1     # let go of A and the field shuts off: full gravity (creator 2026-11-26: "when i stop hitting a it should deactivate")
+  dodge: { name: MODULE THRUST, speed: 22, ms: 220, cooldownMs: 1100 }
+  melee: { name: TWIN LANCER, blow: chop, damage: 3400, stun: 600, reach: 7, arc: 0.55, cooldownMs: 750, lunge: 12, knock: 11, art: /cdn/value.d6fc161db38f846409ac82c9da4bb18df00268cf82c25499ea1e1b80443dd6c6.png, twoHand: { name: MODULE STOMP KICK, blow: kick, windupMs: 0, damage: 2800, stun: 900, reach: 5.5, arc: 0.5, cooldownMs: 750, lunge: 10, knock: 16, art: /cdn/value.4c38ca75f43cb74541c2711a26c5970fa4f18b0f10cf7db342f1b93d61c4b1a3.png } } # twin blade with hands free, kick with them busy (creator 2026-11-16)
+  arms:
+    - { name: EM YOYOS, kind: fist, yoyo: true, twoHand: true, holdMs: 380, orbitMul: 0.35, damage: 1500, range: 34, rateMs: 260, en: 0, speed: 52, sound: cdn/moodboard-toon-vibrant/sfx-rocket-punch-launch-whoosh.mp3, kick: 0.6, vm: /cdn/value.7619245f88a5a76c733881597562600c3b4cad4cb586410d35d1fc5fa501ead9.png }
+    - { name: CHAIN GEAR, kind: chainGear, damage: 2200, reach: 16, arc: 0.25, grabChance: 0.5, grabMs: 2500, pull: 14, stun: 1200, knock: 16, rateMs: 1100, en: 20, sound: cdn/moodboard-realistic-gritty/sfx-heavy-chain-swing-whoosh.mp3, kick: 0.7, vm: /cdn/value.72415239d154770e176b6839e07261c92f3626513e946db75ed9918ead537e79.png, vmLow: true, gearArt: { tongs: /cdn/value.6bbbfbd8ec7d16aef2086ccf8edffa1467a5f75f6802b1445ba8a6c06089dbd2.png, cudgel: /cdn/value.47ea6d674ee5f77db97d0484849a3bbdf4c91e1738f0836d320312ab449dda49.png } } # the gear sits in the chest; tongs-shackle or cudgel zips out of the body (creator 2026-11-18). one swing: half the time it hooks and drags, half it smashes, stuns and knocks back (creator's rule; odds my pick)
+    - { name: ELECTRIC BEAM, kind: pierce, twoHand: true, damage: 2300, rateMs: 1000, en: 30, range: 130, spread: 0, beam: { color: "#5fe8ff", width: 0.45, life: 0.3, bolts: 5, radius: 0.55, boltWidth: 0.08, segs: 14 }, sound: cdn/moodboard-scifi-neon/sfx-beam-rifle-shot-zap.mp3, kick: 0.8, vm: /cdn/value.25f64ef7304e9ea8848a9be813538640e92e42d0d9514c7e968a286e005fd299.png }
+    - { name: ATOMIC BURNER, kind: cone, twoHand: true, damage: 3200, range: 22, arc: 0.35, falloff: 0.6, rateMs: 1300, en: 40, color: "#ff8a30", sound: cdn/moodboard-realistic-gritty/sfx-flamethrower-heat-blast-roar.mp3, kick: 1, vm: /cdn/value.6605e6a31bc8ed02439935250e52de236f42ce7085f6ce3758498ded6c8502b1.png } # both hands morph into one usb-c shaped barrel (creator 2026-11-18)
+    - { name: EM TORNADO, kind: torusDrill, grand: { name: EM GRAND DASH, en: 120, mul: 2.5, windowMs: 600, speed: 1.4 }, twoHand: true, arcs: true, torusEn: 25, torusDamage: 600, torusRateMs: 600, lockMs: 4000, range: 70, en: 80, damage: 6500, chainMul: 0.6, stun: 1500, dash: 60, through: 14, dashMaxMs: 1600, contact: 3, rateMs: 1200, sound: cdn/moodboard-scifi-neon/sfx-buster-rifle-massive-beam-discharge.mp3, kick: 1.8, vm: /cdn/value.3ff31107d981ffdc2f1836d6fd702b5ba25223d28e1cb0a8a850dff8796edab4.png, vmDrill: /cdn/value.0816d4fb169839763497507cddd27b35aa398b7d655685ce25c706157f7bf7f0.png } # fire: the EM TORUS rings a mech and locks it; fire on a locked mech: the hands fuse into one drill and the whole machine corkscrews through it (creator 2026-11-18); numbers my picks # hidden super (creator 2026-11-25): no button: with a mech under the torus lock, dodge then melee inside 0.6 s, 120 EN, 2.5x the drill; numbers and the motion my pick
+    - { name: EM BUNKER BUSTER, kind: missile, shells: 6, salvo: 1, damage: 7500, splash: 9, rateMs: 2200, en: 0, speed: 38, range: 120, lockCone: 0.95, turn: 3, sound: cdn/moodboard-realistic-gritty/sfx-missile-launch-whoosh-short.mp3, kick: 1.6, belly: 0.45, vmLow: true, vm: /cdn/value.7bcdf911eaf5d2066fd2d8ca9824dd30acb86ec16bba7bd6a5087a3132f58578.png } # fired from the belly hatch, hands free for the twin lancer (creator 2026-11-18); belly at 45% of eye height my pick # the finisher: needs ammo, no ammo no shot (creator 2026-11-16); 6 rounds my pick, crates refill
+aura:   # AURA KNIGHT: medium robot after the Sirbine (creator 2026-11-17): flies on aura wings, sword and shield, aura slash and hyper aura slash; numbers my picks
+  name: AURA KNIGHT
+  tag: "medium robot · aura wings, sword and shield, aura slash, hyper aura slash"
+  card: /cdn/value.4854b597a99a5e67815c5ed8d70dee5341bcd7c11dcd121fd4ddd8abbb38fb02.png
+  spaceCard: /cdn/value.f5b3c57786988cc910b037d1e4824e8d6fc131e5eac3f1354d048facb0401817.png # open space: the D4 ball thrusters on (creator 2026-11-27)
+  hp: 6000
+  en: 240
+  power: 0.92  # medium class, level with the gate robot
+  cap: 3900
+  eye: 6.0
+  speed: 1.3
+  run: { maxMach: 3, vernier: true } # medium unit: Mach 3 (creator 2026-12-08: "flight give up to Mach 2 ... ALL of the Mechs ... baseline"; "mach 3 is for Normal sized units that are mid range speed"); aura battler wings: Billbine 360 rill top vs Dunbine 280 (MAHQ), fast fliers; wings = vernier; mach 2 my pick
+  jump: 1.1
+  fly: true    # hold jump to fly on the wings
+  dodge: { name: WING FLICKER, speed: 30, ms: 180, cooldownMs: 800 }
+  melee: { name: CHITIN KICK, blow: kick, damage: 2600, stun: 700, reach: 5, arc: 0.5, cooldownMs: 650, lunge: 12, knock: 10, art: /cdn/value.ca3267fca45e97589f523bac048653528b272d2a17afde93563fc2c855bb135f.png }
+  arms:
+    - { name: AURA SWORD + SHIELD, kind: saber, damage: 3200, reach: 7, arc: 0.35, rateMs: 550, en: 0, color: "#3cff8a", sound: cdn/moodboard-realistic-gritty/sfx-heavy-chain-swing-whoosh.mp3, kick: 0.5, vm: /cdn/value.9e978756d592094085a60ad0da84986b245553d10396e7567b56def88c109f57.png } # the shield halves hits while the sword's up
+    - { name: AURA SLASH, kind: projectile, crescent: true, allEl: true, elements: [ { name: WIND, color: "#bff5e0", knock: 14 }, { name: LIGHTNING, color: "#fff27a", stun: 350, slow: { ms: 1500, mul: 0.6 } } ], damage: 2600, splash: 4, rateMs: 900, en: 45, speed: 85, sound: cdn/moodboard-scifi-neon/sfx-beam-rifle-shot-zap.mp3, kick: 0.6, vm: /cdn/value.9e978756d592094085a60ad0da84986b245553d10396e7567b56def88c109f57.png }
+    - { name: HYPER AURA SLASH, kind: pierce, damage: 4200, splash: 4, rateMs: 2600, en: 80, range: 120, spread: 0, beam: { color: "#3cff8a", width: 2.2, life: 0.5 }, sound: cdn/moodboard-scifi-neon/sfx-buster-rifle-massive-beam-discharge.mp3, kick: 1.4, vm: /cdn/value.9e978756d592094085a60ad0da84986b245553d10396e7567b56def88c109f57.png }
+    - { name: WIRE CLAW, kind: grappleHook, speed: 90, damage: 1400, reach: 45, arc: 0.2, grabChance: 0.8, grabMs: 2000, pull: 24, stun: 800, knock: 10, rateMs: 1000, en: 15, sound: cdn/moodboard-realistic-gritty/sfx-heavy-chain-swing-whoosh.mp3, kick: 0.5, vm: /cdn/value.1e8bff240c8041b85e4937f1d2aa6d9e7ba67e7bca0e91bf6ebbd85b8fe5e3ee.png } # dunbine-family wire claw, my keep
+    - { name: HAND CROSSBOW, kind: hitscan, rounds: 120, damage: 320, rateMs: 180, en: 0, range: 110, spread: 0.012, beam: { color: "#e070ff", width: 0.08, life: 0.08 }, sound: cdn/moodboard-realistic-gritty/sfx-repeating-crossbow-bolt-twang.mp3, kick: 0.3, vm: /cdn/value.52f9064fa3a6409363da4e3a5b22819be2ce5aa58a82f2795815036eb80893f4.png } # the hand crossbow on top of the right forearm, as on the card (creator 2026-11-27): auto-repeating aura-tipped bolts; numbers my pick: ~same dps as the old autocannon, fewer harder shots, crits to 4x like small arms
+sun:    # SUN TITAN: my own 70s-style super robot, crimson and sun-gold (Savi's design, not yet the creator's; every number my pick)
+  fly: true    # every mech flies, Mach 2 the floor (creator 2026-12-08 #226957/#227085: "Flight ... For ALL of the Mechs too"; "make sure this is applied to ALL mechs")
+  name: SUN TITAN
+  run: { maxMach: 2, vernier: true } # super robot: the Mach 2 floor (creator 2026-12-08: "flight give up to Mach 2 ... ALL of the Mechs ... baseline"; "mach 3 is for Normal sized units that are mid range speed")
+  tag: "super robot · javelin, war fan, sun whip, solar burst"
+  card: /cdn/value.8724b437a8e46a9e07eb8111f25113beefa6a0f508e4f3f67ce6773e2c77da0d.png
+  spaceCard: /cdn/value.979686e96c2e20c74ccb9153e3f4fe74589eb09fde4ecc2e0d37250505a5cbd1.png # open space: the D4 ball thrusters on (creator 2026-11-27)
+  hp: 8600
+  en: 260
+  power: 0.97  # just under the djinn, the top (creator's ladder)
+  cap: 4150
+  eye: 7.8
+  speed: 0.85
+  jump: 0.9
+  armor: 0.75 # robot form plating: takes 3/4 (creator 2026-11-25: the tank takes even less than this); my pick
+  dodge: { name: SUN JET, speed: 46, ms: 420, cooldownMs: 1600, armorMs: 420 } # the jet is the dodge: folds to a jet, bursts away taking a quarter of every hit, lands back a robot (creator 2026-11-25 #86935); numbers my pick
+  forms: # R / LB: robot ↔ tank; the jet is the dodge (creator 2026-11-25); every number my pick
+    # jet guns (creator 2026-11-26: "as the Gate Robots weapons in humanoid modes vs the jet mode and then sized up by the Large Category"):
+    # Gate's jet burst ≈ 1050 dps (bolt 95/0.2 s, drill missile 175/0.4 s, vulcan 28/0.2 s) vs its humanoid guns ≈ 1800 dps avg → 0.58;
+    # super class over medium: Sun power 0.97 / Gate 0.92 → ×1.05; so each gun hits at 0.61 of the robot's (my math, my pick). The whip folds away.
+    jet: { name: SUN JET, enPerSec: 1.5, card: /cdn/value.87ad4d34131728fba407d8f52d34649c896cdac0a9e8d410d04d9dd148d77a80.png, hold: true, holdMs: 350, hud: /cdn/value.d995bf7069f743103ea8d2b397a62cd1b60ed7c5952d5e7f22ac20b1777350bd.png, arms: [ # the jet carries its own (creator 2026-11-28): a nose vulcan, the wing pods, a lesser sun flare; no hand in view; numbers my pick
+        { name: SUN VULCAN, kind: hitscan, damage: 140, rateMs: 70, en: 0, range: 110, spread: 0.02, beam: { color: "#ffd27a", width: 0.06, life: 0.05 }, sound: cdn/moodboard-realistic-gritty/sfx-machine-gun-burst-short.mp3, kick: 0.15, vm: none },
+        { name: SOLAR POD, kind: missile, shells: 16, salvo: 4, damage: 900, splash: 4, rateMs: 1800, en: 0, speed: 50, range: 110, lockCone: 0.95, turn: 4, sound: cdn/moodboard-realistic-gritty/sfx-missile-launch-whoosh-short.mp3, kick: 0.6, vm: none },
+        { name: SUN FLARE, kind: pierce, damage: 1800, splash: 3, rateMs: 1600, en: 35, range: 100, spread: 0, beam: { color: "#ffcf40", width: 0.9, life: 0.35 }, sound: cdn/moodboard-scifi-neon/sfx-buster-rifle-massive-beam-discharge.mp3, kick: 0.6, vm: none } ], speed: 2.2, jump: 1, fly: true, agility: 1.3, armor: 0.25, melee: { name: JET RAM, blow: kick, damage: 3600, stun: 500, reach: 6, arc: 0.5, cooldownMs: 900, lunge: 26, knock: 18, art: /cdn/value.75c6cc139fddc4ddd5c71302de8d15724c1cf46191fb3180fe3467485fa98a55.png } } # hold DASH: folds to a jet, flies (jump climbs, descend or look-down-and-push dives), the robot's guns at the jet ratio, whip folded away; let go of DASH to land (creator 2026-11-26); numbers my pick
+    tank: { name: SUN TANK, card: /cdn/value.d6f73529fb4991d537670f9caf0f93bfb1f9d08c1ed8d8a24b771b2c8d16e8dc.png, eye: 2, treads: true, arms: [ # no arms in the tank (creator 2026-11-26): the hand weapons go, a big round out of the cannon, then lesser pod (creator 2026-11-28: no solar burst in the tank) (~0.6×); numbers my pick
+        { name: SUN TANK CANNON, kind: projectile, shell: true, damage: 3800, splash: 5, rateMs: 1300, en: 25, speed: 95, sound: cdn/moodboard-realistic-gritty/sfx-missile-launch-whoosh-short.mp3, kick: 1.4, vm: /cdn/value.5536b8f1d9bd78c09a66e3781a173f9718eab9cc00f9d8fbcb252c3f602c6676.png },
+        { name: SOLAR POD, kind: missile, shells: 16, salvo: 4, damage: 900, splash: 4, rateMs: 1800, en: 0, speed: 45, range: 110, lockCone: 0.95, turn: 4, sound: cdn/moodboard-realistic-gritty/sfx-missile-launch-whoosh-short.mp3, kick: 1, vm: /cdn/value.56a4973182d994b598d6f351d714f117638f091cd87ad20ff56882f1e2d08b1e.png },  # creator 2026-11-28: tubes open on hatches beside the cannon barrel
+        { name: ROBOT CHANGE, kind: formSwap, to: null, en: 0, rateMs: 700, vm: none } ], speed: 1.35, jump: 0, agility: 0.6, armor: 0.25, melee: { name: TREAD RAM, blow: ram, damage: 4200, stun: 900, reach: 6, arc: 0.5, cooldownMs: 900, lunge: 22, knock: 22, art: none } } # treads down: a quarter damage, a fast ground ram, no jump
+  melee: { name: TITAN STOMP KICK, blow: kick, damage: 3600, reach: 5.5, arc: 0.5, cooldownMs: 900, lunge: 10, knock: 15, art: /cdn/value.75c6cc139fddc4ddd5c71302de8d15724c1cf46191fb3180fe3467485fa98a55.png }
+  arms:
+    - { name: SUN JAVELIN, kind: projectile, damage: 3000, splash: 3, rateMs: 1100, en: 20, speed: 80, sound: cdn/moodboard-toon-vibrant/sfx-rocket-punch-launch-whoosh.mp3, kick: 0.8, vm: /cdn/value.d655a112a795147013bbf8db04d3176c775f1aca56c06c615223786afc6a7333.png, melee: { name: JAVELIN STAB, damage: 3400, stun: 500, reach: 9, arc: 0.3, cooldownMs: 650, lunge: 18, knock: 10, art: /cdn/value.dd52dc7620e9931c0e7c791c9dfb32d0ed4253ae40ce9f28849e3d835241bb47.png } } # melee with the javelin out: a long forward thrust (creator 2026-11-28); numbers my pick
+    - { name: WAR FAN GALE, kind: cone, damage: 2600, range: 26, arc: 0.4, falloff: 0.5, rateMs: 1300, en: 35, color: "#bfe4ff", sound: cdn/moodboard-realistic-gritty/sfx-flamethrower-heat-blast-roar.mp3, kick: 0.9, vm: /cdn/value.1e5d66ea50b197d07f60d258d0020734690759f1a12e1832db6bd10391af3f65.png, vmFire: /cdn/value.1e5d66ea50b197d07f60d258d0020734690759f1a12e1832db6bd10391af3f65.png } # swoop lines only on the swing, gone 0.7 s in, before the 1.3 s swing ends (creator 2026-11-28)
+    - { name: SUN WHIP, kind: saber, damage: 3300, reach: 11, arc: 0.4, rateMs: 800, en: 0, wrap: { dps: 1600, tickMs: 250, maxMs: 4000 }, color: "#ffd84a", sound: cdn/moodboard-realistic-gritty/sfx-heavy-chain-swing-whoosh.mp3, kick: 0.7, vm: /cdn/value.af501e544b92d37fdd5eb0624a89841b61c5cf8709fe4e20c3fba1f91997d09d.png } # wrap: hold on a hit, pinned and burned 1600/s fire up to 4 s (creator 2026-11-28; numbers my pick)
+    - { name: SOLAR POD, kind: missile, shells: 16, salvo: 4, damage: 1500, splash: 4, rateMs: 1800, en: 0, speed: 45, range: 110, lockCone: 0.95, turn: 4, sound: cdn/moodboard-realistic-gritty/sfx-missile-launch-whoosh-short.mp3, kick: 1, vm: /cdn/value.abf89c500c77ff851300dea4a9d0dc966ac0bfb2c6581e60ea0ecb028565d87e.png }
+    - { name: SOLAR BURST, kind: pierce, damage: 4100, splash: 5, rateMs: 2400, en: 70, range: 120, spread: 0, beam: { color: "#ffcf40", width: 1.8, life: 0.5 }, sound: cdn/moodboard-scifi-neon/sfx-buster-rifle-massive-beam-discharge.mp3, kick: 1.5, vm: /cdn/value.be8982c8e34bbab9773b97b0c2265e3a9d5b099a04dc1a7109b4203495ab9a8b.png }
+    - { name: SUN TANK CHANGE, kind: formSwap, to: tank, back: ROBOT CHANGE, en: 0, rateMs: 700, vm: none } # slot 6, getter style: fire to fold into the SUN TANK; in the tank the whip's slot (3) is ROBOT CHANGE (creator 2026-11-26)
+
+beetle: # BEETLEBIRDMAN: ChrisMartin424's living armor (creator 2026-11-17): junkdog-sized, ladybug carapace, cardinal head, H-tipped horn, Tenseiga; numbers my picks
+  name: BEETLEBIRDMAN
+  tag: "real robot · tingsha chimes, tenseiga's bell, plasma horn dive, wing song, teleport"
+  chimes: # creator 12-12, Savi's tuning
+    radius: 12
+    cooldownMs: 8000
+    durationMs: 4000
+    energy: 0.20
+    heal: 0.20
+    holdDice: 4
+    holdSides: 6
+    damage: 900
+    slow: 0.5
+    stunMs: 1500
+    art: /cdn/value.8ab339fc3b23d833b7d81102b0a41798db1d46892262397ea3cf0583862a2f6f.png
+    sound: /cdn/value.9ae819e8c261eacaf300e0068b96dfdc365533e67185aedb38755c785d7527c8.mp3
+  card: /cdn/value.e7bf74438f9a03abb2569d62d1a3e422b787e17a5813e487b305052ba4aa158b.png
+  spaceCard: /cdn/value.08d3d128fd965abe71b00925bd0b82480d2bced431f34bbdda329e1b5b8073d4.png # open space: the D4 ball thrusters on (creator 2026-11-27)
+  hp: 3400
+  en: 200
+  power: 0.8   # junkdog's size, a touch above its bite
+  cap: 3300
+  eye: 0.99    # 2.45 m: a birdcage frame around a 1.85 m pilot (creator, 6'1" in shoes + backpack): Master Chief to Elite size; JunkDog (scopedog) is the jeep's worth of mech beside him (creator 2026-12-09)
+  stompedChance: 0.125
+  stompedFrom: 3.8
+  speed: 1.5
+  run: { maxMach: 4 } # small unit: Mach 4 (creator 2026-12-08: "Mach 4 for small units, Gato Robo amd SKS get Mach 5 maximum"); Mach 2 floor (creator 2026-12-08: "flight give up to Mach 2 ... ALL of the Mechs ... baseline"; "mach 3 is for Normal sized units that are mid range speed"); was 1: living armor, Ace-quick at 1.5: afterimage only, legs not jets; my pick
+  agility: 1.3
+  jump: 1.2
+  fly: true    # the wing covers open and it flies
+  dodge: { name: TELEPORT, blink: 14, speed: 0, ms: 60, cooldownMs: 700 } # creator's maybe; 14 m my pick
+  # RB is HALO GUARD now (creator 2026-11-18): a tap flashes full shield for a breath: shots bounce back, a blow goes back into whatever threw it.
+  # held, a gold dome takes a share of each hit out of its own guard pool and cracks when that runs dry. a clean parry tops the pool back up,
+  # so tapping into hits is the trick that keeps it standing. every number my pick
+  melee: { name: HALO GUARD, damage: 2000, guard: true }
+  # DISTORTION FIELD (creator 2026-11-19: "a tiny gate 1" armour + SRW J's field made of sound): deflect = chance a bolt bounces off
+  # before any math; what lands takes gate 1's facing armour (front 1, side 0.5, back 0.25, a step better in the air);
+  # a hit left at or under nullBelow is nulled for en EN, like the Aestivalis field. all my picks
+  distortion: { deflect: 0.2, nullBelow: 250, en: 10 }
+  guard: { parryMs: 260, parryCooldownMs: 380, holdMs: 220, hp: 3000, mul: 0.25, regen: 500, regenDelayMs: 1200, brokenMs: 4000, parryRefill: 450, reflectMul: 1.5, shotSpeedMul: 1.4 }
+  # in the air the beetle's shell turns shots aside (creator 2026-11-18): a shot that would only clip the edge slides off, a glancing one does half, a solid one lands. my picks
+  airSkew: { miss: 0.6, graze: 0.3, grazeMul: 0.25, solidMul: 0.5 } # creator 11-18: faux shield in the air, center half, glance quarter
+  arms:
+    - { name: TENSEIGA, kind: saber, blunt: true, damage: 2600, reach: 5.5, arc: 0.3, rateMs: 700, en: 0, color: "#ffd27a", kinami: { radius: 9, boost: 5, allySeconds: 10, slowSeconds: 4, slowMul: 0.4, damage: 900, knock: 12 }, sound: cdn/moodboard-painterly-fantasy/sfx-heavy-bronze-bell-blade-swing-hum.mp3, kick: 0.6, vm: /cdn/value.f235646bdc055fa51253ee186fbdfd97111c3b151c85f66b374e3c77d935a3ab.png, vmBack: /cdn/value.a336c16eea2e1d2e5e066bbfb11b11f9c0285a978f0bc00d29a77c5ac2f0a408.png, vmSwing: true } # each hit tolls KINAMI: 25% turncoat, 25% stun 5-10s, 25% slow, 25% damage+knockback (creator)
+    - { name: WING SONG, kind: cone, damage: 1100, range: 18, arc: 0.45, rateMs: 900, en: 18, color: "#ffd27a", elements: [ { name: FIRE, color: "#ff6a2a", burn: { seconds: 3, dps: 400 } }, { name: SPARK, color: "#fff36a", stun: 1200 }, { name: FROST, color: "#9fe8ff", slow: { ms: 3000, mul: 0.4 } }, { name: FORCE, color: "#e0d0ff", knock: 16 } ], sound: cdn/moodboard-painterly-fantasy/sfx-insect-wing-hum-chord-blast.mp3, kick: 0.4, vm: none } # sound from the wings makes a random element or force (creator)
+    - { name: PLASMA HORN, kind: horn, blow: horn, damage: 2000, stun: 600, reach: 4, arc: 0.4, rateMs: 700, en: 0, lunge: 14, knock: 4, horn: { diveMul: 1.8, flick: 6, lift: 16, flickDamage: 1500, groundLaunch: 0.75, groundCrash: 0.5 }, sound: cdn/moodboard-scifi-neon/sfx-rocket-thruster-burst-whoosh.mp3, kick: 0.8, vm: none, hornVm: /cdn/value.ed4f15d43598a7e6e90179dd718e7cb430bc82afb5c9bec6eb12620fe4d1f9f6.png, hornRest: /cdn/value.c230434f56a9bc6833c5b859efb5deb704beafaef74e2c2e85aefb9ad6b8ed03.png, hornArcs: /cdn/value.0e1badf639e6a1ae8a9b97618093afab8c05a6f15bb63cb5f4f405907d3b15cf.png } # its own slot (creator 2026-11-18): the H tip IS the reticle; dropped from the air it impales and flicks the mech onto its friends
+mimi:   # MIMI MECH: the creator's two-pilot medium robot (creator 2026-11-17, character sheet): the mimic pilot opens the hatch and throws things; numbers my picks
+  name: MIMI MECH
+  tag: "medium robot · pilot: Mimi Carr · laser cannon, missile pods, three mini mechs, LB: the mimic's charged grenade"  # one pilot (creator note 2026-11-19)
+  run: { maxMach: 3, vernier: true }  # medium unit: Mach 3 (creator 2026-12-08: "flight give up to Mach 2 ... ALL of the Mechs ... baseline"; "mach 3 is for Normal sized units that are mid range speed"); restored 2026-12-05: the held run the roster got while she was away; Mach 2 like Aura (same size class), Savi's pick
+  agility: 1.2  # restored 2026-12-05: roster-wide agility pass; a touch under the Small frames, Savi's pick
+  card: /cdn/value.52984fa19c116373f68d67af88d52c775ebee4c2ac2a3e0ccb55b8d0cdfecd78.png
+  spaceCard: /cdn/value.d5c5c6051515743b00b298887eff5cc170adc371f94c5d308216493a4bd82957.png # open space: the D4 ball thrusters on (creator 2026-11-27)
+  hp: 5800
+  en: 230
+  power: 0.9
+  cap: 3800
+  eye: 6.0
+  speed: 1.15
+  jump: 1.0
+  fly: true    # the mini wings: hold jump to fly (creator 2026-11-17)
+  thrusters: true # wing fans fly like thrusters: hover in place when jump is let go, climb on A/Space, dive on X/L3 (creator 2026-11-30)
+  # the crystal (creator 2026-11-17): soaks damage, heals the mech, burns a field around it on the ground, blows up on G,
+  # and while charged the secondary pilot's fire magic lights every shot. every number here is my pick
+  crystal: { soak: 0.3, perCharge: 40, max: 100, everyMs: 1000, heal: 120, healCost: 2, field: { radius: 8, damage: 450, cost: 3 }, fireAt: 50, fireMul: 1.2 }
+  # her OWN crystal, planted (creator 2026-11-17): G sets it down ahead, G again calls it home. while it stands and holds charge:
+  # enemies in the ring burn and slow, she and her allies in it heal, and she shoots with fire magic standing in it. numbers my picks
+  special: { name: PLANT CRYSTAL, kind: plantCrystal, en: 0, cooldownMs: 700, ahead: 4, slow: 0.55 }
+  wings: { reach: 4, damage: 600, everyMs: 500 } # two crystal wing fans, one per shoulder: contact from behind cuts (creator 2026-11-17, numbers my picks)
+  # MIMIC GRENADE on R / LB (creator 2026-11-17): hold to charge like the coin shot; charging adds a little damage, a full charge doubles it.
+  # the mimic turns away from you to face the enemy and throws. a high-velocity round (creator 2026-11-17): it punches into the armor and blows
+  # up inside (pierce.chance, more at full charge), or glances and pops on the surface. numbers my picks
+  mimic: { name: MIMIC GRENADE, damage: 3000, splash: 5, speed: 150, pierce: { chance: 0.6, maxChance: 0.8, mul: 1.8, glance: 0.5 }, chargeMs: 1800, chargeAdd: 0.3, maxMul: 2, rateMs: 1100, vm: /cdn/value.d53a7cc9d9980b27f527eddf37b6c628e1d93c4a2d4ef4a52d9ee219cf92dc01.png, vmCharge: /cdn/value.b29d5110340b3d7ecaff4bf7c986e6bd9847b5b638469aa35fb91b66901ecaf9.png }  # the mimic spits the bomb from its open lid, no hands (creator 11-20)
+  # MINI MECHS (creator 2026-11-17): three fly out, hover and shoot tiny versions of their own attacks, and may pull aggro. numbers my picks
+  drones: { lifeMs: 20000, hp: 1500, ring: 4.5, hover: 6, range: 55, tauntMs: 1500, tauntRadius: 30, tauntChance: 0.3, aggroMs: 4000,
+    kinds: {
+      gun: { name: MINI GUN, damage: 70, rateMs: 160, color: "#ffe28a", width: 0.05, life: 0.05, spark: { r: 3, g: 2.4, b: 0.8 }, sound: cdn/moodboard-realistic-gritty/sfx-gatling-vulcan-burst-short.mp3, pitch: 1.9 },
+      laser: { name: BABY LASER, damage: 260, rateMs: 650, color: "#ff4fb4", width: 0.09, life: 0.12, spark: { r: 3, g: 0.8, b: 2 }, sound: cdn/moodboard-scifi-neon/sfx-beam-rifle-shot-zap.mp3, pitch: 1.8 },
+      missile: { name: LITTLE MISSILE, damage: 420, splash: 2, rateMs: 1700 } } }
+  dodge: { name: BOOST, speed: 26, ms: 240, cooldownMs: 850 }
+  melee: { name: MIMI KICK, blow: kick, damage: 2500, stun: 800, reach: 5, arc: 0.5, cooldownMs: 650, lunge: 12, knock: 10 }
+  arms:
+    - { name: LAZER CANNON, kind: hitscan, damage: 900, rateMs: 450, en: 6, range: 120, spread: 0, beam: { color: "#ff4fb4", width: 0.25, life: 0.1 }, sound: cdn/moodboard-scifi-neon/sfx-beam-rifle-shot-zap.mp3, kick: 0.4, vm: /cdn/value.b9ecc328453ba24de0b3d345c2de6d6c9de624abbf037d95a4fff23ba89726e3.png }
+    - { name: MISSILE PODS, kind: missile, shells: 24, salvo: 4, damage: 1400, splash: 3, rateMs: 1500, en: 0, speed: 50, range: 110, lockCone: 0.75, turn: 3, seek: 0.7, sound: cdn/moodboard-realistic-gritty/sfx-missile-launch-whoosh-short.mp3, kick: 0.8, vm: /cdn/value.ab2e6a763a10d3b91984fb7c0638d6fdcd9bd9dd7289720441be1460ef726b39.png }  # vague homing (creator 2026-11-20): wide lock, a gentle turn, and an unlocked missile picks up a mech in front of it mid-flight; my numbers # lock-on pods (creator's maybe)
+    - { name: MINI MECHS, kind: drones, rateMs: 20000, en: 40, sound: cdn/moodboard-realistic-gritty/sfx-missile-launch-whoosh-short.mp3, kick: 0.3, vm: /cdn/value.ab2e6a763a10d3b91984fb7c0638d6fdcd9bd9dd7289720441be1460ef726b39.png } # three mini mechs fly out: a machine gun, a baby laser, a little missile launcher (creator 2026-11-17)
+    - { name: MIMIC'S LOOT, kind: loot, grab: 40, rateMs: 300, en: 0, kick: 0.4, vm: none, loot: {
+        reaper: { name: REAPER ARM SWORD, use: swing, damage: 2400, reach: 6.5, arc: 0.35, uses: 6, rateMs: 600, color: "#ffab94", vm: /cdn/value.de607f9b5d29ef5115c3c4dfd0877e3fa90ecfe72b567c75274c8e82caa3015a.png },
+        trooper: { name: STRIX PISTOL, use: shoot, damage: 600, range: 90, uses: 12, rateMs: 260, color: "#6ad8ff", vm: /cdn/value.ef7839560f58e8f04140ca4651f7d53b6096d13bcb91e433050c55400ea7831f.png },
+        crab: { name: CRAB ARM CLUB, use: swing, damage: 3200, reach: 6, arc: 0.5, knock: 14, stun: 900, uses: 5, rateMs: 950, color: "#ff4ad0", vm: /cdn/value.1597c9c41bafdce628efee49ec5c16d1669d316d4414ec6e43d4f379eeec4e28.png },
+        rex: { name: REX HAMMER CANNON, use: shell, damage: 2600, splash: 5, speed: 45, uses: 3, rateMs: 1300, color: "#ffb020", vm: /cdn/value.d41754acd430e03b7d23bb5ae0c6e664c73fa9ee53fc0009da8708ee2c4366c5.png } } } # the mimic rips a weapon off a fresh wreck: fire near one to grab it (creator 2026-11-17, numbers my picks)
+    - { name: CRYSTAL, kind: crystal, rateMs: 700, en: 0, kick: 0.2, vm: none } # her own crystal on slot 5 (creator 2026-11-17): fire plants it ahead, fire again calls it home; G does the same
+hiker:  # HIKER ATLANTA: Neptunian space sheriff born on Pluto, the SKS Ace's support unit, a GunCannon and a Texas Mack at once (creator 2026-11-26)
+  name: SUPPRESSING FIRE # creator 2026-12-09: Hiker Atlanta's unit gets a funny name about shooting wildly; Hiker stays the pilot
+  tag: "hiker atlanta's unit · space sheriff · akimbo handcannons, pump shotgun, beetle bazooka, vibro-axe, vernier flight"
+  card: /cdn/value.9b7aa8c8d310f89245ad89f7d03a9c6a372355ef131e3dd697a526e21158f219.png
+  spaceCard: /cdn/value.45099774c6b63970f57f53f5d87d0bb5c54e882c9118c2d6386d6f3a1c698ec0.png # open space: the D4 ball thrusters on (creator 2026-11-27)
+  hp: 5200      # Savi's pick
+  en: 200       # Savi's pick
+  power: 0.82   # under the SKS Ace's 0.85, over junkdog (creator's ladder: djinn > gate > ace > others); Savi's pick
+  cap: 3400     # Savi's pick
+  eye: 6.2      # 15.5 m class like Texas Mack, a hair under Gate Robot's 15.6 m / eye 6.4 (creator 2026-11-26); Savi's pick
+  speed: 1.55   # keeps up with the Ace's 1.5; Gate 2 stays fastest (creator 2026-11-26); Savi's pick
+  run: { maxMach: 3, vernier: true } # normal-size mid-speed: Mach 3 (creator 2026-12-08: "flight give up to Mach 2 ... ALL of the Mechs ... baseline"; "mach 3 is for Normal sized units that are mid range speed"); was 1: GunCannon-style support: verniers but heavy; mach 1 my pick
+  agility: 1.4  # Savi's pick
+  jump: 1.1     # Savi's pick
+  fly: true     # VERNIER FLIGHT like the Ace and Gate 1 (creator 2026-11-26)
+  flyFall: 0.75 # less floaty: coasting gravity share off the verniers (Gate 1 glides at 0.3); Savi's pick
+  dodge: { name: VERNIER DASH, speed: 30, ms: 240, cooldownMs: 650 } # Savi's picks
+  melee: { name: HEAT AXE, damage: 5400, en: 20, reach: 6.5, arc: 0.55, cooldownMs: 650, lunge: 16, knock: 8, burn: { seconds: 2, dps: 300 }, shotDelayMs: 450, art: /cdn/value.619af033b728b6e07983dab8f0c16cb615f5ffd739935ebc29aa831c4e777095.png } # the hip heat axe, no hammer windup; double damage (2700 → 5400) for 20 EN a swing (creator 2026-11-29; 20 EN is Savi's pick); shotgun/launcher wait shotDelayMs after a swing (creator 2026-11-26)
+  withBeetle: true # slot 3 swaps to its withBeetle row while a BeetleBirdMan pilot is in the place (creator 2026-11-26)
+  arms:
+    - { name: HANDCANNONS, kind: hitscan, akimbo: true, rounds: 240, damage: 430, rateMs: 160, en: 0, range: 110, spread: 0.012, beam: { color: "#ffe9a8", width: 0.05, life: 0.05 }, sound: cdn/moodboard-realistic-gritty/sfx-heavy-revolver-shot-boom.mp3, kick: 0.45, vm: /cdn/value.39a90ec2e5e06ba3bd8ec5cafcfb1555e993b2c4d8a9ca688db2a2d5b8a132bc.png, vmWide: true } # akimbo heavy pistols, left-right; Savi's picks
+    - { name: SHOTGUN, kind: cone, scatter: true, falloff: 0.65, shells: 40, damage: 2600, range: 16, arc: 0.5, rateMs: 850, en: 0, color: "#ffb060", sound: cdn/moodboard-realistic-gritty/sfx-pump-shotgun-blast-rack.mp3, kick: 0.9, vm: /cdn/value.e170c5687b53bd3c345ab3009b4c97e39ae43a510a3b90d4d7f1fa9fe2954247.png, vmWide: true, vmFull: true, vmDrop: 14 } # muzzle (vmMx,vmMy of the picture) pinned at screen centre, vmMuzzle vh down, where the scatter blast is born; turned vmRot so it points in (creator 2026-11-26) # pump, wide spread, big up close; Savi's picks
+    - { name: BEETLE BAZOOKA, kind: cone, damage: 1000, range: 18, arc: 0.45, rateMs: 1000, en: 20, color: "#ffd27a", elements: [ { name: FIRE, color: "#ff6a2a", burn: { seconds: 3, dps: 400 } }, { name: SPARK, color: "#fff36a", stun: 1200 }, { name: FROST, color: "#9fe8ff", slow: { ms: 3000, mul: 0.4 } }, { name: FORCE, color: "#e0d0ff", knock: 16 } ], sound: cdn/moodboard-painterly-fantasy/sfx-insect-wing-hum-chord-blast.mp3, kick: 0.6, vm: none, withBeetle: { name: ELEMENT GRENADE LAUNCHER, kind: projectile, round: true, damage: 1800, splash: 9, speed: 70, rateMs: 900, en: 20, sound: cdn/moodboard-realistic-gritty/sfx-grenade-launcher-thump.mp3, kick: 0.7, vm: /cdn/value.160ba094057f8a9faa540f2094e16b94bd98b96f7dc9d7ba4f41c6b07a590f65.png, vmWide: true, vmFull: true, vmDrop: 14 } } # BeetleBirdMan over the shoulder sings WING SONG's random element (creator 2026-11-26); with a BeetleBirdMan pilot on the field: impact grenades, the same elements, 9 m radius = an 18 m blast like WING SONG's reach, no size penalty; damage Savi's picks
+    - { name: BEETLEBIRDMAN, kind: cone, damage: 1000, range: 18, arc: 0.45, rateMs: 1000, en: 20, color: "#ffd27a", elements: [ { name: FIRE, color: "#ff6a2a", burn: { seconds: 3, dps: 400 } }, { name: SPARK, color: "#fff36a", stun: 1200 }, { name: FROST, color: "#9fe8ff", slow: { ms: 3000, mul: 0.4 } }, { name: FORCE, color: "#e0d0ff", knock: 16 } ], sound: cdn/moodboard-painterly-fantasy/sfx-insect-wing-hum-chord-blast.mp3, kick: 0.6, vm: /cdn/value.4521eb73e49bf7343965b21694001be1d9b34275a6df73e55c6e55bee0de04d2.png, vmWide: true }   # slot 4: BeetleBirdMan held over the shoulder, his elemental song as the gun (creator 2026-11-26)
+    - { name: ONE HANDCANNON, kind: hitscan, akimbo: true, oneHand: true, rounds: 240, damage: 430, rateMs: 320, en: 0, range: 110, spread: 0.012, beam: { color: "#ffe9a8", width: 0.05, life: 0.05 }, sound: cdn/moodboard-realistic-gritty/sfx-heavy-revolver-shot-boom.mp3, kick: 0.45, vm: /cdn/value.797a5a9c2e6516ca47f7feee96f96332a5b01b5e4e23e3013c1fc8a7ebef28b4.png, melee: { name: HEAT AXE, art: /cdn/value.619af033b728b6e07983dab8f0c16cb615f5ffd739935ebc29aa831c4e777095.png } } # slot 5: one handcannon at half rate, the other hand free for the vibro-axe (creator 2026-11-26)
+solara: # SOLARA NUIT: Elven Moon Cleric, Shrine-carrier of Selene (creator 2026-12-03). The shrine mech is built in her image, a green-robed hooded blonde elven maiden in armor, made to run on HER moon energies; weapons after Angelan's ice set, with a bow. Every number Savi's pick
+  name: SELENE CUSTOM # creator 2026-12-09: the unit is "Selene Custom", a god mech made by the moon elves, even though it sits in the hangar; Solara Nuit stays its pilot
+  god: true
+  tag: "god mech · built by the moon elves · moonbow frost arrows, crystal phalanx, ice dragon, moonlight volley, hover flight"
+  card: /cdn/value.766f48cb74971ce9e858a05ac3554f509dd147f63c7171cc86e994f6920a1c0c.png
+  spaceCard: /cdn/value.766f48cb74971ce9e858a05ac3554f509dd147f63c7171cc86e994f6920a1c0c.png
+  hp: 7800     # creator 2026-12-09: a moon-elf god mech, "incredibly powerful": god-tier toughness, under EMP V's and Sun Titan's bulk (she's SKS Ace sized). Savi's pick
+  en: 320      # the moon cleric runs longest on energy of the roster. Savi's pick
+  power: 0.98  # creator 2026-12-09 "incredibly powerful": top tier, a hair under the djinn's 1 (creator 2026-11-16: djinn tops the ladder). Savi's pick
+  cap: 4200    # hits as hard as the djinn's right hook. Savi's pick
+  eye: 3.4     # SKS Ace sized (creator 2026-12-03)
+  speed: 1.35
+  run: { maxMach: 3, vernier: true } # creator 2026-12-03: Gate 2 style run up to after image mach 1-3, vernier-held
+  agility: 1.3
+  jump: 1.15
+  fly: true    # Angelan-style hover: the robe's skirt floats her
+  flyFall: 0.4 # a slow, graceful drift down
+  dodge: { name: MOONSTEP, speed: 32, ms: 200, cooldownMs: 700 }
+  melee: { name: ICE DAGGER, blow: hook, damage: 2400, stun: 600, reach: 5.5, arc: 0.55, cooldownMs: 550, lunge: 14, knock: 8 }
+  arms:
+    - { name: MOONBOW · FROST ARROW, twoHand: true, kind: arrow, draw: true, color: "#bfefff", chargeMs: 1200, range: 160, arrows: 30, damage: 2400, splash: 1.5, rateMs: 450, en: 0, speed: 95, sound: cdn/moodboard-realistic-gritty/sfx-giant-bow-string-release-thrum.mp3, kick: 0.5, melee: { name: MOONSTEP KICK, blow: kick, damage: 2000, stun: 900, reach: 6, arc: 0.5, cooldownMs: 600, lunge: 12, knock: 14, art: "/cdn/value.0c5e6da75427adadbf8fc1952785035eaf7732772eb83fb67b3eca0d3e6b3774.png" }, vm: /cdn/value.e610560908f06b4f903fcb562c59a616d38f50ca5abf474a0643880dcbf768f8.png } # draw and loose like the coin shot; full draw pierces four and freezes harder
+    - { name: ICE CRYSTAL PHALANX, kind: missile, shard: true, salvo: 6, damage: 700, splash: 2, rateMs: 1400, en: 30, speed: 55, range: 120, lockCone: 0.9, turn: 6, seek: 0.9, sound: cdn/moodboard-painterly-fantasy/sfx-ice-crystal-shards-chime-burst.mp3, kick: 0.4, melee: { name: FROST NOVA, blow: nova, en: 40, damage: 2200, radius: 9, freezeMs: 2200, cooldownMs: 2600, shards: 5, shardAt: 6, shardDamage: 1800, shardRadius: 5, shardTrip: 3, shardSeconds: 12 }, vm: /cdn/value.e610560908f06b4f903fcb562c59a616d38f50ca5abf474a0643880dcbf768f8.png } # Angelan's phalanx: a ring of ice shards loosed together, homing on a lock
+    - { name: ICE DRAGON, kind: pierce, damage: 3600, splash: 4, rateMs: 2800, en: 85, range: 110, spread: 0, beam: { color: "#8fe0ff", width: 2.6, life: 0.6 }, sound: cdn/moodboard-painterly-fantasy/sfx-ice-dragon-roar-frost-breath.mp3, kick: 1.3, melee: { name: ICE DRAGON · WYRM, blow: dragon, en: 35, damage: 2600, range: 34, speed: 42, cooldownMs: 1800 }, vm: /cdn/value.e610560908f06b4f903fcb562c59a616d38f50ca5abf474a0643880dcbf768f8.png } # her big one: a frost dragon of moonlight through the whole line
+    - { name: MOONLIGHT VOLLEY · ICE, kind: hitscan, rounds: 160, damage: 300, rateMs: 150, en: 0, range: 110, spread: 0.014, beam: { color: "#dff6ff", width: 0.07, life: 0.07 }, sound: cdn/moodboard-realistic-gritty/sfx-repeating-crossbow-bolt-twang.mp3, kick: 0.25, melee: { name: ELVEN FROSTBLADE, blow: blade, damage: 2600, stun: 500, reach: 6.5, arc: 0.45, cooldownMs: 520, lunge: 14, knock: 6, art: "/cdn/value.1a322d03914cf868fd2605da53020d9ed0ca57936ce83f9aecd1529ee20a8cec.png", cone: { name: CONE OF COLD, damage: 1400, reach: 16, arc: 0.7, freezeMs: 1500 } }, vm: /cdn/value.e610560908f06b4f903fcb562c59a616d38f50ca5abf474a0643880dcbf768f8.png } # quick moonlit arrows: Angelan's ice daggers as a rapid stream
+gato:   # GATOROBO: Kajune Mizuki's Kheldian-infused power suit (creator 2026-12-04): super small, three modes switched like Gate Robot's (4 5 6 ready, fire changes). SECRET: hidden inside JunkDog (unlocks.yml). Numbers Savi's picks unless marked
+  fly: true    # every mech flies, Mach 2 the floor (creator 2026-12-08 #226957/#227085: "Flight ... For ALL of the Mechs too"; "make sure this is applied to ALL mechs")
+  name: GATOROBO # cards repainted at true size in one shared hangar, same worker and Kajune beside them for scale, lion and tiger zoomed in: lion 2.45 m, tiger 5.75 m, sabertooth 9 m (creator 2026-12-09)
+  run: { maxMach: 5, vernier: true } # GatoRobo: Mach 5 (creator 2026-12-08: "Mach 4 for small units, Gato Robo amd SKS get Mach 5 maximum"); sabertooth and tiger: the Mach 2 floor (creator 2026-12-08: "flight give up to Mach 2 ... ALL of the Mechs ... baseline"; "mach 3 is for Normal sized units that are mid range speed"); lion keeps its 3
+  tag: "secret · kheldian power suit · lion, sabertooth, tiger · absorbs what it hits"
+  pilot: Kajune Mizuki
+  card: /cdn/value.7e3876a8ffa69bcd45fe9e7564e01a769dadd7accc5d957e450c99fcbdf0051a.png
+  hp: 4200     # Savi's pick
+  en: 220      # Savi's pick
+  power: 0.9   # Savi's pick; each mode scales it below
+  cap: 3600    # Savi's pick
+  eye: 1.5     # JunkDog's size: the sabertooth (creator); lion and tiger set their own
+  stompedChance: 0.125
+  stompedFrom: 3.8
+  agility: 1.3
+  jump: 1.15
+  dodge: { name: POUNCE, speed: 32, ms: 240, cooldownMs: 700 } # Savi's pick
+  # KHELDIAN ABSORB (creator): every foe she drains gives -sap attack/defense to it and +perFoe to her, stacking to cap; each one fades 10 s after it was taken
+  slotOf: { 4: 1, 5: 3, 6: 2 } # key → mode: 4 lion, 5 tiger, 6 sabertooth (creator 2026-12-09)
+  keyOf: { 1: 4, 3: 5, 2: 6 }
+  rez: { radius: 15, cooldownMs: 300000, fullAt: 2, perExtra: 0.05, oneFoe: 0.5, drain: 1500, cap: 1, shieldMs: 1500 } # KHELDIAN REZ (creator 2026-12-09): only when foes drop her; 15 m, every 5 min (a real shoot-down or an ammo crate readies it), 2 foes = full hp, +5% def/hp max/atk per foe past two; oneFoe, drain, cap, shield Savi's pick
+  absorb: { perFoe: 0.1, cap: 1.2, def: 0.5, sap: 0.15, seconds: 15, drainHp: 0.04, drainEn: 10, drainModes: [1, 2] }  # drainHp/drainEn: each foe drained heals 4% max HP and 10 EN, Lion and Sabertooth (creator 2026-12-09; numbers Savi's picks) # one pool for all three modes, stacking (creator 2026-12-09); each stack +10% attack and +5% defense, 12 stacks max; perFoe/cap/def Savi's pick; sap 15%, 10 s creator
+  modes:
+    1:
+      name: LION
+      regen: { delayMs: 4000, perSec: 0.08 } # LION recharges like Master Chief: 4 s unhit, then 8% max HP a second (creator 2026-12-09; numbers Savi's picks)
+      armorAbsorbing: 0.667 # LION: tiger's cut, only while a stolen buff is live (creator 2026-12-09: "none or half ... under some circumstance"; the circumstance is my pick)
+      card: /cdn/value.7e3876a8ffa69bcd45fe9e7564e01a769dadd7accc5d957e450c99fcbdf0051a.png
+      sprite: /cdn/value.85c29e27ccc1d614a8d39bea7419a4b504ac5309a5fe22de31a4e1dec05c0625.png
+      tag: "speed · golden afterimage jabs · 3/G GOLDEN RUSH steals attack · 4 ELEMENT BEAM"
+      eye: 0.99    # BeetleBirdMan's height, 2.45 m (creator 2026-12-09)
+      speed: 1.7   # Savi's pick
+      agility: 1.5
+      jump: 1.2
+      power: 0.85  # Savi's pick
+      run: { maxMach: 5 } # Mach 5 (creator 2026-12-08: "Mach 4 for small units, Gato Robo amd SKS get Mach 5 maximum"); held boost-run like the fast frames (creator: maxMach 3)
+      melee: { name: LION JAB, blow: punch, damage: 900, stun: 300, reach: 4, arc: 0.5, cooldownMs: 250, lunge: 12, knock: 3, echo: { hits: 5, damage: 60, everyMs: 45 }, art: /cdn/value.ad3afd3854799b172b59976066d0b03409770a5e991a43a4fcc42d87cb71ebb3.png } # very fast alternating punches (creator ~250 ms); damage Savi's pick; echo: five golden afterimage hits (creator 2026-12-09), 60 each Savi's pick
+      self: { name: ELEMENT BEAM, kind: elementBeam, damage: 1300, range: 150, width: 0.22, rateMs: 500, en: 10, elements: [ { name: FIRE, color: "#ff6a2a", burn: { seconds: 3, dps: 400 } }, { name: SPARK, color: "#fff36a", stun: 1200 }, { name: FROST, color: "#9fe8ff", slow: { ms: 3000, mul: 0.4 } }, { name: FORCE, color: "#e0d0ff", knock: 16 } ], sound: cdn/moodboard-scifi-neon/sfx-getter-beam-roaring-blast.mp3, kick: 0.3, vm: /cdn/value.ad3afd3854799b172b59976066d0b03409770a5e991a43a4fcc42d87cb71ebb3.png } # 4, her own mode slot (creator 2026-12-09: "beam shot on 4"): a snipe from the hand, random element each shot (BeetleBirdMan's four); numbers Savi's pick
+      burst: { atEn: 5, radius: 22, damage: 1500, push: 34, stunMs: 800, recoverMs: 3000, cooldownMs: 8000 } # EMPTY BURST (creator 2026-12-09): at 5 EN a giant golden thunderwave sphere blasts the swarm away, EN back full after ~3 s; atEn, recover creator, the rest Savi's pick
+      special: { name: GOLDEN RUSH, kind: goldenRush, en: 35, damage: 1200, length: 26, width: 3, speed: 70, cooldownMs: 3000 } # G (creator 2026-12-09 yes to the overdrive punch dash): a mach dash through a line of foes, each one sipped like GOLDEN ABSORB; numbers Savi's pick. GOLDEN ABSORB stays on weapon 2
+      arms:
+        - { name: RADIO SPRAY, kind: cone, rainbow: true, mag: { key: uzi, size: 1200 }, perShot: 10, melee: { name: GUN KATA KICK, blow: kick, grip: false, damage: 1100, stun: 400, reach: 4.5, arc: 0.5, cooldownMs: 300, lunge: 14, knock: 6, shock: 0.5, art: /cdn/value.787afb402d111042a754c936d601ccb00466b73c1595481e23ee382b4a98844a.png }, guard: { button: transform, parryMs: 260, parryCooldownMs: 380, holdMs: 220, hp: 3000, mul: 0.25, regen: 500, regenDelayMs: 1200, brokenMs: 4000, parryRefill: 450, reflectMul: 1.5, shotSpeedMul: 1.4 }, damage: 900, range: 20, arc: 0.5, rateMs: 800, en: 0, stunMs: 900, spare: true, color: "#ffe680", sound: cdn/moodboard-painterly-fantasy/sfx-heavy-bronze-bell-blade-swing-hum.mp3, kick: 0.3, vm: /cdn/value.5dbf7e69d7acf04a698191c5898a4b9a8057314a8be4e81a432ba8f37302a7e1.png } # twin pistols aimed ahead, handlebar grip, fingers on triggers; ammo, 0 EN (creator 2026-12-09); 200 rounds Savi's pick (creator 2026-12-09) # TenSeiGa-like tolling spray: brief stun, never the killing blow on the 'inhabitant' (spare leaves 1 hp); numbers Savi's pick
+        - { name: GOLDEN ABSORB, kind: absorb, radius: 14, en: 30, damage: 600, rateMs: 2500, color: "#ffd84a", sound: cdn/moodboard-painterly-fantasy/sfx-golden-shield-dome-raise-resonant-hum.mp3, kick: 0.2, vm: /cdn/value.ad3afd3854799b172b59976066d0b03409770a5e991a43a4fcc42d87cb71ebb3.png }
+        - { name: GOLDEN RUSH, kind: goldenRush, en: 35, damage: 1200, length: 26, width: 3, speed: 70, rateMs: 3000, sound: cdn/moodboard-scifi-neon/sfx-rocket-thruster-burst-whoosh.mp3, kick: 0.6, vm: /cdn/value.ad3afd3854799b172b59976066d0b03409770a5e991a43a4fcc42d87cb71ebb3.png } # weapon 3 (creator 2026-12-09); same numbers as her G
+    2:
+      name: SABERTOOTH
+      card: /cdn/value.e7d038c5be2940be859dae17111b93608fd99dc4a9dd16a48b6b86abc65fa771.png
+      sprite: /cdn/value.0a31c2c0c6a18c869213fe77a01cc0e2caf0890015542c698248a590255a0e27.png
+      tag: "strength · tangle-arm grab & toss · 3/G DRAIN ROAR · 6 QUAKE ROAR · teleport dash"
+      eye: 3.65    # 9 m tall: a HUGE armored sabertooth, made to fight way bigger things (creator 2026-12-08: "8-10m"); eye 1.5 ≈ 3.7 m on the size chart, so 3.65 ≈ 9 m
+      armor: 0.333 # SABERTOOTH takes a third of every hit (creator 2026-12-09: "3/4 or 2/3 damage reduction ... only in sabertooth"; 2/3 is my pick)
+      speed: 0.9   # Savi's pick
+      jump: 0.9
+      power: 1.0   # Savi's pick
+      dodge: { name: TELEPORT, blink: 14, speed: 0, ms: 60, cooldownMs: 700 } # BeetleBirdMan's teleport (creator)
+      melee: { name: TANGLE GRAPPLE, grip: true, damage: 1500, reach: 7, stageMs: 640, maxHoldMs: 3200, toss: 34, launch: 22, cooldownMs: 560, art: /cdn/value.43bc51ea9839b7402cc68aad464cbc6892a0ed38eb1ba132b15f3687106ea5d1.png, sound: cdn/moodboard-realistic-gritty/sfx-heavy-mech-grab-and-hurl-grunt-whoosh.mp3 } # Gate 3's grapple without the halberd, 20% faster (creator); tosses anything
+      self: { name: QUAKE ROAR, kind: quake, en: 35, radius: 16, damage: 2400, push: 18, lift: 8, cooldownMs: 5000 } # 6, her own slot (creator 2026-12-09: an AoE that just deals damage); numbers Savi's pick
+      special: { name: DRAIN ROAR, kind: absorb, radius: 12, en: 40, damage: 800, stunMs: 4000, cooldownMs: 6000, color: "#c89a3a" } # radius 12, 4 s stun creator; EN, cooldown Savi's pick
+      arms:
+        - { name: HAND BEAM, kind: hitscan, damage: 1400, rateMs: 450, en: 8, range: 110, spread: 0, beam: { color: "#ffe680", width: 0.35, life: 0.12 }, sound: cdn/moodboard-scifi-neon/sfx-getter-beam-roaring-blast.mp3, kick: 0.4, vm: /cdn/value.43bc51ea9839b7402cc68aad464cbc6892a0ed38eb1ba132b15f3687106ea5d1.png } # a regular beam from the hand (creator); numbers Savi's pick
+        - { name: GOLD TWIN LAUNCHERS, kind: missile, salvo: 2, melee: { name: SABERFANG KICK, blow: kick, grip: false, damage: 2600, stun: 800, reach: 8, arc: 0.6, cooldownMs: 600, lunge: 16, knock: 16, shock: 1.2, art: /cdn/value.787afb402d111042a754c936d601ccb00466b73c1595481e23ee382b4a98844a.png }, mag: { key: rocket, size: 80 }, perShot: 2, damage: 2400, splash: 5, rateMs: 1300, en: 0, speed: 46, range: 130, lockCone: 0.95, turn: 4, elements: [ { name: FIRE, color: "#ff6a2a", burn: { seconds: 3, dps: 400 } }, { name: SPARK, color: "#fff36a", stun: 1200 }, { name: FROST, color: "#9fe8ff", slow: { ms: 3000, mul: 0.4 } }, { name: FORCE, color: "#e0d0ff", knock: 16 } ], sound: cdn/moodboard-realistic-gritty/sfx-missile-launch-whoosh-short.mp3, kick: 0.8, vm: /cdn/value.d181b325278ce2c10352bc80006d890180eeb0c24240b782afd4d328dbd2f717.png } # 2 (creator 2026-12-09): JunkDog's launchers gone gold, a random element each blast; replaces TWIN HAND BEAM; 80 rockets, damage Savi's pick
+        - { name: DRAIN ROAR, kind: absorb, radius: 12, en: 40, damage: 800, stunMs: 4000, rateMs: 6000, color: "#c89a3a", sound: cdn/moodboard-realistic-gritty/sfx-heavy-mech-grab-and-hurl-grunt-whoosh.mp3, kick: 0.6, vm: /cdn/value.43bc51ea9839b7402cc68aad464cbc6892a0ed38eb1ba132b15f3687106ea5d1.png }
+    3:
+      name: TIGER
+      card: /cdn/value.b156819d81a7872730ca3d28c8e63e68da2240ffb303d2054496d3e9850b6d5b.png
+      sprite: /cdn/value.eb13bf6d19a591c8b5d55bc27d022b6b75c51605e357c811fe3fe581aaef27ae.png
+      tag: "flight · heat-vibro claws · DAMAGE+ · SPEED+ · G TIGER CANNON · 5 OVERDRIVE"
+      eye: 2.32    # halfway between lion/BeetleBirdMan 0.99 and sabertooth 3.65 (creator 2026-12-09)
+      speed: 1.5   # SPEED+ (creator 2026-12-09: "speed plus ... as a melee boost"); 1.5 Savi's pick
+      jump: 1.1
+      fly: true    # Gate 1's flight (creator)
+      power: 1.3   # DAMAGE+ (creator 2026-12-09: "Tiger would be Damage+", halo is Lion's alone); 1.3 Savi's pick
+      armor: 0.667 # TIGER: half of sabertooth's cut, a third off every hit (creator 2026-12-09)
+      melee: { name: HEAT CLAW, blow: chop, damage: 1100, stun: 350, reach: 4.5, arc: 0.55, cooldownMs: 300, lunge: 20, knock: 4, art: /cdn/value.5c01692e7c06b362c282e91085a1e2449afe903ea48a61c132efcb8a9621ebb9.png } # light alternating heat-vibro claw slashes (creator); numbers Savi's pick
+      self: { name: OVERDRIVE, kind: overdrive, en: 50, seconds: 8, mul: 1.4, radius: 10, heat: 220, pulseMs: 500, cooldownMs: 20000 } # 5, her own slot (creator 2026-12-09: tiger on 5): 8 s of heat aura and boosted attacks; 8 s creator, the rest Savi's pick
+      special: { name: TIGER CANNON, kind: tigerCannon, en: 60, cooldownMs: 3000 }
+      # TIGER CANNON tiers by live absorbs (creator: 1-3 real robot, 4-5 medium, 6+ super robot and higher); damage Savi's pick
+      cannon: { range: 120, radius: 7, downMs: 1500, tiers: [ { from: 0, name: REAL, damage: 3000 }, { from: 4, name: MEDIUM, damage: 5200 }, { from: 6, name: SUPER, damage: 8800 } ], perExtra: 600, color: "#ff8a2a" }
+      arms:
+        - { name: NORMAL BEAM, kind: hitscan, damage: 160, rateMs: 110, en: 1, range: 90, spread: 0.015, beam: { color: "#ffb04a", width: 0.06, life: 0.05 }, sound: cdn/moodboard-scifi-neon/sfx-getter-beam-roaring-blast.mp3, kick: 0.1, vm: /cdn/value.5c01692e7c06b362c282e91085a1e2449afe903ea48a61c132efcb8a9621ebb9.png } # replaces Gate 1's vulcan (creator)
+        - { name: GOLD .50 ANTI-TANK, kind: pierce, melee: { name: TIGER KICK, blow: kick, grip: false, damage: 1500, stun: 450, reach: 5, arc: 0.5, cooldownMs: 380, lunge: 14, knock: 8, shock: 0.6, art: /cdn/value.d47d78e981bc1838275ec49d590d7f704c6ed4911f2e898f250dec745ef9969a.png }, mag: { key: bmg, size: 60 }, scope: { fov: 20, sens: 0.35 }, damage: 5200, rateMs: 1500, en: 0, range: 260, spread: 0, beam: { color: "#ffd84a", width: 0.22, life: 0.35 }, sound: cdn/moodboard-realistic-gritty/sfx-heavy-rifle-burst-single-shot.mp3, kick: 1.4, vm: /cdn/value.8fd9ed8f56c54f80d28c8973f9cac2eb527b3f1dc18b251589047c13c64d339c.png } # 2, the middle shot (creator 2026-12-09): a tank-piercing .50 BMG, JunkDog's gun gone gold; replaces HEAVY BEAM; 60 rounds, damage Savi's pick
+        - { name: TIGER CANNON, kind: tigerCannon, en: 60, rateMs: 3000, sound: cdn/moodboard-scifi-neon/sfx-getter-beam-roaring-blast.mp3, kick: 1.4, vm: /cdn/value.5c01692e7c06b362c282e91085a1e2449afe903ea48a61c132efcb8a9621ebb9.png }

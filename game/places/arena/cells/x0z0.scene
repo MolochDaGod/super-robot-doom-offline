@@ -1,0 +1,128 @@
+# spawn-scene v2 yaml x0z0
+drop_0:
+  feetPosition: {x: 0, y: {terrain: 0.05}, z: -40}
+  id: drop_0
+  material: {color: "#ff5a3a", emissive: "#ff5a3a", emissiveIntensity: 1.5}
+  primitive: {innerRadius: 1.6, kind: ring, outerRadius: 2}
+  rotation: {pitch: -90}
+drop_1:
+  feetPosition: {x: 0, y: {terrain: 0.05}, z: 40}
+  id: drop_1
+  material: {color: "#ff5a3a", emissive: "#ff5a3a", emissiveIntensity: 1.5}
+  primitive: {innerRadius: 1.6, kind: ring, outerRadius: 2}
+  rotation: {pitch: -90}
+drop_2:
+  feetPosition: {x: -40, y: {terrain: 0.05}, z: 0}
+  id: drop_2
+  material: {color: "#ff5a3a", emissive: "#ff5a3a", emissiveIntensity: 1.5}
+  primitive: {innerRadius: 1.6, kind: ring, outerRadius: 2}
+  rotation: {pitch: -90}
+drop_3:
+  feetPosition: {x: 40, y: {terrain: 0.05}, z: 0}
+  id: drop_3
+  material: {color: "#ff5a3a", emissive: "#ff5a3a", emissiveIntensity: 1.5}
+  primitive: {innerRadius: 1.6, kind: ring, outerRadius: 2}
+  rotation: {pitch: -90}
+drop_4:
+  feetPosition: {x: 28, y: {terrain: 0.05}, z: 28}
+  id: drop_4
+  material: {color: "#ff5a3a", emissive: "#ff5a3a", emissiveIntensity: 1.5}
+  primitive: {innerRadius: 1.6, kind: ring, outerRadius: 2}
+  rotation: {pitch: -90}
+drop_5:
+  feetPosition: {x: -28, y: {terrain: 0.05}, z: -28}
+  id: drop_5
+  material: {color: "#ff5a3a", emissive: "#ff5a3a", emissiveIntensity: 1.5}
+  primitive: {innerRadius: 1.6, kind: ring, outerRadius: 2}
+  rotation: {pitch: -90}
+home_pad:
+  children: [{behavior: scripts/vs-pad.js, feetPosition: {x: 0, y: 0.3, z: 0}, id: zone, physics: {body: static, trigger: true}, primitive: {height: 3, kind: cylinder, radius: 2.6}, state: {to: main}, visible: false}, {feetPosition: {x: 0, y: 0.35, z: 0}, id: ring, material: {color: "#5ac8ff", emissive: "#5ac8ff", emissiveIntensity: 3}, primitive: {innerRadius: 2.4, kind: ring, outerRadius: 2.8}, rotation: {pitch: -90}}, {feetPosition: {x: 0, y: 2, z: 0}, id: lamp, light: {color: "#5ac8ff", distance: 14, intensity: 3, kind: point}}, {feetPosition: {x: 0, y: 6.5, z: 0}, id: sign, vector: "<svg viewBox='0 0 240 70' width='7m' billboard='yaw'><rect x='2' y='2' width='236' height='66' rx='6' fill='#0c1220' stroke='#5ac8ff' stroke-width='3'/><text x='120' y='32' text-anchor='middle' font-family='display' font-size='24' fill='#5ac8ff'>BACK TO THE WAVES</text><text x='120' y='56' text-anchor='middle' font-family='sans-serif' font-size='14' fill='#ffe9c0'>step on the pad</text></svg>"}]
+  feetPosition: {x: -9, y: {terrain: 0.05}, z: -46}
+  id: home_pad
+  material: {color: "#101828", emissive: "#5ac8ff", emissiveIntensity: 0.6, metalness: 0.6, roughness: 0.4}
+  physics: static
+  primitive: {height: 0.3, kind: cylinder, radiusBottom: 3.2, radiusTop: 3}
+  tags: [vspad]
+pit_mast:
+  children: [{children: [{id: l, light: {color: "#ff6a40", distance: 40, intensity: 4, kind: point}}], feetPosition: {x: 0, y: 14, z: 0}, id: beacon, material: {color: "#ff5a3a", emissive: "#ff5a3a", emissiveIntensity: 4}, primitive: {kind: sphere, radius: 0.7}}]
+  feetPosition: {x: 0, y: {terrain: 0}, z: 0}
+  id: pit_mast
+  material: {color: "#2a2236", metalness: 0.7, roughness: 0.5}
+  physics: static
+  primitive: {height: 14, kind: cylinder, radiusBottom: 0.8, radiusTop: 0.3}
+practice_pad:
+  children: [{behavior: scripts/vs-pad.js, feetPosition: {x: 0, y: 0.3, z: 0}, id: zone, physics: {body: static, trigger: true}, primitive: {height: 3, kind: cylinder, radius: 2.6}, state: {to: practice}, visible: false}, {feetPosition: {x: 0, y: 0.35, z: 0}, id: ring, material: {color: "#6aff9a", emissive: "#6aff9a", emissiveIntensity: 3}, primitive: {innerRadius: 2.4, kind: ring, outerRadius: 2.8}, rotation: {pitch: -90}}, {feetPosition: {x: 0, y: 2, z: 0}, id: lamp, light: {color: "#6aff9a", distance: 14, intensity: 3, kind: point}}, {feetPosition: {x: 0, y: 6.5, z: 0}, id: sign, vector: "<svg viewBox='0 0 240 70' width='7m' billboard='yaw'><rect x='2' y='2' width='236' height='66' rx='6' fill='#0c1220' stroke='#6aff9a' stroke-width='3'/><text x='120' y='32' text-anchor='middle' font-family='display' font-size='22' fill='#6aff9a'>IRL SPEED TEST TRACK</text><text x='120' y='56' text-anchor='middle' font-family='sans-serif' font-size='13' fill='#ffe9c0'>thrust and mach testing, below</text></svg>"}]
+  feetPosition: {x: 9, y: {terrain: 0.05}, z: -46}
+  id: practice_pad
+spire_1:
+  children: [{feetPosition: {x: 0, y: 2.5, z: 0}, id: glow, light: {color: "#6ab8ff", distance: 12, intensity: 2, kind: point}}]
+  feetPosition: {x: 14, y: {terrain: 0}, z: -12}
+  id: spire_1
+  physics: static
+  primitive: {kind: scripted, script: scripts/ice-spires.js, seed: 1}
+  scale: 1
+  tags: [wall]
+spire_2:
+  children: [{feetPosition: {x: 0, y: 2.5, z: 0}, id: glow, light: {color: "#6ab8ff", distance: 12, intensity: 2, kind: point}}]
+  feetPosition: {x: -15, y: {terrain: 0}, z: 14}
+  id: spire_2
+  physics: static
+  primitive: {kind: scripted, script: scripts/ice-spires.js, seed: 2}
+  scale: 1
+  tags: [wall]
+spire_3:
+  children: [{feetPosition: {x: 0, y: 2.5, z: 0}, id: glow, light: {color: "#6ab8ff", distance: 12, intensity: 2, kind: point}}]
+  feetPosition: {x: 22, y: {terrain: 0}, z: 18}
+  id: spire_3
+  physics: static
+  primitive: {kind: scripted, script: scripts/ice-spires.js, seed: 3}
+  scale: 0.8
+  tags: [wall]
+spire_4:
+  children: [{feetPosition: {x: 0, y: 2.5, z: 0}, id: glow, light: {color: "#6ab8ff", distance: 12, intensity: 2, kind: point}}]
+  feetPosition: {x: -24, y: {terrain: 0}, z: -16}
+  id: spire_4
+  physics: static
+  primitive: {kind: scripted, script: scripts/ice-spires.js, seed: 4}
+  scale: 0.9
+  tags: [wall]
+spire_5:
+  children: [{feetPosition: {x: 0, y: 2.5, z: 0}, id: glow, light: {color: "#6ab8ff", distance: 12, intensity: 2, kind: point}}]
+  feetPosition: {x: 34, y: {terrain: 0}, z: -4}
+  id: spire_5
+  physics: static
+  primitive: {kind: scripted, script: scripts/ice-spires.js, seed: 5}
+  scale: 0.7
+  tags: [wall]
+spire_6:
+  children: [{feetPosition: {x: 0, y: 2.5, z: 0}, id: glow, light: {color: "#6ab8ff", distance: 12, intensity: 2, kind: point}}]
+  feetPosition: {x: -34, y: {terrain: 0}, z: 4}
+  id: spire_6
+  physics: static
+  primitive: {kind: scripted, script: scripts/ice-spires.js, seed: 6}
+  scale: 0.7
+  tags: [wall]
+spire_7:
+  children: [{feetPosition: {x: 0, y: 2.5, z: 0}, id: glow, light: {color: "#6ab8ff", distance: 12, intensity: 2, kind: point}}]
+  feetPosition: {x: 6, y: {terrain: 0}, z: 30}
+  id: spire_7
+  physics: static
+  primitive: {kind: scripted, script: scripts/ice-spires.js, seed: 7}
+  scale: 0.6
+  tags: [wall]
+spire_8:
+  children: [{feetPosition: {x: 0, y: 2.5, z: 0}, id: glow, light: {color: "#6ab8ff", distance: 12, intensity: 2, kind: point}}]
+  feetPosition: {x: -6, y: {terrain: 0}, z: -30}
+  id: spire_8
+  physics: static
+  primitive: {kind: scripted, script: scripts/ice-spires.js, seed: 8}
+  scale: 0.6
+  tags: [wall]
+war_table:
+  children: [{feetPosition: {x: 0, y: 1.1, z: 0}, id: top, material: {color: "#2a2436", metalness: 0.8, roughness: 0.3}, primitive: {height: 0.12, kind: cylinder, radialSegments: 8, radiusBottom: 2.6, radiusTop: 2.6}}, {feetPosition: {x: 0, y: 1.24, z: 0}, id: map, material: {color: "#0a2a4a", emissive: "#2a7ad0", emissiveIntensity: 1.2, opacity: 0.85, transparent: true}, primitive: {kind: circle, radius: 2.1, segments: 32}, rotation: {pitch: -90}}, {feetPosition: {x: 0, y: 1.25, z: 0}, id: grid, material: {color: "#9ad8ff", emissive: "#9ad8ff", emissiveIntensity: 2}, primitive: {innerRadius: 1, kind: ring, outerRadius: 1.06, thetaSegments: 32}, rotation: {pitch: -90}}, {feetPosition: {x: 0.9899494936611666, y: 1.25, z: 0.9899494936611664}, id: pin0, material: {color: "#4ab0ff", emissive: "#4ab0ff", emissiveIntensity: 3}, primitive: {height: 0.5, kind: cone, radius: 0.16}}, {feetPosition: {x: -0.9899494936611664, y: 1.25, z: 0.9899494936611666}, id: pin1, material: {color: "#ff4a3a", emissive: "#ff4a3a", emissiveIntensity: 3}, primitive: {height: 0.5, kind: cone, radius: 0.16}}, {feetPosition: {x: -0.9899494936611667, y: 1.25, z: -0.9899494936611662}, id: pin2, material: {color: "#ffd04a", emissive: "#ffd04a", emissiveIntensity: 3}, primitive: {height: 0.5, kind: cone, radius: 0.16}}, {feetPosition: {x: 0.9899494936611662, y: 1.25, z: -0.9899494936611667}, id: pin3, material: {color: "#7dff6a", emissive: "#7dff6a", emissiveIntensity: 3}, primitive: {height: 0.5, kind: cone, radius: 0.16}}, {feetPosition: {x: 2.3334523779156067, y: 0, z: 2.3334523779156067}, id: post0, material: {color: "#14111a", emissive: "#4ab0ff", emissiveIntensity: 0.8, metalness: 0.6}, physics: static, primitive: {depth: 0.25, height: 3.2, kind: box, width: 0.25}}, {feetPosition: {x: -2.3334523779156067, y: 0, z: 2.3334523779156067}, id: post1, material: {color: "#14111a", emissive: "#ff4a3a", emissiveIntensity: 0.8, metalness: 0.6}, physics: static, primitive: {depth: 0.25, height: 3.2, kind: box, width: 0.25}}, {feetPosition: {x: -2.333452377915607, y: 0, z: -2.3334523779156062}, id: post2, material: {color: "#14111a", emissive: "#ffd04a", emissiveIntensity: 0.8, metalness: 0.6}, physics: static, primitive: {depth: 0.25, height: 3.2, kind: box, width: 0.25}}, {feetPosition: {x: 2.3334523779156062, y: 0, z: -2.333452377915607}, id: post3, material: {color: "#14111a", emissive: "#7dff6a", emissiveIntensity: 0.8, metalness: 0.6}, physics: static, primitive: {depth: 0.25, height: 3.2, kind: box, width: 0.25}}, {feetPosition: {x: 0, y: 2.6, z: 0}, id: glow, light: {color: "#6ab8ff", distance: 16, intensity: 3, kind: point}}, {feetPosition: {x: 0, y: 5.4, z: 0}, id: sign, vector: "<svg viewBox='0 0 240 70' width='7m' billboard='yaw'><rect x='2' y='2' width='236' height='66' rx='6' fill='#0c1220' stroke='#ffd04a' stroke-width='3'/><text x='120' y='32' text-anchor='middle' font-family='display' font-size='26' fill='#ffd04a'>WAR TABLE</text><text x='120' y='56' text-anchor='middle' font-family='sans-serif' font-size='14' fill='#ffe9c0'>press T · pick a fight or survive</text></svg>"}]
+  feetPosition: {x: 9, y: {terrain: 0}, z: -46}
+  id: war_table
+  material: {color: "#1c1826", metalness: 0.7, roughness: 0.45}
+  physics: static
+  primitive: {height: 1.1, kind: cylinder, radialSegments: 8, radiusBottom: 2.8, radiusTop: 2.4}
+  tags: [wartable]

@@ -1,0 +1,11 @@
+# Real-source speed figures for the mechs our frames are built after (gathered 2026-11-29).
+# Reference only: the creator's speed rulings in frames.yml stand over these (Gate 2 fastest, JunkDog high mobility, Djinn slow).
+# game scale (my pick): figures set the ORDER inside a class, never past a creator ruling.
+sources:
+  sks_ace:      { after: "RX-78-2 Gundam", run_kmh: 165, thrust_kg: 55500, note: "2 x 24,000 kg + 4 x 1,870 kg thrusters; MAHQ", url: "https://www.mahq.net/rx-78-2/" }
+  gate:         { after: "Getter-1", fly_mach: 2, height_m: 38, mass_t: 220, note: "Revo version Mach 7", url: "https://armageddon-champion.tumblr.com/mechs" }
+  djinn:        { after: "Mazinger Z (TV)", run_kmh: 360, fly_mach: "3-4.5 (Jet Scrander)", url: "https://mazinger.fandom.com/wiki/Mazinger_Z_(Robot)/TV" }
+  junkdog:      { after: "ATM-09-ST Scopedog", roller_kmh: 82.6, roller_loaded_kmh: 41, walk_kmh: 24, roller_hp: 230, torque: "51 kg-m", url: "https://www.mahq.net/atm-09-st/" }
+  aura_knight:  { after: "Dunbine", top: "280 rill (in-universe unit, no km/h given)", url: "https://www.mahq.net/dunbine/" }
+# what it tells us: per tonne the Scopedog's 230 hp on ~6.5 t is the punchiest sprint, which is why JunkDog's 1.7 and ROLLER DASH 32 sit right;
+# the Gundam's 55.5 t of thrust on ~43 t is a thrust-to-weight over 1, which backs the Ace's 1.5 and its BOOST.

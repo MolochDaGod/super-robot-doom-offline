@@ -1,0 +1,111 @@
+# spawn-scene v2 yaml x0z0
+beacon_e:
+  children: [{feetPosition: {x: 0, y: 7.2, z: 0}, id: lamp, light: {color: "#ff4030", distance: 22, intensity: 6, kind: point}}]
+  feetPosition: {x: 34, y: 0, z: 0}
+  id: beacon_e
+  physics: static
+  primitive: {kind: scripted, script: scripts/drop-beacon.js}
+  rotation: -90
+  tags: [wall]
+beacon_s:
+  children: [{feetPosition: {x: 0, y: 7.2, z: 0}, id: lamp, light: {color: "#ff4030", distance: 22, intensity: 6, kind: point}}]
+  feetPosition: {x: 0, y: 0, z: 34}
+  id: beacon_s
+  physics: static
+  primitive: {kind: scripted, script: scripts/drop-beacon.js}
+  rotation: 180
+  tags: [wall]
+beacon_w:
+  children: [{feetPosition: {x: 0, y: 7.2, z: 0}, id: lamp, light: {color: "#ff4030", distance: 22, intensity: 6, kind: point}}]
+  feetPosition: {x: -34, y: 0, z: 0}
+  id: beacon_w
+  physics: static
+  primitive: {kind: scripted, script: scripts/drop-beacon.js}
+  rotation: 90
+  tags: [wall]
+comms_desk:
+  children: [{feetPosition: {x: 0, y: 1, z: 0.3}, id: screen, material: {color: "#0a1420", emissive: "#1a3a5a", emissiveIntensity: 0.6}, primitive: {depth: 0.12, height: 1.5, kind: box, width: 2.6}, rotation: {pitch: -15}, ui: "<div face=\"front\" emissive style=\"width:2500px;height:1400px;background:#06101c;color:#9ad8ff;font-size:120px;padding:60px;box-sizing:border-box;line-height:1.15\"><div style=\"color:#ffd04a;font-size:150px\">COMMS CHANNEL</div><div>SKS ARCADIA · OPEN LINE</div><div style=\"font-size:90px;margin-top:60px;color:#ffe9c0\">pilots on this link drop in beside you · waves grow per pilot</div><div style=\"font-size:90px;margin-top:40px\">press INVITE up top, or party up from the rail</div></div>"}, {feetPosition: {x: 1.9, y: 1, z: -0.3}, id: dish, material: {color: "#3a3642", metalness: 0.8}, primitive: {height: 1.6, kind: cylinder, radiusBottom: 0.12, radiusTop: 0.08}}, {feetPosition: {x: 1.9, y: 2.6, z: -0.3}, id: bowl, material: {color: "#c8ccd8", metalness: 0.7, roughness: 0.3, side: double}, primitive: {kind: sphere, phiLength: 6.283, phiStart: 0, radius: 0.7, thetaLength: 1.1, thetaStart: 0}, rotation: {pitch: 35, yaw: 20}}, {feetPosition: {x: -1, y: 1.02, z: -0.35}, id: radar, material: {color: "#3cff7a", emissive: "#3cff7a", emissiveIntensity: 2}, primitive: {innerRadius: 0.05, kind: ring, outerRadius: 0.32}, rotation: {pitch: -90}}, {feetPosition: {x: 0, y: 2.4, z: 1.2}, id: lamp, light: {color: "#6ab8ff", distance: 10, intensity: 2.5, kind: point}}]
+  feetPosition: {x: -6, y: {terrain: 0}, z: 10}
+  id: comms_desk
+  material: {color: "#22202c", metalness: 0.6, roughness: 0.5}
+  physics: static
+  primitive: {depth: 1.3, height: 1, kind: box, width: 3.2}
+  rotation: {yaw: 180}
+gate_marker:
+  children: [{feetPosition: {x: 0, y: 7.2, z: 0}, id: lamp, light: {color: "#ff4030", distance: 22, intensity: 6, kind: point}}]
+  feetPosition: {x: 0, y: 0, z: -34}
+  id: gate_marker
+  physics: static
+  primitive: {kind: scripted, script: scripts/drop-beacon.js}
+  tags: [wall]
+pod_wreck:
+  children: [{feetPosition: {x: 0, y: 2.1, z: 4.6}, fx: {script: "fx\npop flame rate=30 on=disc(.8) life=.4..0.8 v=up(1.6)+cone(25)*(.3..0.7) size=.3..0.6 acc=curl(.5)+buoy(2)+drag(1.4) sz=$size*(.6>1:.4>.2) col=hdr(4,2.4,.8)>hdr(2,.6,.12)>hdr(.5,.1,.02) a=0>.1:1>.7:.8>0 r=sprite(flame-wisp,add)\npop smoke rate=8 on=disc(.8).c(1) life=2..3.5 v=up(1.4) size=.6..1 acc=buoy(.6)+curl(.4)+drag(.6) sz=$size*(.8>3) col=<.12,.12,.14> a=0>.3:.35>.8:.2>0 r=sprite(smoke-puff,alpha)"}, id: fire, light: {color: "#ff8a30", distance: 14, intensity: 4, kind: point}}]
+  feetPosition: {x: -17, y: {terrain: -0.6}, z: 13}
+  id: pod_wreck
+  physics: static
+  primitive: {kind: scripted, script: scripts/pod-wreck.js}
+  rotation: {pitch: -8, roll: 12, yaw: 35}
+  tags: [wall]
+spires_a:
+  children: [{feetPosition: {x: 0, y: 2.5, z: 0}, id: glow, light: {color: "#6ab8ff", distance: 12, intensity: 2, kind: point}}]
+  feetPosition: {x: 14, y: {terrain: 0}, z: -15}
+  id: spires_a
+  physics: static
+  primitive: {kind: scripted, script: scripts/ice-spires.js, seed: 1}
+  tags: [wall]
+spires_b:
+  children: [{feetPosition: {x: 0, y: 2.5, z: 0}, id: glow, light: {color: "#6ab8ff", distance: 12, intensity: 2, kind: point}}]
+  feetPosition: {x: -16, y: {terrain: 0}, z: -18}
+  id: spires_b
+  physics: static
+  primitive: {kind: scripted, script: scripts/ice-spires.js, seed: 2}
+  tags: [wall]
+spires_c:
+  children: [{feetPosition: {x: 0, y: 2.5, z: 0}, id: glow, light: {color: "#6ab8ff", distance: 12, intensity: 2, kind: point}}]
+  feetPosition: {x: 19, y: {terrain: 0}, z: 17}
+  id: spires_c
+  physics: static
+  primitive: {kind: scripted, script: scripts/ice-spires.js, seed: 3}
+  tags: [wall]
+spires_d:
+  feetPosition: {x: 26, y: {terrain: 0}, z: -27}
+  id: spires_d
+  physics: static
+  primitive: {kind: scripted, script: scripts/ice-spires.js, seed: 4}
+  scale: 0.7
+  tags: [wall]
+spires_e:
+  feetPosition: {x: -27, y: {terrain: 0}, z: 25}
+  id: spires_e
+  physics: static
+  primitive: {kind: scripted, script: scripts/ice-spires.js, seed: 5}
+  scale: 0.8
+  tags: [wall]
+wall_-40_0:
+  feetPosition: {x: -48, y: -5, z: 0}
+  id: wall_-40_0
+  physics: static
+  primitive: {depth: 100, height: 60, kind: box, width: 2}
+  tags: [wall]
+  visible: false
+wall_0_-40:
+  feetPosition: {x: 0, y: -5, z: -48}
+  id: wall_0_-40
+  physics: static
+  primitive: {depth: 2, height: 60, kind: box, width: 100}
+  tags: [wall]
+  visible: false
+wall_0_40:
+  feetPosition: {x: 0, y: -5, z: 48}
+  id: wall_0_40
+  physics: static
+  primitive: {depth: 2, height: 60, kind: box, width: 100}
+  tags: [wall]
+  visible: false
+wall_40_0:
+  feetPosition: {x: 48, y: -5, z: 0}
+  id: wall_40_0
+  physics: static
+  primitive: {depth: 100, height: 60, kind: box, width: 2}
+  tags: [wall]
+  visible: false

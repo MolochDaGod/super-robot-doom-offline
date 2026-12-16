@@ -1,0 +1,101 @@
+# name: the game's name: fill it once you know what this is. description: one line for the box art.
+name: "Super Robot DOOM"
+description: "DEMO · work in progress. Super Mechs Conflict goes DOOM: pilot the Arcadia's mechs on Neptune and blast the T.h.R.E.A.T. war machines wave after wave."
+camera: templates/camera.js#camera
+lighting: scripts/lighting.js
+defaultPlace: main
+engine:
+  behaviors:
+    - scripts/arrival.js
+  networking:
+    mode: multiplayer
+  ui:
+    theme:
+      font: Geist Pixel Square
+inputs:
+  touch:
+    # THE PHONE PAD (creator 2026-12-06): the engine carries the move stick and the drag-look; every action chip is the game's own see-through,
+    # movable button (scripts/ui-touch.js). default = stick walks, tank = stick turns + walks (classic DOOM), menu = bare glass so menus take every tap.
+    active: scripts/touch-select.js
+    surfaces:
+      default: { sticks: [{ x: moveX, y: moveZ }], buttons: [], look: true, pinch: false }
+      tank: { sticks: [{ x: turnX, y: moveZ }], buttons: [], look: true, pinch: false }
+      one: { sticks: [], buttons: [], look: true, pinch: false }
+      menu: { sticks: [], buttons: [], look: false, pinch: false }
+    style: |
+      [data-part="button"] { background: rgba(18,14,22,.32); border: 2px solid rgba(255,210,90,.55); color: rgba(255,255,255,.9); }
+      [data-part="button"][data-pressed] { background: rgba(255,210,90,.45); }
+      [data-part="stick"] { background: rgba(18,14,22,.22); border: 2px solid rgba(255,210,90,.4); }
+      [data-part="thumb"] { background: rgba(255,210,90,.55); border: none; }
+  actions:
+    fire: { keys: ["ControlRight"], mouse: "left", gamepad: "rt", touch: { slot: 1 } }
+    melee: { keys: ["f"], mouse: "right", gamepad: "rb", touch: { slot: 2 } }
+    jump: { keys: ["space"], gamepad: "a", touch: { slot: 3 } }
+    descend: { keys: ["x", "z"], gamepad: "l3", touch: { button: false } }  # flying mechs dive (creator 11-20)
+    transform: { keys: ["r"], gamepad: "lb", touch: { slot: 4, label: "split" } }
+    special: { keys: ["g"], mouse: "middle", gamepad: "b", touch: { button: false } }
+    dodge: { keys: ["shift"], gamepad: "lt", touch: { button: false } }
+    nextWeapon: { mouse: "wheelUp", keys: ["e"], gamepad: "y", touch: { button: false } }
+    prevWeapon: { mouse: "wheelDown", keys: ["q"], gamepad: "x", touch: { button: false } }
+    hangar: { keys: ["h", "enter"], gamepad: "select", touch: { button: false } }
+    pickFrame: { gamepad: false, touch: { button: false } }
+    unlockScrap: { gamepad: false, touch: { button: false } }
+    shop: { gamepad: false, touch: { button: false } }
+    menu: { keys: ["p", "escape", "Pause"], gamepad: "start", touch: { button: false } }
+    music: { gamepad: false, touch: { button: false } }
+    warTable: { keys: ["t"], gamepad: "r3", touch: { button: false } }
+    war: { gamepad: false, touch: { button: false } }
+    deployAck: { gamepad: false, touch: { button: false } }
+    pauseGo: { gamepad: false, touch: { button: false } }
+    title: { keys: ["backspace"], gamepad: false, touch: { button: false } }
+    metro: { gamepad: false, touch: { button: false } }     # the credits door to SpaceTime Metro (creator 2026-11-23)
+    arcTalk: { gamepad: false, touch: { button: false } }   # an alien contact's answer between Arcade stages
+    cmd: { gamepad: false, touch: { button: false } }       # COMMAND MODE orders from the HUD buttons (creator 2026-11-26)
+    dock: { gamepad: false, touch: { button: false } }      # the Arcadia dock menu's clicked line (creator 2026-11-26)
+    orders: { keys: ["o"], gamepad: false, touch: { button: false } }   # COMMAND MODE: open the Arcadia orders panel
+    droneCam: { keys: ["c"], gamepad: false, touch: { button: false } }
+    musicPrev: { keys: ["["], gamepad: false, touch: { button: false } }
+    musicToggle: { keys: ["m"], gamepad: false, touch: { button: false } }
+    musicNext: { keys: ["]"], gamepad: false, touch: { button: false } }
+    strafeL: { gamepad: false, touch: { button: false } }   # tank controls' shoulder strafes (creator 2026-12-06)
+    strafeR: { gamepad: false, touch: { button: false } }
+    pad: { gamepad: false, touch: { button: false } }       # the phone pad's own settings: tank on/off, layout edit, saved layout
+    w1: { keys: ["1"], gamepad: "dpadUp", touch: { button: false } }
+    w2: { keys: ["2"], gamepad: "dpadRight", touch: { button: false } }
+    w3: { keys: ["3"], gamepad: "dpadDown", touch: { button: false } }
+    w4: { keys: ["4"], gamepad: "dpadLeft", touch: { button: false } }
+    w5: { keys: ["5"], gamepad: false, touch: { button: false } }
+    w6: { keys: ["6"], gamepad: false, touch: { button: false } }
+    w7: { keys: ["7"], gamepad: false, touch: { button: false } }
+    w8: { keys: ["8"], gamepad: false, touch: { button: false } }
+    w9: { keys: ["9"], gamepad: false, touch: { button: false } }
+    w10: { keys: ["0"], gamepad: false, touch: { button: false } }
+  axes:
+    moveX:
+      keys: a/d/left/right
+    moveZ:
+      keys: s/w/down/up
+    turnX: {}    # tank controls: the stick's sideways throw turns the view
+    tLookX: {}   # a thumb held on a chip and dragged still aims: the page's running total, radians
+    tLookY: {}
+    tMoveX: {}   # ONE HAND stick (scripts/ui-touch.js): walk lean, -1..1
+    tMoveZ: {}
+player: templates/player.js#player
+ui:
+  startScreen: true
+  render: scripts/ui-door.js
+# nametag: the tag over other players' heads: this file, yours to edit: export default function (ctx, tag) { return html }, the shape ui.js has.
+nametag: ui/nametag.js
+authoring:
+  starter:
+    id: 3d
+buyables:
+  story-mode: { name: "Story Mode", description: "Neptune to the Sun. 500 Spoins unlocks the full campaign for good.", priceSpoins: 500, once: true, imageUrl: /cdn/value.f181fcdd1fd841a80c5ef355f6a2bbfd4850266c0cf7785de557ab3380f0ebc4.png, onPurchase: scripts/buyables/hangar-shop.js } # 500 is Savi's pick (creator 2026-12-09: story is the purchase, arcade and the pit stay free)
+  unlock-beetle: { name: "Unlock BeetleBirdMan", description: "the ladybug real robot: bell, horn dive, wing song, yours for good", priceSpoins: 300, once: true, imageUrl: /cdn/value.f181fcdd1fd841a80c5ef355f6a2bbfd4850266c0cf7785de557ab3380f0ebc4.png, onPurchase: scripts/buyables/hangar-shop.js }
+  unlock-aura: { name: "Unlock Aura Knight", description: "the medium aura knight: wings, sword and shield, yours for good", priceSpoins: 300, once: true, imageUrl: /cdn/value.f181fcdd1fd841a80c5ef355f6a2bbfd4850266c0cf7785de557ab3380f0ebc4.png, onPurchase: scripts/buyables/hangar-shop.js }
+  unlock-sun: { name: "Unlock Sun Titan", description: "the blazing super robot, yours for good", priceSpoins: 300, once: true, imageUrl: /cdn/value.f181fcdd1fd841a80c5ef355f6a2bbfd4850266c0cf7785de557ab3380f0ebc4.png, onPurchase: scripts/buyables/hangar-shop.js }
+  unlock-gato: { name: "Unlock GatoRobo", description: "the secret Kheldian cat suit hiding inside JunkDog: lion, sabertooth, tiger, yours for good", priceSpoins: 300, once: true, imageUrl: /cdn/value.f181fcdd1fd841a80c5ef355f6a2bbfd4850266c0cf7785de557ab3380f0ebc4.png, onPurchase: scripts/buyables/hangar-shop.js }
+  arena-pass: { name: "Arena Battlefield Pass", description: "every arena battlefield open now. or earn each one free by clearing the voyage leg it rolls on", priceSpoins: 200, once: true, imageUrl: /cdn/value.f181fcdd1fd841a80c5ef355f6a2bbfd4850266c0cf7785de557ab3380f0ebc4.png, onPurchase: scripts/buyables/hangar-shop.js } # 200 is Savi's pick (creator 2026-12-09)
+  route-pass: { name: "Side Route Pass", description: "every moon run and derelict side route open now. or earn each planet's free by clearing its stretch of Arcade or Story", priceSpoins: 150, once: true, imageUrl: /cdn/value.f181fcdd1fd841a80c5ef355f6a2bbfd4850266c0cf7785de557ab3380f0ebc4.png, onPurchase: scripts/buyables/hangar-shop.js } # 150 is Savi's pick (creator 2026-12-09)
+  merc-slot: { name: "Mercenary Slot", description: "one more AI wingman flies with you when you fly alone: pick its hangar mech. up to 7, the first one free", priceSpoins: 100, imageUrl: /cdn/value.f181fcdd1fd841a80c5ef355f6a2bbfd4850266c0cf7785de557ab3380f0ebc4.png, onPurchase: scripts/buyables/hangar-shop.js } # 100 is Savi's pick (creator 2026-12-09)
+  commander-tip-jar: { name: "Commander Tip Jar", description: "keep the Arcadia flying: tips go to the mechanic", priceSpoins: 100, minSpoins: 25, imageUrl: /cdn/value.293c0735bc3f91a061319892362d6b7dbfb8f7eb31abef1c2a0a84d57107f30f.png, onPurchase: scripts/buyables/hangar-shop.js }

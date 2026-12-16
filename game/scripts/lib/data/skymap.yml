@@ -1,0 +1,124 @@
+# ONE SKY MAP FOR THE VOYAGE (creator lock-in 2026-12-09): "simulate and measure the distances involved and make a slightly
+# caricatured to be more viewable ... semi calculated from the distances and then positioned semi correctly and astrocartographed".
+# au and radiusKm are the real numbers. lon is my pick: the planets are laid on a gentle inward spiral so the route reads
+# as one line from Neptune to the Sun and the ones behind you stay behind you.
+order: [neptune, uranus, saturn, jupiter, mars, earth, venus, mercury, sun]
+bodies:
+  pluto:   { au: 39.48, radiusKm: 1188,   lon: -16, tilt: 57 }
+  neptune: { au: 30.07, radiusKm: 24622,  lon: 0,   tilt: 28 }
+  uranus:  { au: 19.19, radiusKm: 25362,  lon: 16,  tilt: 82 }
+  saturn:  { au: 9.58,  radiusKm: 58232,  lon: 36,  tilt: 27 }
+  jupiter: { au: 5.20,  radiusKm: 69911,  lon: 60,  tilt: 3 }
+  mars:    { au: 1.52,  radiusKm: 3390,   lon: 92,  tilt: 25 }
+  earth:   { au: 1.00,  radiusKm: 6371,   lon: 128, tilt: 23 }
+  venus:   { au: 0.72,  radiusKm: 6052,   lon: 170, tilt: 3 }
+  mercury: { au: 0.39,  radiusKm: 2440,   lon: 220, tilt: 0 }
+  sun:     { au: 0,     radiusKm: 696340, lon: 0,   tilt: 7 }
+# the caricature (my picks): shown size in degrees = gain * (true size in arcseconds) ^ power, clamped. the eye's own trick:
+# far things are drawn bigger than they are, near things less so, and the order of sizes never flips.
+eye: { gain: 1.15, power: 0.3, min: 0.7, max: 13 }
+sunDiscs: [mercury, venus]   # creator 2026-12-09: from the Sun stage only these two show as discs
+starSize: 0.45               # Savi's pick: degrees across for the planets that read as stars from the Sun
+shell: 12000          # m: how far off the far bodies are hung
+gate: { radius: 2600, dist: 7000, y: 900, shrink: 1.2 }   # halo scale at the stage beside it; each stage further it reads 1/(1+shrink*k) as big
+# JPL Approximate Positions, Table 1 (1800–2050), Earth/Moon barycentre; Pluto legacy elements.
+# https://ssd.jpl.nasa.gov/planets/approx_pos.html
+# a, e, i, L, longitude of perihelion, ascending node, then the six rates per Julian century.
+startDaysJ2000: 9839 # day one = 2026-12-09 noon, keep original campaign epoch
+skyLift: 20 # Savi's display offset in degrees above battlefield
+orbits:
+  mercury: [0.38709927, 0.20563593, 7.00497902, 252.25032350, 77.45779628, 48.33076593, 0.00000037, 0.00001906, -0.00594749, 149472.67411175, 0.16047689, -0.12534081]
+  venus: [0.72333566, 0.00677672, 3.39467605, 181.97909950, 131.60246718, 76.67984255, 0.00000390, -0.00004107, -0.00078890, 58517.81538729, 0.00268329, -0.27769418]
+  earth: [1.00000261, 0.01671123, -0.00001531, 100.46457166, 102.93768193, 0.0, 0.00000562, -0.00004392, -0.01294668, 35999.37244981, 0.32327364, 0.0]
+  mars: [1.52371034, 0.09339410, 1.84969142, -4.55343205, -23.94362959, 49.55953891, 0.00001847, 0.00007882, -0.00813131, 19140.30268499, 0.44441088, -0.29257343]
+  jupiter: [5.20288700, 0.04838624, 1.30439695, 34.39644051, 14.72847983, 100.47390909, -0.00011607, -0.00013253, -0.00183714, 3034.74612775, 0.21252668, 0.20469106]
+  saturn: [9.53667594, 0.05386179, 2.48599187, 49.95424423, 92.59887831, 113.66242448, -0.00125060, -0.00050991, 0.00193609, 1222.49362201, -0.41897216, -0.28867794]
+  uranus: [19.18916464, 0.04725744, 0.77263783, 313.23810451, 170.95427630, 74.01692503, -0.00196176, -0.00004397, -0.00242939, 428.48202785, 0.40805281, 0.04240589]
+  neptune: [30.06992276, 0.00859048, 1.77004347, -55.12002969, 44.96476227, 131.78422574, 0.00026291, 0.00005105, 0.00035372, 218.45945325, -0.32241464, -0.00508664]
+  pluto: [39.48211675, 0.24882730, 17.14001206, 238.92903833, 224.06891629, 110.30393684, -0.00031596, 0.00005170, 0.00004818, 145.20780515, -0.04062942, -0.01183482]
+# anomaly plates per world: first tex is polar-unwrapped; subsequent square photos belong to the crew transmissions, cap its angular radius on the globe in degrees (already boosted), up/side lean it off centre.
+# keys are the image-search phrases the crew says out loud.
+plates:
+  saturn:
+    - { id: saturn-hexagon, tex: /cdn/value.69aa9e89da913015c47041e1fca46e73d09858dde8f87d4d7d248c6eea45424c.png, cap: 24, up: 34, side: 0, glow: "#40708a", keys: ["Saturn north pole hexagon Cassini", "Saturn polar vortex"] }
+    - { id: black-cube, tex: /cdn/value.8c9290c7e181a91022753b8c9d858a848e63b75ac2f86da9991adc8929ed881f.png, cap: 14, up: 30, side: -40, glow: "#806080", keys: [] }
+    - { id: great-white-spot, tex: /cdn/value.a93c2d40bd218ec8f1fe55b22f84fec02d034d3a337610aba327bb2f7df91d67.png, cap: 14, up: -30, side: 40, glow: "#806080", keys: [] }
+    - { id: ring-spokes, tex: /cdn/value.ab104b3b1bc5ab97cb7879e40f4a772133e0cbbe11a2fa88d8687c1db17c06bb.png, cap: 14, up: 45, side: 20, glow: "#806080", keys: [] }
+    - { id: iapetus-ridge, tex: /cdn/value.4262e137409cf7a860c1004f748e82bb114b3814f20538829601d6f5dcb40a0e.png, cap: 14, up: -45, side: -20, glow: "#806080", keys: [] }
+    - { id: mimas-herschel, tex: /cdn/value.ee6bbc3b22a6749892357ad8ccf660422db0805082ebcbae4bd8b811377c2c63.png, cap: 14, up: 10, side: -60, glow: "#806080", keys: [] }
+  jupiter:
+    - { id: great-red-spot, tex: /cdn/value.ec2448de73202da5cbbd6795688e613e1dc7ff304e6a226e3db3709b3cd32d0a.png, cap: 20, up: -14, side: 16, glow: "#a04020", keys: ["Jupiter Great Red Spot Juno", "Great Red Spot Voyager"] }
+    - { id: polar-cyclone-octagon, tex: /cdn/value.067c3aae929ff20472b50451f8484a4eafa1279a7dd3d335ab88ae376fc3dfb5.png, cap: 14, up: 30, side: -40, glow: "#806080", keys: [] }
+    - { id: south-pole-pentagon, tex: /cdn/value.ef3b93df2d3ae50022000f62e0d709e0f5fdfe3c65a4398d9ea499c81d83e5e4.png, cap: 14, up: -30, side: 40, glow: "#806080", keys: [] }
+    - { id: sl9-scars, tex: /cdn/value.32e870fc6ae37f608e3bbc6f987c719e2541ab985388912d979c5291e35960e1.png, cap: 14, up: 45, side: 20, glow: "#806080", keys: [] }
+    - { id: io-tvashtar, tex: /cdn/value.1a47eb9ed7045126dbda4e28b28377dcde92b77a54b053cfc64a98cc6b3b9f34.png, cap: 14, up: -45, side: -20, glow: "#806080", keys: [] }
+    - { id: europa-lineae, tex: /cdn/value.d4015284378cd2c13814a1e8f10a0cbf5c4ea7d4bdbe2f8d286886f0d3be69d3.png, cap: 14, up: 10, side: -60, glow: "#806080", keys: [] }
+  mars:
+    - { id: cydonia-face, tex: /cdn/value.33d2510a461db650c0380bc6f1b0bb7a39b04e1afc3f4bb07db3ac910ab0c34b.png, cap: 17, up: 20, side: -12, glow: "#a05030", keys: ["Face on Mars Cydonia Viking 1976", "Cydonia mesa MRO HiRISE"] }
+    - { id: face-on-mars, tex: /cdn/value.ca35ecc3af1acf7a2ede253703d6c2fde7f2fee66ed00d057b0b72c5c11c3ec8.png, cap: 14, up: 30, side: -40, glow: "#806080", keys: [] }
+    - { id: olympus-mons, tex: /cdn/value.caccb6c2bed8ff43688b7c55e11c98017eba0af2553511e84b856442c02fe092.png, cap: 14, up: -30, side: 40, glow: "#806080", keys: [] }
+    - { id: valles-marineris, tex: /cdn/value.d516ebb274dc9f538427f7b3253038894f2c649a96ec0628136a9bba51986bd2.png, cap: 14, up: 45, side: 20, glow: "#806080", keys: [] }
+    - { id: galle-happy-face, tex: /cdn/value.09a983bd21628683fa6622d688e4778c7baceb7942adc820e2cbf74c844c5a3b.png, cap: 14, up: -45, side: -20, glow: "#806080", keys: [] }
+    - { id: blueberries, tex: /cdn/value.bdded20793afbc8ae4716a8c0a589d9772bb2df5839d13f2628da4c19399a58e.png, cap: 14, up: 10, side: -60, glow: "#806080", keys: [] }
+    - { id: phobos-monolith, tex: /cdn/value.2f33a51e62b40e9ae025fae6659bca94c6155554a3d0fbead1ae70d0a1dd7268.png, cap: 14, up: -10, side: 60, glow: "#806080", keys: [] }
+  neptune:
+    - { id: great-dark-spot, tex: /cdn/value.04ab809df3c77871f32ac5e72c7587ac9e36bf645ef505cdc1f829aeef2f7913.png, cap: 20, up: -10, side: -14, glow: "#2040a0", keys: ["Neptune Great Dark Spot Voyager 2", "Neptune scooter cloud"] }
+    - { id: scooter, tex: /cdn/value.feaa2902b141d9ac48f39854d11a595fdbcee0ef4527587523de159b11906124.png, cap: 14, up: 30, side: -40, glow: "#806080", keys: [] }
+    - { id: ring-arcs, tex: /cdn/value.8a7ac2bf0970b5ca6d0f45a06e93e6269f6d4bf951a070ec75d0d64796161792.png, cap: 14, up: -30, side: 40, glow: "#806080", keys: [] }
+    - { id: triton-cantaloupe, tex: /cdn/value.a0055d2431c4355cc3f3fed6aa4010acc98e30c630195e2cbaf9a049eb74efd2.png, cap: 14, up: 45, side: 20, glow: "#806080", keys: [] }
+    - { id: triton-geysers, tex: /cdn/value.9ca4d42f3653e688857f8b9174f5dcd779da6701e28d5a5ef1885bdfed78e250.png, cap: 14, up: -45, side: -20, glow: "#806080", keys: [] }
+  pluto:
+    - { id: tombaugh-regio, tex: /cdn/value.5a4596772fec82582413bd43ba0007ad7d2037a7298dae55c79dcd2d5d24267b.png, cap: 28, up: 0, side: 0, glow: "#806850", keys: ["Pluto heart Tombaugh Regio New Horizons", "Sputnik Planitia"] }
+    - { id: wright-mons, tex: /cdn/value.d1be5781214e76ccf0a150619e45c27672dcce19238c552e67c331fe3467eb2c.png, cap: 14, up: 30, side: -40, glow: "#806080", keys: [] }
+    - { id: bladed-terrain, tex: /cdn/value.aabb56955d4cc973764c2ea4629e416d69ab8f20aa021f08ea94529f39c890f5.png, cap: 14, up: -30, side: 40, glow: "#806080", keys: [] }
+    - { id: cthulhu-whale, tex: /cdn/value.dd5ddc4398fbd494dff3afb3716d6d2808e40d6c510dc275e964b15a9be599b2.png, cap: 14, up: 45, side: 20, glow: "#806080", keys: [] }
+    - { id: pluto-snail, tex: /cdn/value.2b92c75c1c75a1de7e744173aa335b8219eb6f8fde84ce2750bb410c76460033.png, cap: 14, up: -45, side: -20, glow: "#806080", keys: [] }
+  mercury:
+    - { id: caloris-spider, tex: /cdn/value.1251543e908cb16b19795be0e2a75ad735cd54715796939dcf97d1c995249282.png, cap: 20, up: 12, side: 10, glow: "#605850", keys: ["Mercury Pantheon Fossae spider MESSENGER", "Caloris basin"] }
+    - { id: kuiper-rays, tex: /cdn/value.15239506104254f7685637aa03c33d95e59e3a5ef5faee6638a3445e56f6298e.png, cap: 14, up: 30, side: -40, glow: "#806080", keys: [] }
+    - { id: mickey-mouse, tex: /cdn/value.eea987fdc8b376b0e6439905c59916555dfdee3964a6b6975ed85f03770001e6.png, cap: 14, up: -30, side: 40, glow: "#806080", keys: [] }
+    - { id: polar-ice, tex: /cdn/value.0b9e5efa6b8a4ff6cd0842866712e4b0013f954e8be6510cf5108e29f08abad5.png, cap: 14, up: 45, side: 20, glow: "#806080", keys: [] }
+    - { id: sodium-tail, tex: /cdn/value.ca60dbe82ef1aa8d9610a3c79627ac999806119d2b91067e022c02a99d51c752.png, cap: 14, up: -45, side: -20, glow: "#806080", keys: [] }
+    - { id: vulcan, tex: /cdn/value.3e984651b90e6d3d2966cec39102391788b3d4136329c45d36844dc87070967c.png, cap: 14, up: 10, side: -60, glow: "#806080", keys: [] }
+  uranus:
+    - { id: polar-hood, tex: /cdn/value.538faa6f125ac96eeee2d3a280dfc2c79fc48d0c283c508a9e7c6f5d0501408a.png, cap: 26, up: 8, side: 46, glow: "#60a0a8", keys: ["Uranus polar cap JWST", "Uranus rings Webb"] }
+    - { id: sideways-rings, tex: /cdn/value.cb7cc20169b4f81f014da99869e585a5c4f9ac1ef5f81467a4c97cae136b717b.png, cap: 14, up: 30, side: -40, glow: "#806080", keys: [] }
+    - { id: uranus-dark-spot, tex: /cdn/value.97d61e3d4087c5bd9d4298495b1c8ada4d918d1019eb9e4e58cf2e7a1ed00092.png, cap: 14, up: -30, side: 40, glow: "#806080", keys: [] }
+    - { id: verona-rupes, tex: /cdn/value.e3b4dcbcfc3d432b371c1b32a6bf1b816f27d18ac8ff8676a6a536d4e7f33926.png, cap: 14, up: 45, side: 20, glow: "#806080", keys: [] }
+    - { id: miranda-chevron, tex: /cdn/value.2861489dc885054b85da55bcca541e8dad8dabad4e474c9e42e54c2135f5d137.png, cap: 14, up: -45, side: -20, glow: "#806080", keys: [] }
+  earth:
+    - { id: eye-of-the-sahara, tex: /cdn/value.c22dbf2bc47569392fde510200ec30e6013f0e64769a2a3f86915ccb0da8c1f3.png, cap: 18, up: 14, side: -10, glow: "#a07040", keys: ["Richat Structure ISS photo", "Eye of the Sahara NASA"] }
+    - { id: aurora-oval, tex: /cdn/value.99b32c3f6137161798fa5d6151633df511556359f244e0e2b94aba5f182fdca2.png, cap: 14, up: 30, side: -40, glow: "#806080", keys: [] }
+    - { id: bermuda-triangle, tex: /cdn/value.76ccc518d8007c776590d22547072d1412327ca9705fa646a71318f43c60ce74.png, cap: 14, up: -30, side: 40, glow: "#806080", keys: [] }
+    - { id: nazca-lines, tex: /cdn/value.259716b3e6abde848aeff456d0a7d890d8cfed6dc2188f503c30700e5ce4cb0b.png, cap: 14, up: 45, side: 20, glow: "#806080", keys: [] }
+    - { id: black-knight, tex: /cdn/value.a51661bffa1a9277474c9b0525609ec598f0defbd8804c6edbc94a0f9f110f34.png, cap: 14, up: -45, side: -20, glow: "#806080", keys: [] }
+    - { id: pale-blue-dot, tex: /cdn/value.4690151191999776152cdc16f62974beb4b2c3adb31de0fea62a4aad0c04ec73.png, cap: 14, up: 10, side: -60, glow: "#806080", keys: [] }
+  moon:
+    - { id: tycho-glint, tex: /cdn/value.7975051420e9bbc347c82fcc40d3276fd81b9734b949c89c6733f4ceec302697.png, cap: 22, up: -18, side: 6, glow: "#9090a0", keys: ["Tycho crater rays LRO", "Tycho central peak boulder LRO"] }
+    - { id: aristarchus-tlp, tex: /cdn/value.35e75d0ee16e761f31c3b9ff4bcb808a81a51de15e0a47c3d405794f9aec189f.png, cap: 14, up: 30, side: -40, glow: "#806080", keys: [] }
+    - { id: tycho-rays, tex: /cdn/value.7af6ff872a96b0724787d9472341f8352d0dbc743f1711cfcf20d99bd4b9baa1.png, cap: 14, up: -30, side: 40, glow: "#806080", keys: [] }
+    - { id: mare-orientale, tex: /cdn/value.b370c88c4a0d8bbb1601dc4af399d2c9478b66355b3577d0a04f8ada5a0238bb.png, cap: 14, up: 45, side: 20, glow: "#806080", keys: [] }
+    - { id: lunar-x, tex: /cdn/value.91a6fbaeb830c908312dc5abab84c75bd5c714447e5e1dfd7b1a8fa2a0d39290.png, cap: 14, up: -45, side: -20, glow: "#806080", keys: [] }
+    - { id: the-shard, tex: /cdn/value.68c7741ddbf965d59d0b30a96216842abc3dc5f55bd41048cabb46bb972ead92.png, cap: 14, up: 10, side: -60, glow: "#806080", keys: [] }
+    - { id: blair-cuspids, tex: /cdn/value.4762f459115456c75eda3c90337607385aa0586ddd17226d3b5d7f9afa444c03.png, cap: 14, up: -10, side: 60, glow: "#806080", keys: [] }
+  sun:
+    - { id: smiling-sun, tex: /cdn/value.dd514a46417436e1534d0586dc263376e040443e86f27022f9a8498f1624af83.png, cap: 40, up: 0, side: 0, glow: "#ff8a20", keys: ["NASA SDO smiling sun coronal holes 2022", "Sun smiling face October 2022"] }
+    - { id: giant-sunspot, tex: /cdn/value.23944068e3f36b3e3466cf7c71f902e0fc8c3a6775ba7a3b802c77d7f0148f70.png, cap: 14, up: 30, side: -40, glow: "#806080", keys: [] }
+    - { id: refuelling-ufo, tex: /cdn/value.f77c365e14a9eb9fc802bba28a414a9785c52e896e4377d3ce7907d2ab141282.png, cap: 14, up: -30, side: 40, glow: "#806080", keys: [] }
+    - { id: soho-cube, tex: /cdn/value.c56803a885add0289ab4ba7bc942f97a840dbf85b5c01428390463df5a6b606a.png, cap: 14, up: 45, side: 20, glow: "#806080", keys: [] }
+    - { id: dragon-tail, tex: /cdn/value.3fc58b0a03df2f8bed0b0b432417ec44dc2cdc532fa6ece2ab6ed68286083681.png, cap: 14, up: -45, side: -20, glow: "#806080", keys: [] }
+  venus:
+    - { id: y-cloud, tex: /cdn/value.f8fd3dd21260c1300273174daaa081e97faa4151cd645e8ca572cbd924ab9b1b.png, cap: 30, up: 0, side: 0, glow: "#807040", keys: ["Venus Y-shaped cloud ultraviolet Akatsuki", "Venus ashen light"] }
+    - { id: ashen-light, tex: /cdn/value.08a512d1cc61cf87c5d6a4c137471254ebc5809d363da603a33a848af1feee00.png, cap: 14, up: 30, side: -40, glow: "#806080", keys: [] }
+    - { id: maat-mons, tex: /cdn/value.edbf9eefbd2477a90a49335b21f9610504088dbe29efb9481dab18a6adc2d7b9.png, cap: 14, up: -30, side: 40, glow: "#806080", keys: [] }
+    - { id: venera-13, tex: /cdn/value.fd1e30ce7322eed49e661b03218fa0d47c82fc6685cc5b51c81960382a2023d0.png, cap: 14, up: 45, side: 20, glow: "#806080", keys: [] }
+    - { id: neith, tex: /cdn/value.4da9d7aa58eb21028ca91360e48dd7a114755e3823b73b2b9d726924f6f4560b.png, cap: 14, up: -45, side: -20, glow: "#806080", keys: [] }
+
+# Close views: stylised pole bearings, compressed ring extents and accelerated vortex rates (Savi).
+# Ring widths exaggerated for the cockpit. Neptune's Adams arcs and the Uranian epsilon ring
+# are intentionally much brighter than visible light. Saturn keeps its existing projected scale.
+giants:
+  neptune: { map: /cdn/value.c7a18ef1eaf0522d50104b58cd244b27bdf8898501b7a4c81e4b72287fa24ef1.png, outside: 2.14, inside: 1.24, up: 68, side: -23, meridian: 27, spin: -0.031 }
+  uranus:  { map: /cdn/value.30f27b3a2bbb9ece49c5b2edb5aca5e4cfc174ae67cb377f592447de1f120552.png, outside: 1.91, inside: 1.24, spin: 0.015 }
+  saturn:  { map: /cdn/value.d0ae439f43742902b2e62737632db23e47dad7fea9d8e35c35bce655f18770a9.png, outside: 1.89, inside: 1.20, spin: -0.037 }
+  jupiter: { map: /cdn/value.b2747ea3481788ab9daedacc142fa3676a915b33d9c7417f1caf7317cc78219c.png, outside: 1.89, inside: 1.14, up: 77, side: 3, meridian: 36, spin: -0.026 }

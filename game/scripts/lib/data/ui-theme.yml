@@ -1,0 +1,63 @@
+# SRD cockpit-glass design system (creator 2026-11-30: "glass + semantic design + AAA cards").
+# Every colour, size, surface and motion number the menus and HUD read lives here; scripts/lib/ui-theme.js turns it into CSS variables.
+# Semantic layers: palette (raw) -> roles (what a colour MEANS) -> components read roles only.
+palette:
+  indigo: "#2b1b3d"
+  night: "#0a0814"
+  ember: "#e07b39"
+  brass: "#f6c177"
+  cobalt: "#1f3a93"
+  red: "#e0302a"
+  ice: "#9ad8ff"
+  paper: "#f2ead8"
+  mute: "#9a94a6"
+roles:             # meaning, never decoration
+  text: "#f2ead8"
+  textDim: "#b8b0c4"
+  textMute: "#7c768a"
+  accent: "#f6c177"      # brass: the selection, the reticle, what you act on
+  title: "#ff3a2a"       # DOOM red: the game's name and screen titles
+  info: "#9ad8ff"        # canopy cyan: system readouts
+  ok: "#3cff7a"          # ready / complete
+  warn: "#ffb03a"        # incomplete / caution
+  danger: "#ff4a4a"      # locked, hp low
+  hp: "#e0302a"
+  en: "#6ad8ff"
+glass:             # smoked canopy glass (desktop); phones get the opaque fallback below
+  tint: "rgba(16,12,30,.76)"   # was .62 under a live blur; the blur is gone (weak machines), the fill carries the read
+  tintStrong: "rgba(12,9,24,.86)"
+  blur: 14px
+  saturate: 1.35
+  edge: "rgba(246,193,119,.42)"
+  edgeSoft: "rgba(246,193,119,.16)"
+  shine: "rgba(255,255,255,.14)"
+  cut: 14px              # the cockpit's chamfered corner
+  fallback: "rgba(14,10,26,.94)"
+type:
+  family: "'Rajdhani','Arial Narrow','Helvetica Neue',Arial,sans-serif"
+  track: .12em
+  item: 24px
+  label: 12px
+  title: 46px
+space: { pad: 16px, gap: 12px, edge: 24px }
+motion:            # crisp, structured: a cockpit, not a toy
+  fast: .12s
+  base: .24s
+  slow: .6s
+  ease: "cubic-bezier(.2,.9,.25,1.15)"   # a little overshoot reads as a servo settling
+  drift: 38s                             # the aurora's slow loop
+sound:
+  tick: "cdn/moodboard-scifi-neon/sfx-cockpit-menu-glass-tick.mp3"
+  confirm: "cdn/moodboard-scifi-neon/sfx-cockpit-menu-confirm-servo-lock.mp3"
+# the art card each main-menu row shows (960px copies of the game's own paintings)
+modeArt:
+  tutorial: { img: "/cdn/value.5b7f26f1c7e63f47c3e7ecf53ed825813b861ebf7a91808f5f76d13ad1a46436.webp", kicker: "PILOT SCHOOL", chips: [["DRILLS", "3"], ["PAD", "TAUGHT"]] }
+  demo:     { img: "/cdn/value.098b12a316204ad92531aa7101e156509287bdc0fca2f2350c38bb1baf497dc4.webp", kicker: "NEPTUNE · TRITON BASE", chips: [["WAVES", "8"], ["FOE", "T.h.R.E.A.T."]] }
+  story:    { img: "/cdn/value.9c8087483c5264b8af12947821869dcc308c7490dc7a4a8327475049078d5160.webp", kicker: "THE VOYAGE", chips: [["DAYS", "70"], ["PILOT", "TRAINS"]] }
+  arcade:   { img: "/cdn/value.bf693efba9c8b1a10b2493e9a0cefdcafc18481c6613c427a34293bf9824573c.webp", kicker: "SKS ARCADIA · BRIDGE", chips: [["ROUTE", "NEPTUNE → MOON"], ["FINALE", "PLUTO"]] }
+  arena:    { img: "/cdn/value.27d3183fa7fd025242bb450c9b654340afc921f8bbe3ba550812f83f4647dc3c.webp", kicker: "THE PIT", chips: [["MODES", "4"], ["SIDES", "UP TO 4"]] }
+  manual:   { img: "/cdn/value.f56e810a215bfe854aa262ca3ff0e39804784a32105c7e132842120ed8f95398.webp", kicker: "FIELD MANUAL", fit: contain, chips: [["UNITS", "ALL"], ["DATA", "LIVE"]] }
+  size:     { img: "/cdn/value.f9d0faaccef71e838b8f41b8495303b280daa557b9291f63aa2aaeca63d83616.webp", kicker: "MESS HALL · COMFORT", chips: [["RANGE", "80–150%"]] }
+  gallery:  { img: "/cdn/value.fb39f779e157824ed545b715ab02dfd9e40b0de0e624d0465a7bcdcec07c2ad7.webp", kicker: "ARCHIVE", fit: contain, chips: [["CARDS", "EVERY MECH"]] }
+  irl:      { img: "/cdn/value.49e38d0e660c88f607493cc7b4f2fd4a0625160f67019f3e2699e35ca3f7cbfd.webp", kicker: "REAL SCALE", chips: [["TOP SPEED", "MACH 3"]] }
+  battle:   { img: "/cdn/value.276d339b23281383559a46e9e4c81a94eded48594142953c04939329d57b43e5.webp", kicker: "SORTIE" }

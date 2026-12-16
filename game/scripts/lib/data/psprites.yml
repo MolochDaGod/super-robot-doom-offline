@@ -1,0 +1,33 @@
+# Each mech as OTHER pilots see it (creator 2026-12-03: "give the main characters their own displaying sprites to see each other
+# and their weapons and attacks"): Savi's paints off each mech's card, weapons in hand. key = frame, frame:mode (gate), frame:form (sun).
+# tall = sprite height per metre of the frame's eye height (my pick: the art has a little air over the head)
+tall: 1.25
+art:
+  junk: /cdn/value.b70086f4d2666bc3fb5adaaaa3b944793618f349e2a5c2219ec1ee2d898c3824.png
+  beetle: /cdn/value.cb109fe2b73f89abbe465c4d548f2d48944e85a8184d314d6b2146808adeb9e6.png
+  real: /cdn/value.b9f6035b29d04c4be07158806b4a84392013ab636290a00085d34f20abdacfd8.png
+  "gate:1": /cdn/value.9363d41d60344ef1c54d2ab2bab41b3444ed11f56e9af62bdd86b69b98062229.png
+  "gate:2": /cdn/value.1142630ac6b723228ea38c55b6933b9f11ed69bebd840bfeb17b314cf17aed07.png
+  "gate:3": /cdn/value.976e82b14d00a28c2f1e98f6e2e28776bfddfb89dcada292955a7b47a37a19eb.png
+  aura: /cdn/value.deb48d3dc7c431830380dafdc8b1c9163b4b00220b64157707256405c6c76bd8.png
+  solara: /cdn/value.780cab46fc444e90ccef1fcd1678dfa29147a1204ecdcf791eac072cadde1392.png
+  hiker: /cdn/value.4046848c9f93626aa41f8aa3ff06c3b0caed6eafc267bbdfed026138a8d7d5a1.png
+  djinn: /cdn/value.b508fa321b85527c715588a203e15cd335ea33ff6e94743e2c8ec3115bf23770.png
+  emp: /cdn/value.37c3aa83e92bc6700d7b776b73f233df341be022a91002df042c263772687b37.png
+  sun: /cdn/value.6ffd2ddd7d985ee3c7980ac2aae1a5603f0882504c3c6fb280de86bc33b74398.png
+  "sun:jet": /cdn/value.9ab07e8fbe0fdb99196ed4ca614ef325ff46bfa7bf8c9fa777b823a020948d11.png
+  "sun:tank": /cdn/value.a98279aca31842cfed400e8691f261f78d044e325e0d681a4d7011a070b6d100.png
+  mimi: /cdn/value.623c9e8c8efcd1c7585618c23d4effed19224b8fd531da260779fff307085869.png
+  # GATOROBO (creator 2026-12-04): one per mode, cut out of her mode cards
+  "gato:1": /cdn/value.85c29e27ccc1d614a8d39bea7419a4b504ac5309a5fe22de31a4e1dec05c0625.png
+  "gato:2": /cdn/value.0a31c2c0c6a18c869213fe77a01cc0e2caf0890015542c698248a590255a0e27.png
+  "gato:3": /cdn/value.eb13bf6d19a591c8b5d55bc27d022b6b75c51605e357c811fe3fe581aaef27ae.png
+  # JUNKDOG SPACE MODE (creator 2026-11-27 card: D4 ball thrusters out): cut out of junk's spaceCard, crew figure removed
+  "junk:space": /cdn/value.19d999a53b3bdea1413e94202db211d20e728083601698bc18a2aa5924dfc3dc.png
+  # "gate:jets": none yet: in JETS the 3D body shows the three jets (scripts/player-gun-core.js pspriteKey) until a painted row lands here
+# POSES other pilots see (creator #190134: "their weapons and attacks"): same keys as art. A row here swaps the painted mech to that
+# picture while it fires (fire) or swings/kicks (melee), then back; no row = the base art squashes on the shot and throws a crescent on a swing.
+fire: {}
+melee: {}
+# how long a pose picture holds after the shot / swing starts, seconds (my pick)
+poseHold: { fire: 0.3, melee: 0.45 }

@@ -1,0 +1,184 @@
+# Waves. Clear wave 8 (two Iron Rexes) to liberate the base. Savi's picks.
+breakMs: 5000
+wipeLives: 3   # whole-team downs a wave allows before it restarts; between them the pilots reboot into the same fight (Savi's pick 2026-11-21)
+perPilot: 0.5   # co-op scaling: each pilot past the first adds half the wave again (Savi's pick)
+player: { hp: 5000, en: 200, enRegen: 4, vernierEn: 1.5, runEn: 5, respawnMs: 1500, waveHeal: 1500 }
+dropChance: 0.3
+dropLifetime: 120 # s a pickup stays, then despawns (creator 2026-11-19: ~2 min, no clutter or drop abuse)
+burn: [2, 3.33]
+difficulty: normal  # easy = wreck blasts never hurt pilots
+waves:
+  - { reaper: 2, grunt: 3 }
+  - { reaper: 3, trooper: 1, grunt: 3, god_moon: 1 }
+  - { reaper: 3, crab: 2, grunt: 3, scout: 1, god_mercury: 1 }
+  - { reaper: 3, trooper: 3, grunt: 4, god_venus: 1 }
+  - { crab: 3, trooper: 3, reaper: 2, grunt: 4, scout: 1, facewearer: 1, god_sun: 1, ace_zaku: 1 }   # aces from wave 5 (creator 2026-11-26), which one Savi's pick
+  - { rex: 1, reaper: 3, grunt: 5, unseen: 1, digger: 1, god_mars: 1, ace_votoms: 1 }
+  - { reaper: 5, crab: 3, trooper: 3, grunt: 5, unseen: 2, scout: 2, facewearer: 1, god_jupiter: 1, ace_gouf: 1 }
+  - { rex: 2, trooper: 4, reaper: 3, grunt: 6, unseen: 2, digger: 2, facewearer: 2, god_saturn: 1, ace_titan: 1, ace_kaiser: 1 }
+# commanders (creator 2026-11-26): an ace roll fields a LEGATE squad, squad[0]..squad[1] leo knock-offs, each a different tier colour
+# T.h.R.E.A.T. aces (creator 2026-11-21): ace colours only, worst dark red, then up the rainbow, violet, and near-pink the best.
+# chance per mech from wave 1 to the last; mul scales hp and damage; numbers my picks
+aces:
+  chance: [0.05, 0.3]
+  commander: threat_legate
+  squad: [2, 4]     # Savi's pick
+  mooks: [1, 19]     # every ace leads 1-19 grunts of the stage's own kinds (creator 2026-12-09: "their one to nineteen accompanying mooks that should follow the Ace of a Squad")
+  mookCap: 48        # Savi's pick: grunts added past the stage's own count stop here so the frame holds
+  minPerStage: 1     # Savi's pick: a fight stage (not a derelict or undead one) always rolls at least one ace (creator 2026-12-09: "not enough aces rolled")
+  squadsPerStage: 1 # Savi's pick 2026-11-29: a second squad's ace roll becomes a lone ace instead
+  tiers:
+    - { name: CRIMSON, color: "#7a0f14", mul: 1.3 }
+    - { name: ORANGE, color: "#ff7a1a", mul: 1.5 }
+    - { name: YELLOW, color: "#ffd21a", mul: 1.7 }
+    - { name: GREEN, color: "#2ed14a", mul: 1.95 }
+    - { name: BLUE, color: "#2a6aff", mul: 2.2 }
+    - { name: INDIGO, color: "#4b2aa8", mul: 2.5 }
+    - { name: VIOLET, color: "#a43aff", mul: 2.85 }
+    - { name: ROSE, color: "#ff8aa8", mul: 3.3 }
+gates:
+  - { x: 0, z: -36 }
+  - { x: 0, z: 36 }
+  - { x: -36, z: 0 }
+  - { x: 36, z: 0 }
+
+# Rocket Hammer (creator's ask 2026-11-16): a spiked wrecking ball on a chain, rocket-boosted. Savi's numbers.
+hammer:
+  damage: 3200       # about 1.5 Reapers' worth of HP per swing
+  reach: 6.5         # metres in front of the eye
+  arc: 0.55          # cos of the half-angle: about 57 degrees each side
+  cooldownMs: 900
+  lunge: 14          # m/s of forward rocket push on the swing
+  knock: 9           # how hard a struck mech is shoved
+
+# knocked mechs fly as projectiles (creator 2026-11-26): a knock of minKnock+ m/s throws it; crash damage = knock x dmgPerKnock to each mech it hits, selfShare of that to itself. my picks
+flung: { minKnock: 6, dmgPerKnock: 90, carry: 1.0, selfShare: 0.5 }
+
+# a planet's god mech is any one of its pantheon (creator 2026-11-26): a wave asking for god_<planet> draws from its pool
+godPools:
+  god_earth: [god_earth, god_earth_demeter, god_earth_persephone, god_earth_sandalphon, god_earth_adonai, god_earth_geb, god_earth_isis, god_earth_nephthys, god_earth_osiris, god_earth_psyche, god_earth_adonis, god_earth_ceres, god_earth_lakshmi]
+  god_pluto: [god_pluto, god_pluto_persephone, god_pluto_ereshkigal, god_pluto_anubis, god_pluto_yama, god_pluto_hel]
+  god_moon: [god_moon, god_moon_sin, god_moon_thoth, god_moon_hecate, god_moon_chandra, god_moon_artemis, god_moon_ishtar, god_moon_ea, god_moon_shu, god_moon_zeus, god_moon_diana, god_moon_eros, god_moon_hermanubis, god_moon_khonsu, god_moon_ganesha, god_moon_kurma]
+  god_mercury: [god_mercury, god_mercury_nabu, god_mercury_odin, god_mercury_thoth, god_mercury_anubis, god_mercury_hanuman, god_mercury_loki, god_mercury_mercury]
+  god_sun: [god_sun, god_sun_apollo, god_sun_ra, god_sun_mithras, god_sun_surya, god_sun_shamash, god_sun_osiris, god_sun_iacchus, god_sun_adonis, god_sun_hari, god_sun_krishna, god_sun_rama]
+  god_venus: [god_venus, god_venus_hathor, god_venus_ishtar, god_venus_lakshmi, god_venus_freya, god_venus_nike, god_venus_venus]
+  god_mars: [god_mars, god_mars_sekhmet, god_mars_tyr, god_mars_nergal, god_mars_horus, god_mars_kartikeya, god_mars_thor, god_mars_hades, god_mars_nephthys, god_mars_mars, god_mars_vishnu]
+  god_saturn: [god_saturn, god_saturn_ninurta, god_saturn_ptah, god_saturn_shani, god_saturn_binah, god_saturn_nephthys, god_saturn_mut, god_saturn_isis, god_saturn_cybele, god_saturn_demeter, god_saturn_rhea, god_saturn_hera, god_saturn_frigga, god_saturn_juno, god_saturn_saturn, god_saturn_hecate, god_saturn_bhavani]
+  god_uranus: [god_uranus, god_uranus_anu, god_uranus_varuna, god_uranus_tengri, god_uranus_nut]   # Savi 2026-11-27: Uranus's sky pantheon
+  god_neptune: [god_neptune, god_neptune_ea, god_neptune_njord, god_neptune_ryujin, god_neptune_mazu]   # creator 2026-11-29: Neptune has god mechs; sea gods Savi's picks
+  god_jupiter: [god_jupiter, god_jupiter_thor, god_jupiter_indra, god_jupiter_marduk, god_jupiter_amun, god_jupiter_jupiter, god_jupiter_poseidon, god_jupiter_wotan, god_jupiter_isis, god_jupiter_hathor, god_jupiter_brahma]
+
+# each god mech's minions (creator 2026-11-26): its own sworn troop plus its planet's army troop
+godMinions:
+  god_earth_lakshmi: [army_earth]
+  god_moon_kurma: [army_moon]
+  god_moon_ganesha: [army_moon]
+  god_sun_rama: [army_sun]
+  god_sun_krishna: [army_sun]
+  god_sun_hari: [army_sun]
+  god_mars_vishnu: [army_mars]
+  god_jupiter_brahma: [army_jupiter]
+  god_saturn_bhavani: [army_saturn]
+  god_earth_ceres: [army_earth]
+  god_mercury_mercury: [army_mercury]
+  god_venus_venus: [army_venus]
+  god_mars_mars: [army_mars]
+  god_saturn_hecate: [army_saturn]
+  god_saturn_saturn: [army_saturn]
+  god_saturn_juno: [army_saturn]
+  god_saturn_mut: [army_saturn]
+  god_saturn_isis: [army_saturn]
+  god_saturn_cybele: [army_saturn]
+  god_saturn_demeter: [army_saturn]
+  god_saturn_rhea: [army_saturn]
+  god_saturn_hera: [army_saturn]
+  god_saturn_frigga: [army_saturn]
+  god_jupiter_poseidon: [army_jupiter]
+  god_jupiter_wotan: [army_jupiter]
+  god_jupiter_isis: [army_jupiter]
+  god_jupiter_hathor: [army_jupiter]
+  god_mars_hades: [army_mars]
+  god_mars_nephthys: [army_mars]
+  god_sun_osiris: [army_sun]
+  god_sun_iacchus: [army_sun]
+  god_sun_adonis: [army_sun]
+  god_venus_nike: [army_venus]
+  god_mercury_loki: [army_mercury]
+  god_moon_shu: [army_moon]
+  god_moon_zeus: [army_moon]
+  god_moon_diana: [army_moon]
+  god_moon_eros: [army_moon]
+  god_moon_hermanubis: [army_moon]
+  god_moon_khonsu: [army_moon]
+  god_earth_geb: [army_earth]
+  god_earth_isis: [army_earth]
+  god_earth_nephthys: [army_earth]
+  god_earth_osiris: [army_earth]
+  god_earth_psyche: [army_earth]
+  god_earth_adonis: [army_earth]
+  god_pluto: [army_pluto]
+  god_pluto_persephone: [army_pluto]
+  god_pluto_ereshkigal: [army_pluto]
+  god_pluto_anubis: [army_pluto]
+  god_pluto_yama: [army_pluto]
+  god_pluto_hel: [army_pluto]
+  god_earth: [army_earth]
+  god_earth_demeter: [army_earth]
+  god_earth_persephone: [army_earth]
+  god_earth_sandalphon: [army_earth]
+  god_earth_adonai: [army_earth]
+  god_neptune: [minion_neptune_poseidon, army_neptune]
+  god_neptune_ea: [minion_neptune_ea, army_neptune]
+  god_neptune_njord: [minion_neptune_njord, army_neptune]
+  god_neptune_ryujin: [minion_neptune_ryujin, army_neptune]
+  god_neptune_mazu: [minion_neptune_mazu, army_neptune]
+  god_uranus: [minion_uranus_ouranos, army_uranus]
+  god_uranus_anu: [minion_uranus_anu, army_uranus]
+  god_uranus_varuna: [minion_uranus_varuna, army_uranus]
+  god_uranus_tengri: [minion_uranus_tengri, army_uranus]
+  god_uranus_nut: [minion_uranus_nut, army_uranus]
+  god_moon: [minion_moon_selene, army_moon]
+  god_moon_artemis: [minion_moon_artemis, army_moon]
+  god_moon_thoth: [minion_moon_thoth, army_moon]
+  god_moon_hecate: [minion_moon_hecate, army_moon]
+  god_moon_ishtar: [minion_moon_ishtar, army_moon]
+  god_moon_ea: [minion_moon_ea, army_moon]
+  god_moon_sin: [minion_moon_sin, army_moon]
+  god_moon_chandra: [minion_moon_chandra, army_moon]
+  god_mercury: [minion_mercury_hermes, army_mercury]
+  god_mercury_thoth: [minion_mercury_thoth, army_mercury]
+  god_mercury_nabu: [minion_mercury_nabu, army_mercury]
+  god_mercury_odin: [minion_mercury_odin, army_mercury]
+  god_mercury_anubis: [minion_mercury_anubis, army_mercury]
+  god_mercury_hanuman: [minion_mercury_hanuman, army_mercury]
+  god_venus: [minion_venus_aphrodite, army_venus]
+  god_venus_ishtar: [minion_venus_ishtar, army_venus]
+  god_venus_hathor: [minion_venus_hathor, army_venus]
+  god_venus_freya: [minion_venus_freya, army_venus]
+  god_venus_lakshmi: [minion_venus_lakshmi, army_venus]
+  god_sun: [minion_sun_helios, army_sun]
+  god_sun_apollo: [minion_sun_apollo, army_sun]
+  god_sun_healing and song: [minion_sun_healing and song, army_sun]
+  god_sun_ra: [minion_sun_ra, army_sun]
+  god_sun_shamash: [minion_sun_shamash, army_sun]
+  god_sun_surya: [minion_sun_surya, army_sun]
+  god_sun_mithras: [minion_sun_mithras, army_sun]
+  god_mars: [minion_mars_ares, army_mars]
+  god_mars_thor: [minion_mars_thor, army_mars]
+  god_mars_tyr: [minion_mars_tyr, army_mars]
+  god_mars_nergal: [minion_mars_nergal, army_mars]
+  god_mars_horus: [minion_mars_horus, army_mars]
+  god_mars_sekhmet: [minion_mars_sekhmet, army_mars]
+  god_mars_kartikeya: [minion_mars_kartikeya, army_mars]
+  god_jupiter: [minion_jupiter_zeus, army_jupiter]
+  god_jupiter_marduk: [minion_jupiter_marduk, army_jupiter]
+  god_jupiter_amun: [minion_jupiter_amun, army_jupiter]
+  god_jupiter_thor: [minion_jupiter_thor, army_jupiter]
+  god_jupiter_indra: [minion_jupiter_indra, army_jupiter]
+  god_jupiter_jupiter: [minion_jupiter_jupiter, army_jupiter]
+  god_saturn: [minion_saturn_kronos, army_saturn]
+  god_saturn_ninurta: [minion_saturn_ninurta, army_saturn]
+  god_saturn_ptah: [minion_saturn_ptah, army_saturn]
+  god_saturn_shani: [minion_saturn_shani, army_saturn]
+  god_saturn_nephthys: [minion_saturn_nephthys, army_saturn]
+  god_saturn_binah: [minion_saturn_binah, army_saturn]

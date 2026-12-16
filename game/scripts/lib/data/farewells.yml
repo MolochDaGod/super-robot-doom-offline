@@ -1,0 +1,83 @@
+# Ending farewells (creator 2026-12-01): every race met says goodbye in its home planet's sphere on the Tree of Life.
+# Four layers per goodbye: open (how the call comes in), sphere (the planet's sephira speaks), memory (what you did), close.
+# Lines are picked so neighbours never repeat; the older generic lines stay in the pool.
+open:
+  good: ["The channel opens before you hail them.", "A warm carrier wave, then a voice.", "They broadcast on every band at once, just for you.", "A gift-packet arrives first. Then the words."]
+  mid: ["A short hail, careful.", "They take a long time to answer.", "One clean signal, no ceremony.", "The voice is polite and a little tired."]
+  bad: ["The hail comes in cold.", "Only text. No voice.", "A warning tone, then the message.", "They answer on the emergency band. On purpose."]
+generic:
+  good: ["\"Our sky is yours whenever you pass. Fly safe, Arcadia.\"", "\"We will tell our children about the mechs that kept their word.\"", "\"Call, and we come. That is the whole of it.\"", "\"You left our space quieter than you found it. Thank you.\""]
+  mid: ["\"Strange pilots. Good luck out there.\"", "\"We are still deciding about you. Come back and help us decide.\"", "\"The channel stays open. Use it.\""]
+  bad: ["\"Do not come back.\" The channel clicks shut.", "\"We remember what you did.\"", "Static. They never answer the last hail."]
+memory:
+  good: ["They still talk about when you said: {last}", "Someone kept a recording of your answer: {last}", "{n} talk{s}, and every one went better than the last."]
+  mid: ["{n} talk{s}. They are still thinking about the last one.", "Your answer, {last}, is pinned on a wall somewhere. Nobody agrees what it meant."]
+  bad: ["{n} talk{s}, and none of them landed.", "They quote you back, flatly: {last}"]
+close:
+  good: ["The signal fades out slow, like a wave goodbye.", "They leave a beacon lit on your old route.", "\"Until the next sky.\"", "Their flag dips once on the scanner."]
+  mid: ["The channel stays open a moment longer than it needs to.", "\"Fly carefully.\"", "Click. Then quiet."]
+  bad: ["The line goes dead mid-word.", "They log you as a hazard and close the channel.", "Nothing else. Just the hum of the Arcadia."]
+spheres:
+  neptune:
+    name: "KETHER · the crown"
+    good: ["\"Everything returns to the one ocean. You were never apart from it, pilot.\"", "\"The crown is not worn, it is given away. You gave everything.\"", "\"Before the first wave there was light. You carry some of it now.\""]
+    mid: ["\"The source is patient. It will wait for you to understand.\"", "\"One drop, one ocean. You are still learning which you are.\""]
+    bad: ["\"Even you came from the light. You will go back to it.\"", "\"The deep forgets nothing, and forgives slowly.\""]
+  uranus:
+    name: "CHOKMAH · wisdom"
+    good: ["\"The first spark is the hardest. You struck it. Keep it lit.\"", "\"You moved before the storm knew it was a storm. That is wisdom.\"", "\"Pure force, aimed well. We have rarely seen it.\""]
+    mid: ["\"Lightning teaches fast. You are still learning.\"", "\"A flash of insight is not a plan. Find the plan.\""]
+    bad: ["\"A spark with no aim burns the house down. Think on that.\"", "\"Raw force and no sense. We have enough storms here.\""]
+  saturn:
+    name: "BINAH · understanding"
+    good: ["\"Time gave you shape, and you held it. We will remember the form you kept.\"", "\"You understood the limit and honoured it. That is rare.\"", "\"The great mother of forms says: well made, pilot.\""]
+    mid: ["\"Every road has its limit. You found some of ours.\"", "\"Form takes time. Give yourself more of it.\""]
+    bad: ["\"The sea of sorrow is deep. You added to it.\"", "\"Time judges slowly. It has already started on you.\""]
+  jupiter:
+    name: "CHESED · mercy"
+    good: ["\"Our tables are always set for you. Eat, then go save someone.\"", "\"Mercy given comes back doubled. Here is your share.\"", "\"The greenhouses bloomed the week you left. We named a row after you.\""]
+    mid: ["\"Mercy is a gift, not a debt. Spend it well.\"", "\"Plenty to share. Come hungry next time.\""]
+    bad: ["\"Even our kindness has an end. You found it.\"", "\"The harvest is not for those who trample it.\""]
+  mars:
+    name: "GEBURAH · strength"
+    good: ["\"You cut only what had to be cut. That is true strength. Salute.\"", "\"Severity with a heart. You would make a fine officer.\"", "\"The red planet stands at attention for you.\""]
+    mid: ["\"Discipline first. You are close.\"", "\"Strength without judgment is noise. Work on the judgment.\""]
+    bad: ["\"Judgment is coming for you, and it will be fair.\"", "\"We do not forgive wasted force.\""]
+  sun:
+    name: "TIPHARETH · beauty"
+    good: ["\"You gave and did not count the cost. The heart of the system thanks you.\"", "\"Balance between every sphere. You held it, for a moment. Beautiful.\"", "\"The sacrifice was seen. The light remembers.\""]
+    mid: ["\"Balance is a hard thing to hold. Hold it longer.\"", "\"The heart is in the middle for a reason. Stay near it.\""]
+    bad: ["\"The light sees what you are. It does not look away.\"", "\"No harmony in you yet. The Sun can wait.\""]
+  venus:
+    name: "NETZACH · victory"
+    good: ["\"You fought like love fights: for something, never against. Come home to us.\"", "\"Every song we write this year has your ship in it.\"", "\"Victory, and still kind. That is the art of it.\""]
+    mid: ["\"Feel it first, pilot. The rest follows.\"", "\"The garden is open. Learn to walk in it gently.\""]
+    bad: ["\"Beauty does not forgive easily. Neither do we.\"", "\"You won. You did not win us.\""]
+  mercury:
+    name: "HOD · splendour"
+    good: ["\"We wrote every word you said down. Twice. Thank you, truly!\"", "\"Your flight logs are now required reading. Congratulations!\"", "\"The next tech patch has your callsign in the credits.\""]
+    mid: ["\"We are still running the numbers on you. Results soon. Probably.\"", "\"Interesting data. Inconclusive. Please return for more data.\""]
+    bad: ["\"Our records are precise. So is what they say about you.\"", "\"We have filed a very polite complaint.\""]
+  earth:
+    name: "MALKUTH · the kingdom"
+    good: ["\"The ground under you is home. Plant something when you land.\"", "\"Farms, communes, barracks: everyone set a plate for you.\"", "\"The kingdom is the world made real. You kept it real.\""]
+    mid: ["\"Earth holds everyone. Even you.\"", "\"Come down and get your hands dirty sometime.\""]
+    bad: ["\"The kingdom remembers who walked on it hard.\"", "\"Wipe your feet before you land.\""]
+  moon:
+    name: "YESOD · foundation"
+    good: ["\"We dreamed you before you came. The dream was right.\"", "\"Every foundation needs one true stone. You were ours.\"", "\"The elven city sings your name at moonrise.\""]
+    mid: ["\"Reflections lie a little. Look again.\"", "\"The tide pulls both ways. Choose a side.\""]
+    bad: ["\"Your shadow falls long on the Moon.\"", "\"We dreamed of you too. It was not a good dream.\""]
+  pluto:
+    name: "DAATH · the hidden door"
+    good: ["\"Few come back from the edge. You did. Keep the secret.\"", "\"Knowledge earned in the dark. Carry it gently.\"", "\"The hidden door opens a little wider for you.\""]
+    mid: ["\"The door is open. You choose if you walk through.\"", "\"Some things you know now cannot be unknown.\""]
+    bad: ["\"Some knowledge burns. You will learn which.\"", "\"The abyss looked back. It did not like you.\""]
+ally:
+  - "\"Same time next war?\""
+  - "\"I owe you one. Two, maybe.\""
+  - "\"Proud to fly on your wing, pilot.\""
+  - "\"Next round's on me when we're home.\""
+  - "\"Still in one piece. Wasn't sure we'd say that.\""
+  - "\"You covered me at the gate. I won't forget it.\""
+  - "\"Call sign's yours if you ever need a wingman.\""

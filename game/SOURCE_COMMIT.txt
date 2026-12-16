@@ -1,0 +1,1 @@
+cdc626d6f4e6969cf1b236801abfbc7d86df4471 2026-12-16T08:40:59Z refreshed the guide for outside agents (AGENTS.md, CLAUDE.md, .spawn/)

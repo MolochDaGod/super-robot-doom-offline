@@ -1,0 +1,18 @@
+# ARCADE (creator 2026-11-23): the campaign ladder, Neptune to the Moon, Doom-style.
+# Space is a ground battlefield floating in the dark, stars above and below (creator 2026-11-23).
+atmosphere:
+  sky: { kind: color, color: "#000003" }   # space is black (creator 2026-12-01)
+  stars: { density: 1, enabled: true, milkyWay: 1 }
+  moon: { intensity: 0.3 }
+  clouds: { enabled: false }
+  fog: { kind: linear, near: 20000, far: 40000, color: "#000003" }
+  look: { script: scripts/look-default.js }
+  timeOfDay: 0.5
+defaultSpawnPoint: { x: 0, y: 1, z: 6 }
+defaultSpawnRotation: { yaw: 0 }
+gravity: { x: 0, y: -24, z: 0 }
+mode: 3d
+terrain:
+  kind: "off"
+worldBounds:
+  bottom: -90

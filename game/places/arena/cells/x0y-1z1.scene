@@ -1,0 +1,932 @@
+# spawn-scene v2 yaml x0y-1z1
+deckpit_norich:
+  behavior: scripts/office-pilot.js
+  feetPosition: {x: -1, y: -59.85, z: 94}
+  id: deckpit_norich
+  layout: {box: {max: {x: 0.35, y: 2.25, z: 0.85}, min: {x: -0.35, y: 0, z: -0.85}}}
+  model: cdn/model-centaur-norich-older-man-white-beard-white-crested-hair-long-black-dreadlocks-modern-dark-green-jacket-red-shirt-large-hilted-longsword-in-scabbard-strapped-across-back-black-and-white-pinto-horse-body.glb
+  state: {home: {x: 0, y: -59.85, z: 98}, pokeMs: 5200, rig: false, speed: 0.6, stops: [{face: 180, x: -1.5, z: -6}, {face: 250, x: -3, z: 1.5}, {face: 160, x: 1.5, z: 4.5}, {face: 120, x: 4, z: -3}, {face: 180, x: 0, z: -11}]}
+deckpit_pilot:
+  behavior: scripts/office-pilot.js
+  feetPosition: {x: 2, y: -59.85, z: 104}
+  id: deckpit_pilot
+  model: cdn/model-young-mech-pilot-in-orange-flight-suit-no-helmet.glb
+  scale: 0.85
+  state: {home: {x: 0, y: -59.85, z: 98}, pokeMs: 3200, speed: 0.9, stops: [{face: 200, x: 2.3, z: 5.6}, {face: 260, x: -2.5, z: 2.2}, {face: 30, x: 0.5, z: -4}, {face: 90, x: 4.3, z: 1.4}, {face: 0, x: -1, z: 7}]}
+deckpit_scientist:
+  behavior: scripts/office-pilot.js
+  feetPosition: {x: -2, y: -59.85, z: 92}
+  id: deckpit_scientist
+  model: cdn/model-western-realistic-woman-scientist-long-white-lab-coat-over-dark-bodysuit-glasses-holding-tablet.glb
+  state: {home: {x: 0, y: -59.85, z: 98}, pokeMs: 4200, speed: 0.7, stops: [{face: 170, x: -2, z: -5.5}, {face: 270, x: -3.3, z: 1}, {face: 200, x: 1, z: 3.8}, {face: 100, x: 3.5, z: -2.5}]}
+rec_deck_pit:
+  behavior: scripts/rec-sky.js
+  castShadow: true
+  children: [{feetPosition: {x: -4, y: 0, z: -7.75}, id: archTrimL, material: {color: "#c9a24a", metalness: 0.9, roughness: 0.3}, primitive: {depth: 0.1, height: 6, kind: box, width: 0.2}}, {feetPosition: {x: 4, y: 0, z: -7.75}, id: archTrimR, material: {color: "#c9a24a", metalness: 0.9, roughness: 0.3}, primitive: {depth: 0.1, height: 6, kind: box, width: 0.2}}, {feetPosition: {x: 0, y: 5.9, z: -7.75}, id: archTrimT, material: {color: "#c9a24a", metalness: 0.9, roughness: 0.3}, primitive: {depth: 0.1, height: 0.2, kind: box, width: 8.2}}, {feetPosition: {x: 0, y: 0.2, z: -7.6}, id: rail, material: {color: oklch(0.85 0.06 220 / 0.3), metalness: 0.9, opacity: 0.3, roughness: 0.05, transparent: true}, primitive: {depth: 0.05, height: 1.1, kind: box, width: 8}}, {feetPosition: {x: 0, y: 1.3, z: -7.6}, id: railTop, material: {color: "#c9a24a", metalness: 0.9, roughness: 0.3}, primitive: {depth: 0.1, height: 0.06, kind: box, width: 8}}, {feetPosition: {x: 0, y: 0, z: -9}, id: step, material: {color: "#222a3a", metalness: 0.6, roughness: 0.45}, primitive: {depth: 1.6, height: 0.4, kind: box, width: 8}}, {feetPosition: {x: 0, y: 0.4, z: -13}, id: bFloor, material: {color: "#1a2030", metalness: 0.6, roughness: 0.4}, primitive: {depth: 10, height: 0.2, kind: box, width: 24}}, {feetPosition: {x: -12, y: 0.4, z: -13}, id: bWallL, material: {color: "#45506a", metalness: 0.6, roughness: 0.45}, primitive: {depth: 10, height: 8.6, kind: box, width: 0.3}}, {feetPosition: {x: 12, y: 0.4, z: -13}, id: bWallR, material: {color: "#45506a", metalness: 0.6, roughness: 0.45}, primitive: {depth: 10, height: 8.6, kind: box, width: 0.3}}, {feetPosition: {x: 0, y: 9, z: -13}, id: bCeil, material: {color: "#222a3a", metalness: 0.6, roughness: 0.45}, primitive: {depth: 10, height: 0.3, kind: box, width: 24}}, {feetPosition: {x: 0, y: 2, z: -17.9}, id: screen, material: {color: "#04081a", emissive: "#0a1840", emissiveIntensity: 1, roughness: 0.6}, primitive: {depth: 0.2, height: 6, kind: box, width: 16}}, {feetPosition: {x: 0, y: 1.8, z: -18}, id: screenFrame, material: {color: "#c9a24a", metalness: 0.9, roughness: 0.3}, primitive: {depth: 0.1, height: 6.4, kind: box, width: 16.6}}, {feetPosition: {x: 3.5, y: 3.2, z: -17.6}, id: neptuneView, material: {color: "#2a64ff", emissive: "#3a7bff", emissiveIntensity: 1.3, roughness: 0.6}, primitive: {kind: sphere, radius: 1.9}}, {feetPosition: {x: 3.5, y: 5.1, z: -17.6}, id: neptuneRing, material: {color: "#9ad8ff", emissive: "#9ad8ff", emissiveIntensity: 1.5, roughness: 0.6}, primitive: {kind: torus, radius: 2.8, tube: 0.04}, rotation: {pitch: 75, roll: 12}}, {feetPosition: {x: -7, y: 0.6, z: -14.5}, id: con0, material: {color: "#2a3446", metalness: 0.6, roughness: 0.6}, primitive: {depth: 0.8, height: 1, kind: box, width: 2.2}}, {feetPosition: {x: -7, y: 1.6, z: -14.7}, id: conScr0, material: {color: "#0a2030", emissive: "#ffb04a", emissiveIntensity: 1.4, roughness: 0.6}, primitive: {depth: 0.6, height: 0.05, kind: box, width: 2}, rotation: {pitch: -25}}, {feetPosition: {x: -3.5, y: 0.6, z: -14.5}, id: con1, material: {color: "#2a3446", metalness: 0.6, roughness: 0.6}, primitive: {depth: 0.8, height: 1, kind: box, width: 2.2}}, {feetPosition: {x: -3.5, y: 1.6, z: -14.7}, id: conScr1, material: {color: "#0a2030", emissive: "#3ae0ff", emissiveIntensity: 1.4, roughness: 0.6}, primitive: {depth: 0.6, height: 0.05, kind: box, width: 2}, rotation: {pitch: -25}}, {feetPosition: {x: 3.5, y: 0.6, z: -14.5}, id: con2, material: {color: "#2a3446", metalness: 0.6, roughness: 0.6}, primitive: {depth: 0.8, height: 1, kind: box, width: 2.2}}, {feetPosition: {x: 3.5, y: 1.6, z: -14.7}, id: conScr2, material: {color: "#0a2030", emissive: "#ffb04a", emissiveIntensity: 1.4, roughness: 0.6}, primitive: {depth: 0.6, height: 0.05, kind: box, width: 2}, rotation: {pitch: -25}}, {feetPosition: {x: 7, y: 0.6, z: -14.5}, id: con3, material: {color: "#2a3446", metalness: 0.6, roughness: 0.6}, primitive: {depth: 0.8, height: 1, kind: box, width: 2.2}}, {feetPosition: {x: 7, y: 1.6, z: -14.7}, id: conScr3, material: {color: "#0a2030", emissive: "#3ae0ff", emissiveIntensity: 1.4, roughness: 0.6}, primitive: {depth: 0.6, height: 0.05, kind: box, width: 2}, rotation: {pitch: -25}}, {feetPosition: {x: 0, y: 0.6, z: -12}, id: chairSeat, material: {color: "#1a2a5a", roughness: 0.6}, primitive: {depth: 1.2, height: 0.7, kind: box, width: 1.4}}, {feetPosition: {x: 0, y: 1.3, z: -11.45}, id: chairBack, material: {color: "#1a2a5a", roughness: 0.6}, primitive: {depth: 0.25, height: 1.6, kind: box, width: 1.4}}, {feetPosition: {x: 0, y: 2.9, z: -11.45}, id: chairTrim, material: {color: "#c9a24a", metalness: 0.9, roughness: 0.3}, primitive: {depth: 0.3, height: 0.1, kind: box, width: 1.5}}, {feetPosition: {x: 0, y: 4, z: -14}, id: bridgeGlow, light: {color: "#5ab0ff", distance: 14, intensity: 2.5, kind: point}}, {feetPosition: {x: 0, y: 2, z: -14.2}, id: conGlow, light: {color: "#ffb870", distance: 8, intensity: 1.2, kind: point}}, {feetPosition: {x: 2, y: 11.5, z: 8}, id: skyLight, light: {aim: {x: 2, y: -60, z: 98}, angle: 70, color: "#bcd8ff", distance: 34, intensity: 16, kind: spot, penumbra: 0.8, shadow: {enabled: true}}}, {feetPosition: {x: 8, y: 6, z: 14}, id: warmFill, light: {color: "#ffd9a0", distance: 20, intensity: 2.5, kind: point}}]
+  feetPosition: {x: 0, y: -60, z: 90}
+  id: rec_deck_pit
+  receiveShadow: true
+rec_deck_pit/basket:
+  feetPosition: {x: 2.4, y: 0.17, z: 13.2}
+  id: rec_deck_pit/basket
+  material: {color: "#a07a3a", roughness: 0.9}
+  parent: rec_deck_pit
+  primitive: {height: 0.3, kind: cylinder, radiusBottom: 0.26, radiusTop: 0.32}
+rec_deck_pit/berries0:
+  feetPosition: {x: 12.281543731689453, y: 0.15, z: 1.9797463417053223}
+  id: rec_deck_pit/berries0
+  material: {roughness: 0.3}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {alt: oklch(0.5 0.2 20), base: 0.1, color: oklch(0.5 0.2 20), fallen: 0, h: 1.4, n: 10, r: 0.06, spread: 1}, script: scripts/fruit-crown.js, seed: 200}
+rec_deck_pit/berries1:
+  feetPosition: {x: 12.699511528015137, y: 0.15, z: 5.830451488494873}
+  id: rec_deck_pit/berries1
+  material: {roughness: 0.3}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {alt: oklch(0.5 0.2 20), base: 0.1, color: oklch(0.35 0.15 285), fallen: 0, h: 1.4, n: 10, r: 0.06, spread: 1}, script: scripts/fruit-crown.js, seed: 201}
+rec_deck_pit/berries10:
+  feetPosition: {x: 4.29166841506958, y: 0.15, z: -2.7190139293670654}
+  id: rec_deck_pit/berries10
+  material: {roughness: 0.3}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {alt: oklch(0.5 0.2 20), base: 0.1, color: oklch(0.5 0.2 20), fallen: 0, h: 1.4, n: 10, r: 0.06, spread: 1}, script: scripts/fruit-crown.js, seed: 210}
+rec_deck_pit/berries11:
+  feetPosition: {x: -10.54516315460205, y: 0.15, z: 4.82412576675415}
+  id: rec_deck_pit/berries11
+  material: {roughness: 0.3}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {alt: oklch(0.5 0.2 20), base: 0.1, color: oklch(0.35 0.15 285), fallen: 0, h: 1.4, n: 10, r: 0.06, spread: 1}, script: scripts/fruit-crown.js, seed: 211}
+rec_deck_pit/berries12:
+  feetPosition: {x: -7.89432430267334, y: 0.15, z: 21.461153030395508}
+  id: rec_deck_pit/berries12
+  material: {roughness: 0.3}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {alt: oklch(0.5 0.2 20), base: 0.1, color: oklch(0.5 0.2 20), fallen: 0, h: 1.4, n: 10, r: 0.06, spread: 1}, script: scripts/fruit-crown.js, seed: 212}
+rec_deck_pit/berries13:
+  feetPosition: {x: 16.54754066467285, y: 0.15, z: 20.195716857910156}
+  id: rec_deck_pit/berries13
+  material: {roughness: 0.3}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {alt: oklch(0.5 0.2 20), base: 0.1, color: oklch(0.35 0.15 285), fallen: 0, h: 1.4, n: 10, r: 0.06, spread: 1}, script: scripts/fruit-crown.js, seed: 213}
+rec_deck_pit/berries2:
+  feetPosition: {x: -17.590986251831055, y: 0.15, z: 21.622499465942383}
+  id: rec_deck_pit/berries2
+  material: {roughness: 0.3}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {alt: oklch(0.5 0.2 20), base: 0.1, color: oklch(0.5 0.2 20), fallen: 0, h: 1.4, n: 10, r: 0.06, spread: 1}, script: scripts/fruit-crown.js, seed: 202}
+rec_deck_pit/berries3:
+  feetPosition: {x: -13.124637603759766, y: 0.15, z: -2.605300188064575}
+  id: rec_deck_pit/berries3
+  material: {roughness: 0.3}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {alt: oklch(0.5 0.2 20), base: 0.1, color: oklch(0.35 0.15 285), fallen: 0, h: 1.4, n: 10, r: 0.06, spread: 1}, script: scripts/fruit-crown.js, seed: 203}
+rec_deck_pit/berries4:
+  feetPosition: {x: 6.5976362228393555, y: 0.15, z: 13.711060523986816}
+  id: rec_deck_pit/berries4
+  material: {roughness: 0.3}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {alt: oklch(0.5 0.2 20), base: 0.1, color: oklch(0.5 0.2 20), fallen: 0, h: 1.4, n: 10, r: 0.06, spread: 1}, script: scripts/fruit-crown.js, seed: 204}
+rec_deck_pit/berries5:
+  feetPosition: {x: -12.639936447143555, y: 0.15, z: 5.753552436828613}
+  id: rec_deck_pit/berries5
+  material: {roughness: 0.3}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {alt: oklch(0.5 0.2 20), base: 0.1, color: oklch(0.35 0.15 285), fallen: 0, h: 1.4, n: 10, r: 0.06, spread: 1}, script: scripts/fruit-crown.js, seed: 205}
+rec_deck_pit/berries6:
+  feetPosition: {x: -17.158700942993164, y: 0.15, z: 16.33374786376953}
+  id: rec_deck_pit/berries6
+  material: {roughness: 0.3}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {alt: oklch(0.5 0.2 20), base: 0.1, color: oklch(0.5 0.2 20), fallen: 0, h: 1.4, n: 10, r: 0.06, spread: 1}, script: scripts/fruit-crown.js, seed: 206}
+rec_deck_pit/berries7:
+  feetPosition: {x: 1.932308554649353, y: 0.15, z: 11.972627639770508}
+  id: rec_deck_pit/berries7
+  material: {roughness: 0.3}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {alt: oklch(0.5 0.2 20), base: 0.1, color: oklch(0.35 0.15 285), fallen: 0, h: 1.4, n: 10, r: 0.06, spread: 1}, script: scripts/fruit-crown.js, seed: 207}
+rec_deck_pit/berries8:
+  feetPosition: {x: -14.7200288772583, y: 0.15, z: 2.4386978149414062}
+  id: rec_deck_pit/berries8
+  material: {roughness: 0.3}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {alt: oklch(0.5 0.2 20), base: 0.1, color: oklch(0.5 0.2 20), fallen: 0, h: 1.4, n: 10, r: 0.06, spread: 1}, script: scripts/fruit-crown.js, seed: 208}
+rec_deck_pit/berries9:
+  feetPosition: {x: 2.998196601867676, y: 0.15, z: 1.000919222831726}
+  id: rec_deck_pit/berries9
+  material: {roughness: 0.3}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {alt: oklch(0.5 0.2 20), base: 0.1, color: oklch(0.35 0.15 285), fallen: 0, h: 1.4, n: 10, r: 0.06, spread: 1}, script: scripts/fruit-crown.js, seed: 209}
+rec_deck_pit/bf0:
+  feetPosition: {x: 2.3, y: 0.42, z: 13.1}
+  id: rec_deck_pit/bf0
+  material: {color: "#d8322a", roughness: 0.35}
+  parent: rec_deck_pit
+  primitive: {heightSegments: 8, kind: sphere, radius: 0.12, widthSegments: 12}
+rec_deck_pit/bf1:
+  feetPosition: {x: 2.5, y: 0.42, z: 13.3}
+  id: rec_deck_pit/bf1
+  material: {color: "#ff8a1a", roughness: 0.35}
+  parent: rec_deck_pit
+  primitive: {heightSegments: 8, kind: sphere, radius: 0.12, widthSegments: 12}
+rec_deck_pit/bf2:
+  feetPosition: {x: 2.45, y: 0.42, z: 13}
+  id: rec_deck_pit/bf2
+  material: {color: "#d8322a", roughness: 0.35}
+  parent: rec_deck_pit
+  primitive: {heightSegments: 8, kind: sphere, radius: 0.12, widthSegments: 12}
+rec_deck_pit/bf3:
+  feetPosition: {x: 2.35, y: 0.42, z: 13.35}
+  id: rec_deck_pit/bf3
+  material: {color: "#e8b02a", roughness: 0.35}
+  parent: rec_deck_pit
+  primitive: {heightSegments: 8, kind: sphere, radius: 0.12, widthSegments: 12}
+rec_deck_pit/blanket:
+  feetPosition: {x: 2, y: 0.15, z: 13}
+  id: rec_deck_pit/blanket
+  material: {color: "#2a4aa0", roughness: 0.95}
+  parent: rec_deck_pit
+  primitive: {depth: 1.8, height: 0.02, kind: box, width: 2.4}
+  rotation: 18
+rec_deck_pit/blob0:
+  behavior: scripts/float-bob.js
+  castShadow: false
+  feetPosition: {x: -4.5, y: 8.2, z: 8}
+  id: rec_deck_pit/blob0
+  material: {kind: scripted, params: {alpha: 0.4}, script: scripts/mat-deck-water.js}
+  parent: rec_deck_pit
+  primitive: {heightSegments: 8, kind: sphere, radius: 0.7, widthSegments: 16}
+  receiveShadow: false
+  scale: {x: 1, y: 0.55, z: 1}
+  state: {amp: 0.4, period: 3}
+rec_deck_pit/blob1:
+  behavior: scripts/float-bob.js
+  castShadow: false
+  feetPosition: {x: -11, y: 9, z: 12.5}
+  id: rec_deck_pit/blob1
+  material: {kind: scripted, params: {alpha: 0.4}, script: scripts/mat-deck-water.js}
+  parent: rec_deck_pit
+  primitive: {heightSegments: 8, kind: sphere, radius: 0.9, widthSegments: 16}
+  receiveShadow: false
+  scale: {x: 1, y: 0.55, z: 1}
+  state: {amp: 0.4, period: 3.5}
+rec_deck_pit/blob2:
+  behavior: scripts/float-bob.js
+  castShadow: false
+  feetPosition: {x: -6, y: 4.5, z: 14}
+  id: rec_deck_pit/blob2
+  material: {kind: scripted, params: {alpha: 0.4}, script: scripts/mat-deck-water.js}
+  parent: rec_deck_pit
+  primitive: {heightSegments: 8, kind: sphere, radius: 0.5, widthSegments: 16}
+  receiveShadow: false
+  scale: {x: 1, y: 0.55, z: 1}
+  state: {amp: 0.4, period: 4}
+rec_deck_pit/blob3:
+  behavior: scripts/float-bob.js
+  castShadow: false
+  feetPosition: {x: 3, y: 7.5, z: 4}
+  id: rec_deck_pit/blob3
+  material: {kind: scripted, params: {alpha: 0.4}, script: scripts/mat-deck-water.js}
+  parent: rec_deck_pit
+  primitive: {heightSegments: 8, kind: sphere, radius: 0.8, widthSegments: 16}
+  receiveShadow: false
+  scale: {x: 1, y: 0.55, z: 1}
+  state: {amp: 0.4, period: 4.5}
+rec_deck_pit/blob4:
+  behavior: scripts/float-bob.js
+  castShadow: false
+  feetPosition: {x: 8, y: 9.5, z: 12}
+  id: rec_deck_pit/blob4
+  material: {kind: scripted, params: {alpha: 0.4}, script: scripts/mat-deck-water.js}
+  parent: rec_deck_pit
+  primitive: {heightSegments: 8, kind: sphere, radius: 1.1, widthSegments: 16}
+  receiveShadow: false
+  scale: {x: 1, y: 0.55, z: 1}
+  state: {amp: 0.4, period: 5}
+rec_deck_pit/blob5:
+  behavior: scripts/float-bob.js
+  castShadow: false
+  feetPosition: {x: -14, y: 5.5, z: 6}
+  id: rec_deck_pit/blob5
+  material: {kind: scripted, params: {alpha: 0.4}, script: scripts/mat-deck-water.js}
+  parent: rec_deck_pit
+  primitive: {heightSegments: 8, kind: sphere, radius: 0.6, widthSegments: 16}
+  receiveShadow: false
+  scale: {x: 1, y: 0.55, z: 1}
+  state: {amp: 0.4, period: 5.5}
+rec_deck_pit/bloom:
+  feetPosition: {x: 0, y: 0.15, z: 8}
+  id: rec_deck_pit/bloom
+  material: {roughness: 0.7, side: double}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {d: 30, flowers: 160, holeR: 4.6, holeX: -8, holeZ: 2, tufts: 220, w: 38}, script: scripts/meadow-bloom.js, seed: 3}
+rec_deck_pit/bush0:
+  feetPosition: {x: 12.281543755103623, y: -0.6, z: 1.9797463547344067}
+  id: rec_deck_pit/bush0
+  material: {alphaTest: 0.5}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {h: 3, kind: orange}, script: scripts/tree.js, seed: 40}
+  rotation: 243.2729050904852
+  scale: 0.55
+rec_deck_pit/bush1:
+  feetPosition: {x: 12.699511279677743, y: -0.6, z: 5.830451354771132}
+  id: rec_deck_pit/bush1
+  material: {alphaTest: 0.5}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {h: 3, kind: orange}, script: scripts/tree.js, seed: 41}
+  rotation: 129.05279551122933
+  scale: 0.55
+rec_deck_pit/bush10:
+  feetPosition: {x: 4.291668527895432, y: -0.6, z: -2.71901383843227}
+  id: rec_deck_pit/bush10
+  material: {alphaTest: 0.5}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {h: 3, kind: orange}, script: scripts/tree.js, seed: 50}
+  rotation: 180.42725133729505
+  scale: 0.55
+rec_deck_pit/bush11:
+  feetPosition: {x: -10.54516351248378, y: -0.6, z: 4.824125690769463}
+  id: rec_deck_pit/bush11
+  material: {alphaTest: 0.5}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {h: 3, kind: orange}, script: scripts/tree.js, seed: 51}
+  rotation: 50.65429360170583
+  scale: 0.55
+rec_deck_pit/bush12:
+  feetPosition: {x: -7.894324406000937, y: -0.6, z: 21.46115394237505}
+  id: rec_deck_pit/bush12
+  material: {alphaTest: 0.5}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {h: 3, kind: orange}, script: scripts/tree.js, seed: 52}
+  rotation: 57.281083416790274
+  scale: 0.55
+rec_deck_pit/bush13:
+  feetPosition: {x: 16.547540835359854, y: -0.6, z: 20.19571602493325}
+  id: rec_deck_pit/bush13
+  material: {alphaTest: 0.5}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {h: 3, kind: orange}, script: scripts/tree.js, seed: 53}
+  rotation: 278.0594199700558
+  scale: 0.55
+rec_deck_pit/bush2:
+  feetPosition: {x: -17.590986493784463, y: -0.6, z: 21.622499165880726}
+  id: rec_deck_pit/bush2
+  material: {alphaTest: 0.5}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {h: 3, kind: orange}, script: scripts/tree.js, seed: 42}
+  rotation: 240.1259705052366
+  scale: 0.55
+rec_deck_pit/bush3:
+  feetPosition: {x: -13.124637703934981, y: -0.6, z: -2.605300306158746}
+  id: rec_deck_pit/bush3
+  material: {alphaTest: 0.5}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {h: 3, kind: orange}, script: scripts/tree.js, seed: 43}
+  rotation: 145.4617786339772
+  scale: 0.55
+rec_deck_pit/bush4:
+  feetPosition: {x: 6.59763603871578, y: -0.6, z: 13.711060505225817}
+  id: rec_deck_pit/bush4
+  material: {alphaTest: 0.5}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {h: 3, kind: orange}, script: scripts/tree.js, seed: 44}
+  rotation: 208.4761406520736
+  scale: 0.55
+rec_deck_pit/bush5:
+  feetPosition: {x: -12.63993629936126, y: -0.6, z: 5.753552289564885}
+  id: rec_deck_pit/bush5
+  material: {alphaTest: 0.5}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {h: 3, kind: orange}, script: scripts/tree.js, seed: 45}
+  rotation: 284.93789855620724
+  scale: 0.55
+rec_deck_pit/bush6:
+  feetPosition: {x: -17.15870026459857, y: -0.6, z: 16.33374816287949}
+  id: rec_deck_pit/bush6
+  material: {alphaTest: 0.5}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {h: 3, kind: orange}, script: scripts/tree.js, seed: 46}
+  rotation: 202.4115332972312
+  scale: 0.55
+rec_deck_pit/bush7:
+  feetPosition: {x: 1.9323086123598294, y: -0.6, z: 11.972627500525036}
+  id: rec_deck_pit/bush7
+  material: {alphaTest: 0.5}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {h: 3, kind: orange}, script: scripts/tree.js, seed: 47}
+  rotation: 24.211878508428057
+  scale: 0.55
+rec_deck_pit/bush8:
+  feetPosition: {x: -14.72002881985159, y: -0.6, z: 2.4386977187538044}
+  id: rec_deck_pit/bush8
+  material: {alphaTest: 0.5}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {h: 3, kind: orange}, script: scripts/tree.js, seed: 48}
+  rotation: 238.2524577333836
+  scale: 0.55
+rec_deck_pit/bush9:
+  feetPosition: {x: 2.9981966321348175, y: -0.6, z: 1.0009192335423638}
+  id: rec_deck_pit/bush9
+  material: {alphaTest: 0.5}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {h: 3, kind: orange}, script: scripts/tree.js, seed: 49}
+  rotation: 142.13244595664202
+  scale: 0.55
+rec_deck_pit/cupA:
+  feetPosition: {x: 1.4, y: 0.17, z: 12.6}
+  id: rec_deck_pit/cupA
+  material: {color: "#e8e0d0", roughness: 0.6}
+  parent: rec_deck_pit
+  primitive: {height: 0.1, kind: cylinder, radiusBottom: 0.04, radiusTop: 0.05}
+rec_deck_pit/cupB:
+  feetPosition: {x: 1.2, y: 0.17, z: 13.4}
+  id: rec_deck_pit/cupB
+  material: {color: "#e8e0d0", roughness: 0.6}
+  parent: rec_deck_pit
+  primitive: {height: 0.1, kind: cylinder, radiusBottom: 0.04, radiusTop: 0.05}
+  rotation: {roll: 90}
+rec_deck_pit/dayDome:
+  castShadow: false
+  feetPosition: {x: 0, y: -16, z: 8}
+  id: rec_deck_pit/dayDome
+  material: {depthWrite: false, opacity: 0, side: back, texture: /cdn/value.ad82d928429e4d01fd6afd8fa7d8f6971ebac4af9ad2391c7c9ed110d5502a29.webp, transparent: true, unlit: true}
+  parent: rec_deck_pit
+  primitive: {heightSegments: 24, kind: sphere, radius: 44, widthSegments: 48}
+  receiveShadow: false
+rec_deck_pit/floatLake:
+  behavior: scripts/float-bob.js
+  castShadow: false
+  feetPosition: {x: -8, y: 6.5, z: 10}
+  id: rec_deck_pit/floatLake
+  material: {kind: scripted, params: {alpha: 0.45}, script: scripts/mat-deck-water.js}
+  parent: rec_deck_pit
+  primitive: {heightSegments: 16, kind: sphere, radius: 2.8, widthSegments: 32}
+  receiveShadow: false
+  scale: {x: 1, y: 0.32, z: 1}
+  state: {amp: 0.3, period: 4}
+rec_deck_pit/floor:
+  feetPosition: {x: 0, y: -0.2, z: 8}
+  id: rec_deck_pit/floor
+  material: {color: "#2a3242", metalness: 0.55, roughness: 0.6}
+  parent: rec_deck_pit
+  primitive: {depth: 32, height: 0.2, kind: box, width: 40}
+rec_deck_pit/fruit0:
+  feetPosition: {x: -15, y: 0.15, z: 3}
+  id: rec_deck_pit/fruit0
+  material: {roughness: 0.4}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {alt: oklch(0.8 0.16 85), base: 0.28, color: oklch(0.55 0.2 28), fallen: 4, h: 6.5, n: 16, r: 0.14, spread: 1}, script: scripts/fruit-crown.js, seed: 100}
+rec_deck_pit/fruit1:
+  feetPosition: {x: -11, y: 0.15, z: 18}
+  id: rec_deck_pit/fruit1
+  material: {roughness: 0.4}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {alt: oklch(0.55 0.18 10), base: 0.2, color: oklch(0.42 0.15 320), fallen: 4, h: 9, n: 16, r: 0.09, spread: 1.2}, script: scripts/fruit-crown.js, seed: 101}
+rec_deck_pit/fruit10:
+  feetPosition: {x: 12, y: 0.15, z: -4}
+  id: rec_deck_pit/fruit10
+  material: {roughness: 0.4}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {alt: oklch(0.8 0.16 80), base: 0.22, color: oklch(0.72 0.18 55), fallen: 4, h: 5, n: 16, r: 0.14, spread: 0.95}, script: scripts/fruit-crown.js, seed: 110}
+rec_deck_pit/fruit2:
+  feetPosition: {x: -3, y: 0.15, z: 20}
+  id: rec_deck_pit/fruit2
+  material: {roughness: 0.4}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {alt: oklch(0.8 0.16 80), base: 0.22, color: oklch(0.72 0.18 55), fallen: 4, h: 6, n: 16, r: 0.14, spread: 0.95}, script: scripts/fruit-crown.js, seed: 102}
+rec_deck_pit/fruit3:
+  feetPosition: {x: 6, y: 0.15, z: 20}
+  id: rec_deck_pit/fruit3
+  material: {roughness: 0.4}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {alt: oklch(0.8 0.16 85), base: 0.28, color: oklch(0.55 0.2 28), fallen: 4, h: 7, n: 16, r: 0.14, spread: 1}, script: scripts/fruit-crown.js, seed: 103}
+rec_deck_pit/fruit4:
+  feetPosition: {x: 16, y: 0.15, z: 13}
+  id: rec_deck_pit/fruit4
+  material: {roughness: 0.4}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {alt: oklch(0.8 0.16 80), base: 0.22, color: oklch(0.72 0.18 55), fallen: 4, h: 5.5, n: 16, r: 0.14, spread: 0.95}, script: scripts/fruit-crown.js, seed: 104}
+rec_deck_pit/fruit5:
+  feetPosition: {x: 16, y: 0.15, z: 0}
+  id: rec_deck_pit/fruit5
+  material: {roughness: 0.4}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {alt: oklch(0.8 0.16 85), base: 0.28, color: oklch(0.55 0.2 28), fallen: 4, h: 6, n: 16, r: 0.14, spread: 1}, script: scripts/fruit-crown.js, seed: 105}
+rec_deck_pit/fruit6:
+  feetPosition: {x: -17, y: 0.15, z: 12}
+  id: rec_deck_pit/fruit6
+  material: {roughness: 0.4}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {alt: oklch(0.8 0.16 80), base: 0.22, color: oklch(0.72 0.18 55), fallen: 4, h: 5, n: 16, r: 0.14, spread: 0.95}, script: scripts/fruit-crown.js, seed: 106}
+rec_deck_pit/fruit7:
+  feetPosition: {x: 5, y: 0.15, z: 3}
+  id: rec_deck_pit/fruit7
+  material: {roughness: 0.4}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {alt: oklch(0.55 0.18 10), base: 0.2, color: oklch(0.42 0.15 320), fallen: 4, h: 8.5, n: 16, r: 0.09, spread: 1.2}, script: scripts/fruit-crown.js, seed: 107}
+rec_deck_pit/fruit8:
+  feetPosition: {x: 9, y: 0.15, z: 9}
+  id: rec_deck_pit/fruit8
+  material: {roughness: 0.4}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {alt: oklch(0.8 0.16 85), base: 0.28, color: oklch(0.55 0.2 28), fallen: 4, h: 5.5, n: 16, r: 0.14, spread: 1}, script: scripts/fruit-crown.js, seed: 108}
+rec_deck_pit/fruit9:
+  feetPosition: {x: -5, y: 0.15, z: 15}
+  id: rec_deck_pit/fruit9
+  material: {roughness: 0.4}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {alt: oklch(0.8 0.16 85), base: 0.28, color: oklch(0.55 0.2 28), fallen: 4, h: 5, n: 16, r: 0.14, spread: 1}, script: scripts/fruit-crown.js, seed: 109}
+rec_deck_pit/hullBand:
+  castShadow: false
+  feetPosition: {x: 0, y: 9, z: 8}
+  id: rec_deck_pit/hullBand
+  material: {color: "#c9a24a", metalness: 0.9, roughness: 0.3}
+  parent: rec_deck_pit
+  pivot: center
+  primitive: {kind: torus, radialSegments: 8, radius: 21, tube: 0.22, tubularSegments: 96}
+  rotation: {pitch: 90}
+  scale: {x: 1, y: 0.76, z: 1}
+rec_deck_pit/hullBand2:
+  castShadow: false
+  feetPosition: {x: 0, y: 16.86673846173415, z: 8}
+  id: rec_deck_pit/hullBand2
+  material: {color: "#c9a24a", metalness: 0.9, roughness: 0.3}
+  parent: rec_deck_pit
+  pivot: center
+  primitive: {kind: torus, radialSegments: 8, radius: 19.470860945902537, tube: 0.12, tubularSegments: 96}
+  rotation: {pitch: 90}
+  scale: {x: 1, y: 0.76, z: 1}
+rec_deck_pit/hullDome:
+  castShadow: false
+  feetPosition: {x: 0, y: 9, z: 8}
+  id: rec_deck_pit/hullDome
+  material: {color: "#d8ecff", depthWrite: false, opacity: 0.07, side: double, transparent: true, unlit: true}
+  parent: rec_deck_pit
+  primitive: {kind: lathe, points: [[21, 0], [20.972406635772487, 1.0761783791761015], [20.889699056780373, 2.1495286267340714], [20.752094613533316, 3.217230043214428], [20.55995492217626, 4.2764767739437275], [20.313784914184076, 5.324485182650747], [20.014231509432236, 6.358501166694067], [19.66208191613054, 7.375807394677036], [19.258261562087604, 8.37373044743017], [18.80383166274264, 9.349647843594832], [18.29998643235549, 10.300994931345468], [17.748049945683913, 11.225271628139307], [17.149472658395258, 12.120048990781907], [16.505827595356806, 12.982975598542799], [15.81880621682167, 13.811783732546786], [15.09021397337366, 14.604295335201845], [14.321965561312467, 15.35842773400258]], segments: 64}
+  scale: {x: 1, y: 1, z: 0.76}
+rec_deck_pit/hullRib0:
+  castShadow: false
+  feetPosition: {x: 0, y: 0, z: 0}
+  id: rec_deck_pit/hullRib0
+  material: {color: "#c9a24a", metalness: 0.9, roughness: 0.3}
+  parent: rec_deck_pit
+  primitive: {kind: tube, points: [[0, 9, 23.884], [0, 10.712514830367855, 23.830588252217694], [0, 12.413512610849905, 23.6707122149651], [0, 14.09155374632787, 23.405447090782914], [0, 15.73535303031768, 23.036576847677722], [0, 17.333855540537645, 22.56658222153331], [0, 18.876310985763226, 21.998624032600336], [0, 20.352346003969018, 21.336521928264617], [0, 21.752033925536495, 20.584728695053848], [0, 23.06596153235426, 19.74830031264024], [0, 24.28529236384066, 18.832861951232722]], radialSegments: 6, radius: 0.14, tubularSegments: 14}
+rec_deck_pit/hullRib1:
+  castShadow: false
+  feetPosition: {x: 0, y: 0, z: 0}
+  id: rec_deck_pit/hullRib1
+  material: {color: "#c9a24a", metalness: 0.9, roughness: 0.3}
+  parent: rec_deck_pit
+  primitive: {kind: tube, points: [[10.449999999999998, 9, 21.755947513712023], [10.41486069224848, 10.712514830367855, 21.70969158327202], [10.309679088792828, 12.413512610849905, 21.571234873554886], [10.135162559725602, 14.09155374632787, 21.341508537275082], [9.892484768209025, 15.73535303031768, 21.022057536045843], [9.583277777324543, 17.333855540537645, 20.61503025016261], [9.209621074079168, 18.876310985763226, 20.123164030259254], [8.774027584384616, 20.352346003969018, 19.549766788005385], [8.279426773061742, 21.752033925536495, 18.898694749651625], [7.729144942526471, 23.06596153235426, 18.17432652203511], [7.126882862653107, 24.28529236384066, 17.381533645457402]], radialSegments: 6, radius: 0.14, tubularSegments: 14}
+rec_deck_pit/hullRib10:
+  castShadow: false
+  feetPosition: {x: 0, y: 0, z: 0}
+  id: rec_deck_pit/hullRib10
+  material: {color: "#c9a24a", metalness: 0.9, roughness: 0.3}
+  parent: rec_deck_pit
+  primitive: {kind: tube, points: [[-18.099930939094765, 9, 15.942], [-18.03906787272634, 10.712514830367855, 15.915294126108847], [-17.856887991519585, 12.413512610849905, 15.83535610748255], [-17.554616496414578, 14.09155374632787, 15.702723545391457], [-17.134286231639262, 15.73535303031768, 15.518288423838861], [-16.598724013371854, 17.333855540537645, 15.283291110766655], [-15.951531618762173, 18.876310985763226, 14.999312016300168], [-15.197061563164981, 20.352346003969018, 14.668260964132308], [-14.340387828488973, 21.752033925536495, 14.292364347526924], [-13.387271739519878, 23.06596153235426, 13.87415015632012], [-12.344123217707107, 24.28529236384066, 13.416430975616361]], radialSegments: 6, radius: 0.14, tubularSegments: 14}
+rec_deck_pit/hullRib11:
+  castShadow: false
+  feetPosition: {x: 0, y: 0, z: 0}
+  id: rec_deck_pit/hullRib11
+  material: {color: "#c9a24a", metalness: 0.9, roughness: 0.3}
+  parent: rec_deck_pit
+  primitive: {kind: tube, points: [[-10.450000000000008, 9, 21.75594751371202], [-10.41486069224849, 10.712514830367855, 21.709691583272015], [-10.309679088792837, 12.413512610849905, 21.571234873554882], [-10.135162559725611, 14.09155374632787, 21.341508537275075], [-9.892484768209036, 15.73535303031768, 21.022057536045835], [-9.583277777324554, 17.333855540537645, 20.615030250162604], [-9.209621074079177, 18.876310985763226, 20.12316403025925], [-8.774027584384624, 20.352346003969018, 19.549766788005385], [-8.279426773061749, 21.752033925536495, 18.898694749651618], [-7.729144942526478, 23.06596153235426, 18.174326522035106], [-7.126882862653114, 24.28529236384066, 17.381533645457402]], radialSegments: 6, radius: 0.14, tubularSegments: 14}
+rec_deck_pit/hullRib2:
+  castShadow: false
+  feetPosition: {x: 0, y: 0, z: 0}
+  id: rec_deck_pit/hullRib2
+  material: {color: "#c9a24a", metalness: 0.9, roughness: 0.3}
+  parent: rec_deck_pit
+  primitive: {kind: tube, points: [[18.099930939094765, 9, 15.942], [18.03906787272634, 10.712514830367855, 15.915294126108847], [17.856887991519585, 12.413512610849905, 15.835356107482554], [17.554616496414578, 14.09155374632787, 15.702723545391459], [17.134286231639262, 15.73535303031768, 15.518288423838861], [16.598724013371854, 17.333855540537645, 15.283291110766655], [15.951531618762173, 18.876310985763226, 14.99931201630017], [15.197061563164981, 20.352346003969018, 14.668260964132312], [14.340387828488973, 21.752033925536495, 14.292364347526926], [13.387271739519878, 23.06596153235426, 13.87415015632012], [12.344123217707107, 24.28529236384066, 13.416430975616365]], radialSegments: 6, radius: 0.14, tubularSegments: 14}
+rec_deck_pit/hullRib3:
+  castShadow: false
+  feetPosition: {x: 0, y: 0, z: 0}
+  id: rec_deck_pit/hullRib3
+  material: {color: "#c9a24a", metalness: 0.9, roughness: 0.3}
+  parent: rec_deck_pit
+  primitive: {kind: tube, points: [[20.9, 9, 8.000000000000002], [20.829721384496963, 10.712514830367855, 8.000000000000002], [20.61935817758566, 12.413512610849905, 8.000000000000002], [20.270325119451204, 14.09155374632787, 8.000000000000002], [19.784969536418053, 15.73535303031768, 8.000000000000002], [19.16655555464909, 17.333855540537645, 8.000000000000002], [18.419242148158336, 18.876310985763226, 8], [17.548055168769235, 20.352346003969018, 8], [16.558853546123483, 21.752033925536495, 8], [15.458289885052944, 23.06596153235426, 8], [14.253765725306216, 24.28529236384066, 8]], radialSegments: 6, radius: 0.14, tubularSegments: 14}
+rec_deck_pit/hullRib4:
+  castShadow: false
+  feetPosition: {x: 0, y: 0, z: 0}
+  id: rec_deck_pit/hullRib4
+  material: {color: "#c9a24a", metalness: 0.9, roughness: 0.3}
+  parent: rec_deck_pit
+  primitive: {kind: tube, points: [[18.09993093909477, 9, 0.05800000000000427], [18.039067872726342, 10.712514830367855, 0.08470587389115813], [17.85688799151959, 12.413512610849905, 0.1646438925174527], [17.55461649641458, 14.09155374632787, 0.2972764546085447], [17.134286231639265, 15.73535303031768, 0.48171157616114346], [16.598724013371857, 17.333855540537645, 0.7167088892333489], [15.951531618762177, 18.876310985763226, 1.0006879836998346], [15.197061563164983, 20.352346003969018, 1.3317390358676944], [14.340387828488977, 21.752033925536495, 1.707635652473079], [13.38727173951988, 23.06596153235426, 2.125849843679884], [12.34412321770711, 24.28529236384066, 2.5835690243836407]], radialSegments: 6, radius: 0.14, tubularSegments: 14}
+rec_deck_pit/hullRib5:
+  castShadow: false
+  feetPosition: {x: 0, y: 0, z: 0}
+  id: rec_deck_pit/hullRib5
+  material: {color: "#c9a24a", metalness: 0.9, roughness: 0.3}
+  parent: rec_deck_pit
+  primitive: {kind: tube, points: [[10.449999999999998, 9, -5.755947513712025], [10.41486069224848, 10.712514830367855, -5.70969158327202], [10.309679088792828, 12.413512610849905, -5.571234873554888], [10.135162559725602, 14.09155374632787, -5.341508537275082], [9.892484768209025, 15.73535303031768, -5.022057536045843], [9.583277777324543, 17.333855540537645, -4.6150302501626115], [9.209621074079168, 18.876310985763226, -4.123164030259254], [8.774027584384616, 20.352346003969018, -3.549766788005387], [8.279426773061742, 21.752033925536495, -2.8986947496516233], [7.729144942526471, 23.06596153235426, -2.174326522035109], [7.126882862653107, 24.28529236384066, -1.381533645457404]], radialSegments: 6, radius: 0.14, tubularSegments: 14}
+rec_deck_pit/hullRib6:
+  castShadow: false
+  feetPosition: {x: 0, y: 0, z: 0}
+  id: rec_deck_pit/hullRib6
+  material: {color: "#c9a24a", metalness: 0.9, roughness: 0.3}
+  parent: rec_deck_pit
+  primitive: {kind: tube, points: [[2.559511810217968e-15, 9, -7.883999999999999], [2.550905162065538e-15, 10.712514830367855, -7.830588252217693], [2.525143099265308e-15, 12.413512610849905, -7.670712214965102], [2.482398877521211e-15, 14.09155374632787, -7.405447090782916], [2.422959961400226e-15, 15.73535303031768, -7.03657684767772], [2.3472260910680932e-15, 17.333855540537645, -6.566582221533309], [2.2557065939462123e-15, 18.876310985763226, -5.998624032600336], [2.1490169593694407e-15, 20.352346003969018, -5.336521928264618], [2.0278746992809922e-15, 21.752033925536495, -4.5847286950538475], [1.8930945228021993e-15, 23.06596153235426, -3.7483003126402377], [1.7455828571292509e-15, 24.28529236384066, -2.832861951232724]], radialSegments: 6, radius: 0.14, tubularSegments: 14}
+rec_deck_pit/hullRib7:
+  castShadow: false
+  feetPosition: {x: 0, y: 0, z: 0}
+  id: rec_deck_pit/hullRib7
+  material: {color: "#c9a24a", metalness: 0.9, roughness: 0.3}
+  parent: rec_deck_pit
+  primitive: {kind: tube, points: [[-10.450000000000001, 9, -5.755947513712021], [-10.414860692248483, 10.712514830367855, -5.709691583272017], [-10.309679088792832, 12.413512610849905, -5.571234873554884], [-10.135162559725604, 14.09155374632787, -5.341508537275079], [-9.892484768209028, 15.73535303031768, -5.022057536045839], [-9.583277777324547, 17.333855540537645, -4.61503025016261], [-9.20962107407917, 18.876310985763226, -4.123164030259252], [-8.77402758438462, 20.352346003969018, -3.5497667880053854], [-8.279426773061743, 21.752033925536495, -2.8986947496516198], [-7.7291449425264735, 23.06596153235426, -2.1743265220351073], [-7.12688286265311, 24.28529236384066, -1.3815336454574023]], radialSegments: 6, radius: 0.14, tubularSegments: 14}
+rec_deck_pit/hullRib8:
+  castShadow: false
+  feetPosition: {x: 0, y: 0, z: 0}
+  id: rec_deck_pit/hullRib8
+  material: {color: "#c9a24a", metalness: 0.9, roughness: 0.3}
+  parent: rec_deck_pit
+  primitive: {kind: tube, points: [[-18.09993093909476, 9, 0.05799999999999361], [-18.039067872726335, 10.712514830367855, 0.08470587389114748], [-17.85688799151958, 12.413512610849905, 0.16464389251744382], [-17.554616496414575, 14.09155374632787, 0.2972764546085358], [-17.13428623163926, 15.73535303031768, 0.4817115761611328], [-16.59872401337185, 17.333855540537645, 0.7167088892333391], [-15.951531618762171, 18.876310985763226, 1.0006879836998257], [-15.197061563164977, 20.352346003969018, 1.3317390358676855], [-14.34038782848897, 21.752033925536495, 1.707635652473071], [-13.387271739519875, 23.06596153235426, 2.1258498436798767], [-12.344123217707105, 24.28529236384066, 2.5835690243836327]], radialSegments: 6, radius: 0.14, tubularSegments: 14}
+rec_deck_pit/hullRib9:
+  castShadow: false
+  feetPosition: {x: 0, y: 0, z: 0}
+  id: rec_deck_pit/hullRib9
+  material: {color: "#c9a24a", metalness: 0.9, roughness: 0.3}
+  parent: rec_deck_pit
+  primitive: {kind: tube, points: [[-20.9, 9, 7.999999999999997], [-20.829721384496963, 10.712514830367855, 7.999999999999997], [-20.61935817758566, 12.413512610849905, 7.999999999999997], [-20.270325119451204, 14.09155374632787, 7.999999999999997], [-19.784969536418053, 15.73535303031768, 7.999999999999997], [-19.16655555464909, 17.333855540537645, 7.999999999999997], [-18.419242148158336, 18.876310985763226, 7.999999999999997], [-17.548055168769235, 20.352346003969018, 7.999999999999997], [-16.558853546123483, 21.752033925536495, 7.999999999999997], [-15.458289885052944, 23.06596153235426, 7.999999999999998], [-14.253765725306216, 24.28529236384066, 7.999999999999998]], radialSegments: 6, radius: 0.14, tubularSegments: 14}
+rec_deck_pit/hullWall:
+  feetPosition: {x: 0, y: 0, z: 8}
+  id: rec_deck_pit/hullWall
+  material: {color: "#3a4560", metalness: 0.65, roughness: 0.42, side: double}
+  parent: rec_deck_pit
+  physics: static
+  primitive: {height: 9, kind: cylinder, openEnded: true, radialSegments: 64, radiusBottom: 21, radiusTop: 21, thetaLength: 5.82939970166106, thetaStart: 3.368485456349056}
+  scale: {x: 1, y: 1, z: 0.76}
+rec_deck_pit/lintel:
+  feetPosition: {x: 0, y: 6, z: -8}
+  id: rec_deck_pit/lintel
+  material: {color: "#45506a", metalness: 0.6, roughness: 0.45}
+  parent: rec_deck_pit
+  primitive: {depth: 0.4, height: 3.2, kind: box, width: 9}
+rec_deck_pit/meadow:
+  feetPosition: {x: 0, y: 0, z: 8.2}
+  id: rec_deck_pit/meadow
+  material: {color: oklch(0.6 0.14 138), repeat: [0.5, 0.5], roughness: 0.6, texture: cdn/texture-meadow-grass.png, wrap: repeat}
+  parent: rec_deck_pit
+  primitive: {depth: 31.4, height: 0.15, kind: box, width: 39.6}
+rec_deck_pit/nightDome:
+  castShadow: false
+  feetPosition: {x: 0, y: -17, z: 8}
+  id: rec_deck_pit/nightDome
+  material: {side: back, texture: /cdn/value.58ac38a74f757cdea2ac18e58750f9910ed55230e9cf4b4b5a7a4851c7cd65ae.webp, unlit: true}
+  parent: rec_deck_pit
+  primitive: {heightSegments: 24, kind: sphere, radius: 45, widthSegments: 48}
+  receiveShadow: false
+rec_deck_pit/path0:
+  feetPosition: {x: 0, y: 0.15, z: -6.5}
+  id: rec_deck_pit/path0
+  material: {color: "#8a7454", roughness: 0.95, texture: cdn/texture-packed-dirt.png}
+  parent: rec_deck_pit
+  primitive: {height: 0.03, kind: cylinder, radiusBottom: 1.3, radiusTop: 1.3}
+  rotation: 0.019722450533752538
+  scale: {x: 1, y: 1, z: 1.4}
+rec_deck_pit/path1:
+  feetPosition: {x: -0.6, y: 0.15, z: -4}
+  id: rec_deck_pit/path1
+  material: {color: "#8a7454", roughness: 0.95, texture: cdn/texture-packed-dirt.png}
+  parent: rec_deck_pit
+  primitive: {height: 0.03, kind: cylinder, radiusBottom: 1.3, radiusTop: 1.3}
+  rotation: 331.4752261207789
+  scale: {x: 1, y: 1, z: 1.4}
+rec_deck_pit/path2:
+  feetPosition: {x: -1.5, y: 0.15, z: -1.5}
+  id: rec_deck_pit/path2
+  material: {color: "#8a7454", roughness: 0.95, texture: cdn/texture-packed-dirt.png}
+  parent: rec_deck_pit
+  primitive: {height: 0.03, kind: cylinder, radiusBottom: 1.3, radiusTop: 1.3}
+  rotation: 104.12541193148374
+  scale: {x: 1, y: 1, z: 1.4}
+rec_deck_pit/path3:
+  feetPosition: {x: -2.2, y: 0.15, z: 1}
+  id: rec_deck_pit/path3
+  material: {color: "#8a7454", roughness: 0.95, texture: cdn/texture-packed-dirt.png}
+  parent: rec_deck_pit
+  primitive: {height: 0.03, kind: cylinder, radiusBottom: 1.3, radiusTop: 1.3}
+  rotation: 75.7983324470922
+  scale: {x: 1, y: 1, z: 1.4}
+rec_deck_pit/path4:
+  feetPosition: {x: -2.4, y: 0.15, z: 3.5}
+  id: rec_deck_pit/path4
+  material: {color: "#8a7454", roughness: 0.95, texture: cdn/texture-packed-dirt.png}
+  parent: rec_deck_pit
+  primitive: {height: 0.03, kind: cylinder, radiusBottom: 1.3, radiusTop: 1.3}
+  rotation: 262.5734382786664
+  scale: {x: 1, y: 1, z: 1.4}
+rec_deck_pit/path5:
+  feetPosition: {x: -1.8, y: 0.15, z: 6}
+  id: rec_deck_pit/path5
+  material: {color: "#8a7454", roughness: 0.95, texture: cdn/texture-packed-dirt.png}
+  parent: rec_deck_pit
+  primitive: {height: 0.03, kind: cylinder, radiusBottom: 1.3, radiusTop: 1.3}
+  rotation: 191.77714954678768
+  scale: {x: 1, y: 1, z: 1.4}
+rec_deck_pit/path6:
+  feetPosition: {x: -0.6, y: 0.15, z: 8.5}
+  id: rec_deck_pit/path6
+  material: {color: "#8a7454", roughness: 0.95, texture: cdn/texture-packed-dirt.png}
+  parent: rec_deck_pit
+  primitive: {height: 0.03, kind: cylinder, radiusBottom: 1.3, radiusTop: 1.3}
+  rotation: 118.55243286050504
+  scale: {x: 1, y: 1, z: 1.4}
+rec_deck_pit/path7:
+  feetPosition: {x: 1, y: 0.15, z: 11}
+  id: rec_deck_pit/path7
+  material: {color: "#8a7454", roughness: 0.95, texture: cdn/texture-packed-dirt.png}
+  parent: rec_deck_pit
+  primitive: {height: 0.03, kind: cylinder, radiusBottom: 1.3, radiusTop: 1.3}
+  rotation: 270.7390865081638
+  scale: {x: 1, y: 1, z: 1.4}
+rec_deck_pit/pond:
+  castShadow: false
+  feetPosition: {x: -8, y: 0.17, z: 10}
+  id: rec_deck_pit/pond
+  material: {kind: scripted, params: {alpha: 0.6}, script: scripts/mat-deck-water.js}
+  parent: rec_deck_pit
+  primitive: {height: 0.05, kind: cylinder, radiusBottom: 4, radiusTop: 4}
+  receiveShadow: false
+rec_deck_pit/portGlass:
+  castShadow: false
+  feetPosition: {x: 0, y: 24.358427734002582, z: 8}
+  id: rec_deck_pit/portGlass
+  material: {color: "#d8ecff", opacity: 0.06, transparent: true, unlit: true}
+  parent: rec_deck_pit
+  primitive: {kind: circle, radius: 14.321965561312467, segments: 64}
+  rotation: {pitch: -90}
+  scale: {x: 1, y: 0.76, z: 1}
+rec_deck_pit/portRim:
+  castShadow: false
+  feetPosition: {x: 0, y: 24.358427734002582, z: 8}
+  id: rec_deck_pit/portRim
+  material: {color: "#c9a24a", metalness: 0.9, roughness: 0.3}
+  parent: rec_deck_pit
+  pivot: center
+  primitive: {kind: torus, radialSegments: 8, radius: 14.321965561312467, tube: 0.4, tubularSegments: 96}
+  rotation: {pitch: 90}
+  scale: {x: 1, y: 0.76, z: 1}
+rec_deck_pit/pour:
+  castShadow: false
+  feetPosition: {x: -8, y: 0.2, z: 10}
+  id: rec_deck_pit/pour
+  material: {kind: scripted, params: {alpha: 0.5}, script: scripts/mat-deck-water.js}
+  parent: rec_deck_pit
+  primitive: {height: 6.3, kind: cylinder, radiusBottom: 0.55, radiusTop: 0.35}
+  receiveShadow: false
+rec_deck_pit/rise0:
+  feetPosition: {x: -13, y: -0.66, z: 18}
+  id: rec_deck_pit/rise0
+  material: {color: oklch(0.6 0.14 138), repeat: [0.5, 0.5], roughness: 0.6, texture: cdn/texture-meadow-grass.png, wrap: repeat}
+  parent: rec_deck_pit
+  primitive: {heightSegments: 12, kind: sphere, radius: 7, widthSegments: 24}
+  scale: {x: 1, y: 0.15714285714285717, z: 0.8}
+rec_deck_pit/rise1:
+  feetPosition: {x: 12, y: -0.54, z: 20}
+  id: rec_deck_pit/rise1
+  material: {color: oklch(0.6 0.14 138), repeat: [0.5, 0.5], roughness: 0.6, texture: cdn/texture-meadow-grass.png, wrap: repeat}
+  parent: rec_deck_pit
+  primitive: {heightSegments: 12, kind: sphere, radius: 8, widthSegments: 24}
+  scale: {x: 1, y: 0.1125, z: 0.8}
+rec_deck_pit/rise2:
+  feetPosition: {x: -15, y: -0.48, z: 0}
+  id: rec_deck_pit/rise2
+  material: {color: oklch(0.6 0.14 138), repeat: [0.5, 0.5], roughness: 0.6, texture: cdn/texture-meadow-grass.png, wrap: repeat}
+  parent: rec_deck_pit
+  primitive: {heightSegments: 12, kind: sphere, radius: 6, widthSegments: 24}
+  scale: {x: 1, y: 0.13333333333333333, z: 0.8}
+rec_deck_pit/rise3:
+  feetPosition: {x: 14, y: -0.42, z: 4}
+  id: rec_deck_pit/rise3
+  material: {color: oklch(0.6 0.14 138), repeat: [0.5, 0.5], roughness: 0.6, texture: cdn/texture-meadow-grass.png, wrap: repeat}
+  parent: rec_deck_pit
+  primitive: {heightSegments: 12, kind: sphere, radius: 5, widthSegments: 24}
+  scale: {x: 1, y: 0.13999999999999999, z: 0.8}
+rec_deck_pit/rise4:
+  feetPosition: {x: 0, y: -0.48, z: 21}
+  id: rec_deck_pit/rise4
+  material: {color: oklch(0.6 0.14 138), repeat: [0.5, 0.5], roughness: 0.6, texture: cdn/texture-meadow-grass.png, wrap: repeat}
+  parent: rec_deck_pit
+  primitive: {heightSegments: 12, kind: sphere, radius: 9, widthSegments: 24}
+  scale: {x: 1, y: 0.08888888888888889, z: 0.8}
+rec_deck_pit/skyWash:
+  feetPosition: {x: 0, y: 14, z: 8}
+  id: rec_deck_pit/skyWash
+  light: {color: "#6a9cff", distance: 34, intensity: 5, kind: point}
+  parent: rec_deck_pit
+rec_deck_pit/spine:
+  feetPosition: {x: 0, y: 11.85, z: 8}
+  id: rec_deck_pit/spine
+  material: {color: "#c9a24a", metalness: 0.9, roughness: 0.3}
+  parent: rec_deck_pit
+  primitive: {depth: 32, height: 0.2, kind: box, width: 0.25}
+rec_deck_pit/stone0:
+  feetPosition: {x: -3.8, y: 0.05, z: 10}
+  id: rec_deck_pit/stone0
+  material: {color: "#8f8a80", roughness: 0.9}
+  parent: rec_deck_pit
+  primitive: {heightSegments: 8, kind: sphere, radius: 1, widthSegments: 12}
+  rotation: 228.9292576112455
+  scale: {x: 0.8020299363425141, y: 0.35857005431715866, z: 0.6053543627287049}
+rec_deck_pit/stone1:
+  feetPosition: {x: -4.119687348791114, y: 0.05, z: 11.60722547542909}
+  id: rec_deck_pit/stone1
+  material: {color: "#8f8a80", roughness: 0.9}
+  parent: rec_deck_pit
+  primitive: {heightSegments: 8, kind: sphere, radius: 1, widthSegments: 12}
+  rotation: 254.84448720460964
+  scale: {x: 0.8267029691146235, y: 0.298400954738446, z: 0.512269433593503}
+rec_deck_pit/stone10:
+  feetPosition: {x: -10.97019241996822, y: 0.05, z: 7.030495497837503}
+  id: rec_deck_pit/stone10
+  material: {color: "#8f8a80", roughness: 0.9}
+  parent: rec_deck_pit
+  primitive: {heightSegments: 8, kind: sphere, radius: 1, widthSegments: 12}
+  rotation: 123.88404781179692
+  scale: {x: 0.863587906939717, y: 0.26097596791152655, z: 0.509639033539984}
+rec_deck_pit/stone11:
+  feetPosition: {x: -9.607764747250116, y: 0.05, z: 6.119910759080434}
+  id: rec_deck_pit/stone11
+  material: {color: "#8f8a80", roughness: 0.9}
+  parent: rec_deck_pit
+  primitive: {heightSegments: 8, kind: sphere, radius: 1, widthSegments: 12}
+  rotation: 59.59814504701558
+  scale: {x: 0.7657684143007586, y: 0.4348695764247652, z: 0.554456456543159}
+rec_deck_pit/stone12:
+  feetPosition: {x: -8.000583717613818, y: 0.05, z: 5.800000040562649}
+  id: rec_deck_pit/stone12
+  material: {color: "#8f8a80", roughness: 0.9}
+  parent: rec_deck_pit
+  primitive: {heightSegments: 8, kind: sphere, radius: 1, widthSegments: 12}
+  rotation: 152.62210541992548
+  scale: {x: 0.6622486724342447, y: 0.30671880117464756, z: 0.5093370134520051}
+rec_deck_pit/stone13:
+  feetPosition: {x: -6.393313827436375, y: 0.05, z: 6.119464013452156}
+  id: rec_deck_pit/stone13
+  material: {color: "#8f8a80", roughness: 0.9}
+  parent: rec_deck_pit
+  primitive: {heightSegments: 8, kind: sphere, radius: 1, widthSegments: 12}
+  rotation: 83.96301172858244
+  scale: {x: 0.6330286585413984, y: 0.35633205264170287, z: 0.584213123649458}
+rec_deck_pit/stone14:
+  feetPosition: {x: -5.030633100519031, y: 0.05, z: 7.029670015593085}
+  id: rec_deck_pit/stone14
+  material: {color: "#8f8a80", roughness: 0.9}
+  parent: rec_deck_pit
+  primitive: {heightSegments: 8, kind: sphere, radius: 1, widthSegments: 12}
+  rotation: 228.64689509786984
+  scale: {x: 0.8625979136501429, y: 0.3415673589760286, z: 0.65890346516804}
+rec_deck_pit/stone15:
+  feetPosition: {x: -4.119985245831764, y: 0.05, z: 8.392055502376776}
+  id: rec_deck_pit/stone15
+  material: {color: "#8f8a80", roughness: 0.9}
+  parent: rec_deck_pit
+  primitive: {heightSegments: 8, kind: sphere, radius: 1, widthSegments: 12}
+  rotation: 248.03821301462048
+  scale: {x: 0.7537398998875823, y: 0.35324870529735863, z: 0.5514848990605608}
+rec_deck_pit/stone2:
+  feetPosition: {x: -5.030082728032506, y: 0.05, z: 12.969779688406055}
+  id: rec_deck_pit/stone2
+  material: {color: "#8f8a80", roughness: 0.9}
+  parent: rec_deck_pit
+  primitive: {heightSegments: 8, kind: sphere, radius: 1, widthSegments: 12}
+  rotation: 168.44243854677418
+  scale: {x: 0.7792182754162784, y: 0.2607774606956064, z: 0.6051728665852794}
+rec_deck_pit/stone3:
+  feetPosition: {x: -6.392594763847339, y: 0.05, z: 13.880238189440051}
+  id: rec_deck_pit/stone3
+  material: {color: "#8f8a80", roughness: 0.9}
+  parent: rec_deck_pit
+  primitive: {heightSegments: 8, kind: sphere, radius: 1, widthSegments: 12}
+  rotation: 184.6999667141121
+  scale: {x: 0.8689607284818593, y: 0.4114817973046945, z: 0.43685094999934126}
+rec_deck_pit/stone4:
+  feetPosition: {x: -7.999805427461504, y: 0.05, z: 14.19999999549304}
+  id: rec_deck_pit/stone4
+  material: {color: "#8f8a80", roughness: 0.9}
+  parent: rec_deck_pit
+  primitive: {heightSegments: 8, kind: sphere, radius: 1, widthSegments: 12}
+  rotation: 207.87578499311383
+  scale: {x: 0.8692672934240044, y: 0.3877002886206379, z: 0.5931262705908745}
+rec_deck_pit/stone5:
+  feetPosition: {x: -9.607045711256136, y: 0.05, z: 13.880387104649904}
+  id: rec_deck_pit/stone5
+  material: {color: "#8f8a80", roughness: 0.9}
+  parent: rec_deck_pit
+  primitive: {heightSegments: 8, kind: sphere, radius: 1, widthSegments: 12}
+  rotation: 120.73906000737989
+  scale: {x: 0.864798199182748, y: 0.43166683222244817, z: 0.5116737440282823}
+rec_deck_pit/stone6:
+  feetPosition: {x: -10.969642098470956, y: 0.05, z: 12.97005484915498}
+  id: rec_deck_pit/stone6
+  material: {color: "#8f8a80", roughness: 0.9}
+  parent: rec_deck_pit
+  primitive: {heightSegments: 8, kind: sphere, radius: 1, widthSegments: 12}
+  rotation: 107.15024984774658
+  scale: {x: 0.8348683822596764, y: 0.3164503191907193, z: 0.4457719576292541}
+rec_deck_pit/stone7:
+  feetPosition: {x: -11.880163719343559, y: 0.05, z: 11.607584993426464}
+  id: rec_deck_pit/stone7
+  material: {color: "#8f8a80", roughness: 0.9}
+  parent: rec_deck_pit
+  primitive: {heightSegments: 8, kind: sphere, radius: 1, widthSegments: 12}
+  rotation: 200.65345022857815
+  scale: {x: 0.6713879900851232, y: 0.3089746803319895, z: 0.6811785096214984}
+rec_deck_pit/stone8:
+  feetPosition: {x: -12.199999981972155, y: 0.05, z: 10.000389145076573}
+  id: rec_deck_pit/stone8
+  material: {color: "#8f8a80", roughness: 0.9}
+  parent: rec_deck_pit
+  primitive: {heightSegments: 8, kind: sphere, radius: 1, widthSegments: 12}
+  rotation: 98.45670415947991
+  scale: {x: 0.7917088796811685, y: 0.42557040069977303, z: 0.4175868416286944}
+rec_deck_pit/stone9:
+  feetPosition: {x: -11.880461549762943, y: 0.05, z: 8.393134056365813}
+  id: rec_deck_pit/stone9
+  material: {color: "#8f8a80", roughness: 0.9}
+  parent: rec_deck_pit
+  primitive: {heightSegments: 8, kind: sphere, radius: 1, widthSegments: 12}
+  rotation: 69.46196401001046
+  scale: {x: 0.7242520093099456, y: 0.35176023612812174, z: 0.5264329080127332}
+rec_deck_pit/tree0:
+  feetPosition: {x: -15, y: 0.15, z: 3}
+  id: rec_deck_pit/tree0
+  material: {alphaTest: 0.5}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {h: 6.5, kind: apple}, script: scripts/tree.js, seed: 1}
+  rotation: 338.2461367259948
+rec_deck_pit/tree1:
+  feetPosition: {x: -11, y: 0.15, z: 18}
+  id: rec_deck_pit/tree1
+  material: {alphaTest: 0.5}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {h: 9, kind: oak}, script: scripts/tree.js, seed: 2}
+  rotation: 80.19963208595274
+rec_deck_pit/tree10:
+  feetPosition: {x: 12, y: 0.15, z: -4}
+  id: rec_deck_pit/tree10
+  material: {alphaTest: 0.5}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {h: 5, kind: orange}, script: scripts/tree.js, seed: 11}
+  rotation: 99.5483087466789
+rec_deck_pit/tree2:
+  feetPosition: {x: -3, y: 0.15, z: 20}
+  id: rec_deck_pit/tree2
+  material: {alphaTest: 0.5}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {h: 6, kind: orange}, script: scripts/tree.js, seed: 3}
+  rotation: 272.57276629683224
+rec_deck_pit/tree3:
+  feetPosition: {x: 6, y: 0.15, z: 20}
+  id: rec_deck_pit/tree3
+  material: {alphaTest: 0.5}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {h: 7, kind: apple}, script: scripts/tree.js, seed: 4}
+  rotation: 232.7577912960005
+rec_deck_pit/tree4:
+  feetPosition: {x: 16, y: 0.15, z: 13}
+  id: rec_deck_pit/tree4
+  material: {alphaTest: 0.5}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {h: 5.5, kind: orange}, script: scripts/tree.js, seed: 5}
+  rotation: 314.5318861093986
+rec_deck_pit/tree5:
+  feetPosition: {x: 16, y: 0.15, z: 0}
+  id: rec_deck_pit/tree5
+  material: {alphaTest: 0.5}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {h: 6, kind: apple}, script: scripts/tree.js, seed: 6}
+  rotation: 146.42024808862257
+rec_deck_pit/tree6:
+  feetPosition: {x: -17, y: 0.15, z: 12}
+  id: rec_deck_pit/tree6
+  material: {alphaTest: 0.5}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {h: 5, kind: orange}, script: scripts/tree.js, seed: 7}
+  rotation: 196.12657241342896
+rec_deck_pit/tree7:
+  feetPosition: {x: 5, y: 0.15, z: 3}
+  id: rec_deck_pit/tree7
+  material: {alphaTest: 0.5}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {h: 8.5, kind: oak}, script: scripts/tree.js, seed: 8}
+  rotation: 298.3765883270542
+rec_deck_pit/tree8:
+  feetPosition: {x: 9, y: 0.15, z: 9}
+  id: rec_deck_pit/tree8
+  material: {alphaTest: 0.5}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {h: 5.5, kind: apple}, script: scripts/tree.js, seed: 9}
+  rotation: 43.74326473276283
+rec_deck_pit/tree9:
+  feetPosition: {x: -5, y: 0.15, z: 15}
+  id: rec_deck_pit/tree9
+  material: {alphaTest: 0.5}
+  parent: rec_deck_pit
+  primitive: {kind: scripted, params: {h: 5, kind: apple}, script: scripts/tree.js, seed: 10}
+  rotation: 337.77863724985093
+rec_deck_pit/waterGlow:
+  feetPosition: {x: -8, y: 4, z: 10}
+  id: rec_deck_pit/waterGlow
+  light: {color: "#7ac4ff", distance: 10, intensity: 2, kind: point}
+  parent: rec_deck_pit

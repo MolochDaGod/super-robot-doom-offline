@@ -1,0 +1,57 @@
+# Planetary pantheons (creator 2026-11-21): each world's people see themselves as extensions of a group of gods.
+# Most of those gods are not about combat. The god-mech fights only as the last necessary step, and a smart pilot can avoid it entirely.
+# Armies are built around their gods and lore. God groupings follow the classic planetary correspondence tables (Qabalistic Symbolism, 777 style); the picks and army lore are Savi's, unconfirmed.
+moon:
+  force: MOON DEFENCE FORCE
+  mech: god_moon
+  troop: army_moon
+  gods: { Selene: the moon's light, Artemis: the hunt and wild places, Thoth: night reckoning and tides, Hecate: crossroads and thresholds, Sin: the shepherd-moon of Ur, Chandra: soma and dreams, Ishtar: the seven mirrors, Ea: teaching and lunar tides, Shu: "lift the sky", Zeus: "silver crosswind", Diana: "temple of lenses", Eros: "unbroken bond", Hermanubis: "twin threshold", Khonsu: "wandering disc", Ganesha: "clear the way", Kurma: "pivot of the ocean" }
+  way: hunters and watchers. They track, mark and herd, and fight only when cornered. Their troops circle at range and fall back at dawn.
+mercury:
+  force: MERCURY DEFENCE FORCE
+  mech: god_mercury
+  troop: army_mercury
+  gods: { Hermes: messages and roads, Thoth: writing and magic, Nabu: scribes and records, Odin: runes and wandering, Anubis: guide of the dead, Hanuman: swiftness, Loki: "false exit", Mercury: "twin messengers" }
+  way: couriers, scribes and go-betweens. They trade, bargain and relay. In war they scout and carry word, and break off once seen.
+venus:
+  force: VENUS DEFENCE FORCE
+  mech: god_venus
+  troop: army_venus
+  gods: { Aphrodite: love and beauty, Ishtar: desire and the morning star, Hathor: joy and music, Freya: fertility and the slain, Lakshmi: fortune, Nike: "victory lap", Venus: "shell of origin" }
+  way: gardeners, artists and diplomats. Rose wardens guard what grows. They defend their ground hard but never chase.
+sun:
+  force: SUN DEFENCE FORCE
+  mech: god_sun
+  troop: army_sun
+  gods: { Helios: the sun's chariot, Apollo: light, healing and song, Ra: the falcon sun, Shamash: justice and law, Surya: the sun's eye, Mithras: oaths and contracts, Osiris: "reassembly of light", Iacchus: "torch procession", Adonis: "brief summer", Hari: "corona release", Krishna: "pause between notes", Rama: "one unbroken ray" }
+  way: lawgivers and healers. Solar legions keep order in formation and hold lines. They judge first and strike second.
+mars:
+  force: MARS DEFENCE FORCE
+  mech: god_mars
+  troop: army_mars
+  gods: { Ares: war's fury, Tyr: oath-bound war, Nergal: plague and the burning noon, Horus: the avenging son, Sekhmet: the lioness, Kartikeya: generalship, Thor: the siege hammer and the breaking of gates, Hades: "fire of the lot", Nephthys: "scarlet decree", Mars: "red standard", Vishnu: "three strides" }
+  way: the soldier-culture, and still mostly farmers of red dust. Hoplites train for war and keep the old military-surplus fleets. They are the most likely to fight.
+jupiter:
+  force: JUPITER DEFENCE FORCE
+  mech: god_jupiter
+  troop: army_jupiter
+  gods: { Zeus: sky and kingship, Marduk: order over chaos, Amun: the hidden king, Thor: thunder and protection, Indra: storms and rain, Jupiter: law and the state, Poseidon: "three rivers of sky", Wotan: "wild hunt", Isis: "blue inundation", Hathor: "riverbank crest", Brahma: "first syllable" }
+  way: kings, judges and storm-priests. Thunder praetorians guard the great and send lightning from far away. They rule by awe before force.
+saturn:
+  force: SATURN DEFENCE FORCE
+  mech: god_saturn
+  troop: army_saturn
+  gods: { Kronos: time and the harvest, Ninurta: plough and the hunt, Ptah: makers and foundations, Shani: karma and patience, Nephthys: endings and mourning, Binah: understanding and the great sea, Mut: "wings over the cradle", Isis: "binding of the throne", Cybele: "citadel drumbeat", Demeter: "fallow season", Rhea: "swaddled mountain", Hera: "hundred watchers", Frigga: "thread of tomorrow", Juno: "eyes of the train", Saturn: "first furrow", Hecate: "third key ignition", Bhavani: "sixfold spring" }
+  way: elders, archivists and harvesters. Scythe-monks keep the hourglass. They move slowly and avoid fights, but whatever they reap stays reaped.
+earth:
+  force: EARTH DEFENCE FORCE
+  mech: god_earth
+  troop: army_earth
+  gods: { Gaea: living rock, Demeter: the harvest, Persephone: returning spring, Sandalphon: the prayer of Earth, Adonai ha Aretz: the Kingdom, Geb: "fault scarp", Isis: "green shoots", Nephthys: "four walls", Osiris: "first furrow", Psyche: "butterfly light", Adonis: "red petals", Ceres: "harvest moon", Lakshmi: "golden bloom" }
+  way: Malkuth, the sphere of the elements. The Ashim keep watch over the farms. The ordinary EDF is allied, the guardians decide independently.
+pluto:
+  force: PLUTO DEFENCE FORCE
+  mech: god_pluto
+  troop: army_pluto
+  gods: { Hades: the threshold, Persephone: the seeds below, Ereshkigal: the seven gates, Anubis: weighing the heart, Yama: the judge, Hel: the divided hall }
+  way: The Abyss Wardens keep the undercity gates. The settlers brought their own guardians to the ice, not a classical chart assignment.

@@ -1,0 +1,367 @@
+# THE FIELD MANUAL (creator 2026-11-26): "at the end it should list all the units and you select ones to see their tactics on the other side
+# where the images are, they become infographics about their strategies and weapons and general uses in battle."
+# Text: Savi's, in Basic Training's doctrine (pin, flank, finish; never cross their fire, go around or under it).
+# Numbers on the screen are read live from frames.yml / weapons.yml / enemies.yml; nothing here repeats them except inside the prose.
+# A unit or enemy row missing here still shows, with plain text, under its guessed group (scripts/lib/manual.js).
+layout:            # Savi's pick
+  ringScale: 190   # metres the outer ring of the range diagram stands for (gem ray reach)
+  bands: { melee: 10, close: 45 }   # under 10 m = melee, under 45 m = close, past = long
+  maxCalls: 6      # callouts on the art
+  # callout boxes [boxX %, boxY %, pointX %, pointY %]: three down the left, three down the right
+  anchors: [[1, 4, 38, 26], [1, 36, 36, 48], [1, 68, 40, 72], [71, 4, 62, 24], [71, 36, 64, 46], [71, 68, 60, 70]]
+roles:             # Savi's pick
+  pinner:   { color: "#ffd84a", says: "PINNER · holds them in place with fire" }
+  flanker:  { color: "#4ad8ff", says: "FLANKER · goes around, hits the side" }
+  finisher: { color: "#ff3a2a", says: "FINISHER · closes and ends it" }
+  tank:     { color: "#9ab8e0", says: "TANK · soaks it, draws it, holds ground" }
+  support:  { color: "#7dff9a", says: "SUPPORT · makes the others better" }
+  bombardment: { color: "#ffc157", says: "BOMBARDMENT" }
+  controller: { color: "#c69eff", says: "CONTROLLER" }
+  duelist: { color: "#ff8787", says: "DUELIST" }
+  raider: { color: "#fc875e", says: "RAIDER" }
+  interceptor: { color: "#68eaff", says: "INTERCEPTOR" }
+  escort: { color: "#8af7b7", says: "ESCORT" }
+  breaker: { color: "#ff925b", says: "BREAKER" }
+  marksman: { color: "#94ceff", says: "MARKSMAN" }
+  ambusher: { color: "#ed94f4", says: "AMBUSHER" }
+  commander: { color: "#ffe6a4", says: "COMMANDER" }
+  hunter: { color: "#ff968e", says: "HUNTER" }
+  siege: { color: "#ffc772", says: "SIEGE" }
+  multirole: { color: "#ecf5ff", says: "MULTIROLE" }
+groups:
+  - { id: pilots, label: "SKS PILOTS · PLAYABLE" }
+  - { id: threat, label: "T.h.R.E.A.T." }
+  - { id: aces, label: "ACES" }
+  - { id: planetary, label: "PLANETARY DEFENCE FORCES" }
+  - { id: strange, label: "STRANGE ENCOUNTERS" }
+  - { id: sludge, label: "SLUDGE" }
+units:
+  - id: beetle
+    frame: beetle
+    group: pilots
+    role: flanker
+    lines:
+      - "Smallest frame on the field. Big mechs struggle to track you: live in their blind side."
+      - "TELEPORT past the line of fire, never through it. Come out behind and bell them with Tenseiga."
+      - "PLASMA HORN from the air impales: dive, carry them, flick them into their friends."
+      - "Wing Song cones a crowd that bunched up chasing you."
+      - "HALO GUARD · F / RB. Ring once per 8 s. Inside 12 m you and allies restore 20% HP and EN, clear daze and stagger, and steady for 4 s. All foes halt for one 4d6 roll in seconds. Undead, including Sludge, also take 900 base damage, stun and slow."
+    use: "getting behind a pinned target · breaking up a cluster · finishing a staggered mech"
+    watch: "anything that stomps: a big mech's stride lands on you · low HP, no trades"
+  - id: junk
+    frame: junk
+    group: pilots
+    role: flanker
+    lines:
+      - "Heel rollers make you the fastest thing at ground level: circle, never stand."
+      - "MG W/ LAUNCHER pins from range; shoulder missiles lock and curve around cover."
+      - "Thief crits: weak spots pay out JACKPOTs. Hit the sides and rear."
+      - "SCRAP KNUCKLE ends a stunned mech. Get in, hit, roll out."
+    use: "flanking runs · harassing artillery · stealing crits from the side"
+    watch: "getting stepped on under bigger mechs · open ground with no cover to roll behind"
+  - id: real
+    frame: real
+    group: pilots
+    role: bombardment
+    lines:
+      - "The Ace is the squad's rifleman: vulcans and carbine keep heads down so others can move."
+      - "1 HEAD VULCANS: free, 300 rounds. Chip armor and pop drones while your hands stay on the shield."
+      - "2 BEAM CARBINE: 8 EN a shot, long and straight. Your main gun at range."
+      - "3 BAZOOKA: both hands, 40 shells, big splash. With the gun in both hands, F becomes a stomp kick."
+      - "4 SABER + SHIELD: the saber keeps its full bite past the damage cap. Fire swings it, F kicks."
+      - "THE SHIELD rides your left arm on slots 1 to 4: every hit that lands while one of those is out takes half damage, and the blow staggers whoever threw it."
+      - "5 GIANT CANNON: that KTCHACK is the cannon docking onto your frame. You slow to a third of your speed, it costs 90 EN, and the beam pierces everything in a line for 9,000."
+      - "No shield while docked. Fire it once, then press 1 to 4 (or roll the wheel) and it undocks with a lighter KTCHACK: you're back at full speed with the shield up."
+      - "6 GIANT C4: fire sticks a charge, fire again blows it. Three charges; only an ammo crate brings them back."
+      - "F is the ROCKET HAMMER when a hand is free, the stomp kick when both are busy."
+    use: "suppressing a lane · covering a teammate's flank run · long fights · one cannon shot down a lined-up column"
+    watch: "standing docked: slow and shieldless · C4 only comes back from crates · don't duel a super robot up close"
+  - id: aura
+    frame: aura
+    group: pilots
+    role: finisher
+    lines:
+      - "Aura wings fly: come in over their fire, not through it."
+      - "WIRE CLAW drags a straggler out of the pack and onto your sword."
+      - "Aura Slash pins from range; HYPER AURA SLASH pierces the whole line."
+      - "The hand crossbow covers the approach. Close, cut, lift off."
+    use: "diving the backline · finishing what the pinners hold · aerial flanks"
+    watch: "flying into massed rifles · EN: hyper slash is costly"
+  - id: mimi   # Field Manual page for Mimi (every other pilot had a hand-written page; she fell back to her tag line). Lines and role: Savi's pick
+    frame: mimi
+    group: pilots
+    role: support
+    lines:
+      - "Three MINI MECHS fly out on slot 3: a gun, a baby laser, a little missile. They pull aggro off you and the squad."
+      - "Slot 5 or G plants her CRYSTAL ahead: foes in the ring burn and slow, allies in it heal. Fire again to call it home."
+      - "Hold R / LB: the mimic winds up a grenade and spits it only when you let go. Full charge doubles it and punches through armor."
+      - "MIMIC'S LOOT rips a weapon off a fresh wreck: a reaper sword, a Rex hammer cannon. Use it till it breaks."
+      - "Wing fans fold flat to her back on the ground and open aloft: hover in place, climb, dive."
+    use: "holding a point inside the crystal ring · drawing fire with minis · armor-cracking grenade spits"
+    watch: "the crystal ring is where enemies want you · EN: minis cost 40"
+  - id: solara
+    frame: solara
+    group: pilots
+    role: marksman
+    lines:
+      - "Hover high on the robe's float and draw the MOONBOW: a full draw goes through four."
+      - "Everything she shoots is frost: slowed foes are easy arrows."
+      - "Lock a target and loose the ICE CRYSTAL PHALANX: six shards find it."
+      - "Save the ICE DRAGON for a line of them walking at you."
+    use: "picking off from range · freezing a rush · thinning a line"
+    watch: "light armor up close: ICE DAGGER, then MOONSTEP away"
+  - id: gate
+    frame: gate
+    group: pilots
+    role: multirole
+    pages:
+      - title: "GENERAL · THE THREE GATES"
+        show: modes
+        mode: 1
+        lines:
+          - "One robot, three jets, three pilots. Each Gate is a different job: change for the job, not by habit."
+          - "GATE 1 HAWK flies: combos from the air. GATE 2 SAMURAI is the fastest thing on the field. GATE 3 KNIGHT is the wall."
+          - "Change when the fight changes: they bunched up → Knight. They spread out → Samurai. They hide behind cover → Hawk, go over it."
+          - "Gate select (4 5 6) readies a Gate; fire transforms. The jets reform in mode order."
+        use: "every role, one at a time"
+        watch: "changing mid-crossfire: change behind cover, or split through"
+      - title: "JET SPLIT & JET BURST"
+        show: jets
+        card: /cdn/value.ef40b193c5d7db334f0b704e53a565aaf13a5903ee66c8d0682b8126c8bc5548.png # the three jets on a Getter-style launch platform (creator 2026-11-27)
+        anchors: [[1, 76, 29, 50], [36, 2, 50, 36], [71, 4, 70, 42]] # black jet / red jet / blue jet: each call on its own jet (creator 2026-11-27)
+        mode: 1
+        lines:
+          - "R / LB is the JET SPLIT: the robot comes apart into three jets at {{gate.split.speed}} m/s, {{gate.split.invulnMs}} ms where nothing lands. A dodge and a fast move away."
+          - "HOLD it past {{gate.jetBurst.holdMs}} ms (or hold change) and the jets stay apart: JET BURST, {{gate.jetBurst.enPerSec}} EN a second, {{gate.jetBurst.minEn}} EN to start. They fly free and strafe."
+          - "Each jet shoots its own minor fire: black {{gate.jetBurst.black.name}} ({{gate.jetBurst.black.damage}}), red {{gate.jetBurst.red.name}} ({{gate.jetBurst.red.damage}}), blue {{gate.jetBurst.blue.name}} ({{gate.jetBurst.blue.damage}})."
+          - "Let go and they reform. Use it to cross over a firing line, hang above a pinned mech, peck, and drop back in."
+        use: "escaping a pounce · crossing open ground · chip damage from above"
+        watch: "burst burns EN every second and needs a floor of EN to start · minor fire won't kill a tank"
+      - title: "GATE 1 · HAWK · AIR & COMBOS"
+        mode: 1
+        pick: [GEM RAY, TOMAHAWK THROW, MAGNET TOMAHAWK, TOMAHAWK SWING, GATE VULCAN, COIN SHOT]
+        lines:
+          - "Best when in the air, and dealing combo attacks (creator)."
+          - "Hold jump to fly. From above, cover means nothing: GEM RAY pierces the whole line below."
+          - "Combo: TOMAHAWK THROW (G) out through them, it spins home; the MAGNET TOMAHAWK (4) pulls it back through them again."
+          - "F with the axe in hand is the TOMAHAWK SWING. Throw, recall, dive, swing: four hits, one pass."
+          - "Vulcan pins while the ray recharges; COIN SHOT is the long poke. With the vulcan out both hands are on a heavy auto gun, so F is the VULCAN KICK (2000 dmg, 0.8 s stun)."
+        use: "hunting from above · combos on a pinned mech · clearing ranks behind cover"
+        watch: "the gem ray's big EN bite · open sky with ranged foes below"
+      - title: "GATE 2 · KING OF SPEED · DRILL TUNNEL"
+        mode: 2
+        pick: [DRILL TUNNEL, DRILL ARM, DRILL SPIN, GATE TORNADO, DRILL BURROW, GATE KICK, MAGNETO-SAMURAI SWORD, AFTER IMAGE MACH SPEED]
+        anchors: [[1, 28, 34, 54], [1, 4, 37.7, 38.8], [1, 52, 35.4, 48.7], [71, 4, 50, 28], [1, 76, 31, 63], [71, 68, 59.6, 70], [71, 36, 62.5, 45.5], [71, 84, 44, 66]] # every drill call on the drill, the sword on the katana, mach speed on the legs (creator 2026-11-27)
+        lines:
+          - "King of speed (creator). The DRILL ARM flies out; Azua Wrobaj recalls it if you take the pressure off him."
+          - "DRILL TUNNEL (weapon 3, {{gate.modes.2.arms.2.en}} EN): lock on to an enemy, run past them, then face the direction you want to face after your attack is executed. The lock holds {{gate.modes.2.arms.2.lockMs}} ms."
+          - "It dives under them, tunnels, and surfaces BEHIND them, drilling up: {{gate.modes.2.arms.2.damage}} and they go into the air; the chain pierces whoever stands near for {{gate.modes.2.arms.2.rise.chainDamage}}."
+          - "GATE TORNADO stuns and can paralyze; hold it for the horizontal storm. G burrows to the nearest mech."
+          - "MAGNETO-SAMURAI SWORD (hip katana): tap for the lunge cut, hold for the MULTICUT flurry, which guards a narrow front arc. The magnetized edge drags the cut deep into the armor: it ignores resistances and bites 25% deeper. PIERCE! shows when it lands."
+          - "Sword out, the folded drill is a shield: what hits it takes only a quarter. Lunge in, multicut, kick out."
+          - "AFTER IMAGE MACH SPEED (the legs): run flat out for 1 s without stopping and red afterimages peel off: x1.35 speed and 30% of hits strike a ghost. Keep running: every 1.33 s climbs a MACH, up to MACH 5, +0.15 speed each. Hitting a wall ends it with a stagger; ramming a mech deals 600 x your MACH."
+        use: "the fastest flank in the game · ending a duel from underneath · carving a crowd · walking into rifle fire"
+        watch: "the tunnel's lock timer: commit · EN for tunnel + spin back to back · the sword guards the front arc only"
+      - title: "GATE 3 · KNIGHT · THE HALBERD"
+        mode: 3
+        pick: [HALBERD SWING, HALBERD, GETTER MISSILES, HALBERD GRAPPLE, GIANT BOW, THUNDERWAVE, GRAB & THROW]
+        lines:
+          - "The toughest and slowest of the three (creator): {{gate.modes.3.speed}}x walk against Samurai's {{gate.modes.2.speed}}x. Hold ground; let them come to the halberd."
+          - "IN HAND: F / RB swings the HALBERD SWING ({{gate.modes.3.halberdSwing.damage}}, {{gate.modes.3.halberdSwing.reach}} m, lunges {{gate.modes.3.halberdSwing.lunge}} m). FIRE / RT on weapon 1 throws it ({{gate.modes.3.arms.0.damage}}, out {{gate.modes.3.arms.0.range}} m): it flies through them and comes back to your hands."
+          - "WHILE IT'S OUT: fire again and the shoulders loose a pair of GETTER missiles ({{gate.modes.3.arms.0.missiles.damage}} each, {{gate.modes.3.arms.0.missiles.splash}} m blast). Catch it on the way home."
+          - "EMPTY HANDS (halberd away, bow drawn, thunderwave up): F / RB becomes the BINDING GRAB. One hit hooks a mech in the arms: HOLD melee and every {{gate.modes.3.melee.stageMs}} ms it bites again ({{gate.modes.3.melee.damage}}: grab, crush, shred) for up to {{gate.modes.3.melee.maxHoldMs}} ms. LET GO and it's LAUNCHED: {{gate.modes.3.melee.toss}} out, {{gate.modes.3.melee.launch}} up, farther the longer you held."
+          - "Empty them on purpose: GIANT BOW (weapon 2, hold to draw {{gate.modes.3.arms.1.chargeMs}} ms for x{{gate.modes.3.arms.1.chargeMult}}) or THUNDERWAVE (6: tap, hold to upcast, {{gate.modes.3.thunder.radius}} m, +{{gate.modes.3.thunder.perLevel}} a level, no saves). G / B: GRAB & THROW one into the rest ({{gate.modes.3.special.damage}})."
+        use: "holding a choke · breaking a crowd · peeling the biggest mech off a teammate"
+        watch: "slow: you can't outrun a flank, so face it · thunderwave and upcast burn EN fast"
+  - id: djinn
+    frame: djinn
+    group: pilots
+    role: finisher
+    lines:
+      - "Huge HP, huge hits, slow. You don't flank: you are the thing they must answer."
+      - "ROCKET FISTS pierce and U-turn: throw them past a pack and they hit it twice."
+      - "CHEST FIRE is a shotgun that outranges the ACID HURRICANE; eye beams pin."
+      - "No punches while the fists are out: push kick under them."
+    use: "ending a fight others set up · walking a lane open · boss duels"
+    watch: "fast flankers you can't turn to · getting stuck fistless"
+  - id: sun
+    frame: sun
+    group: pilots
+    role: tank
+    lines:
+      - "Heavy armor: Sun Titan takes the hit so the squad doesn't."
+      - "SUN JET dodge is armor, not invulnerability: you take a quarter, so dodge INTO a bad spot to get out of it."
+      - "Tank form rams and takes even less: drive through their line."
+      - "Javelin and solar burst pin at long range; sun whip and war fan clear what climbs on you."
+    use: "drawing fire · ramming a line open · protecting a downed teammate"
+    watch: "slow turn · fast enemies behind you"
+  - id: emp
+    frame: emp
+    group: pilots
+    role: tank
+    lines:
+      - "Biggest frame, 9,000 HP: you're the wall and the hammer."
+      - "EM YOYOS and CHAIN GEAR grab and drag; ELECTRIC BEAM pins at long range."
+      - "Lock with EM TORNADO, then the drill: the classic finisher."
+      - "Twin Lancer when hands are free; kicks when they're busy."
+    use: "boss fights · holding the line for the squad · combo finishers"
+    watch: "huge target: everything hits you · EN for the tornado"
+  - id: hiker
+    frame: hiker
+    group: pilots
+    role: duelist
+    name: HIKER ATLANTA · SUPPRESSING FIRE
+    use: Draw one rival into a running duel. The launcher gives Hiker a second job against groups.
+    watch: Keep enough EN for the heated axe.
+    lines: ["With both pistols up the sheriff kicks instead. The roundhouse alternates feet.", "The vibro-axe spends energy for a stronger blow."]
+  - id: gato
+    frame: gato
+    group: pilots
+    role: multirole
+    pages:
+      - {title: LION, role: raider, mode: 1, use: Steal attack with Golden Rush and spend it in a fast exchange., watch: The copied edge lasts 15 seconds., lines: ["Afterimage jabs reward a fast approach. Switch to the element beam when separated."]}
+      - {title: SABERTOOTH, role: controller, mode: 2, use: Catch and throw a heavy rival or break up a crowd with Quake Roar., watch: Occupied hands change melee to a kick., lines: ["Tangle arms separate one machine from its allies. The twin launchers give this form a bombardment option."]}
+      - {title: TIGER, role: bombardment, mode: 3, use: Bring the Tiger Cannon over a fight and sweep back in with heated claws., watch: Overdrive spends the reserve., lines: ["Flight gives the gold cannon a clear view. The claws give Tiger a way out of a close duel."]}
+  - id: grunt
+    enemy: grunt
+    group: threat
+    role: pinner
+    lines: ["The mass grunt: slug rifle from range, butt-stroke up close.", "Alone they're nothing; in a line they pin you. Flank the line, don't cross it."]
+    use: "free kills for a flanker"
+    watch: "three of them pinning while a reaper pounces"
+  - id: trooper
+    enemy: trooper
+    group: threat
+    role: pinner
+    lines: ["STRIX: fast, long rifle, jet kick if you close.", "It wants distance. Take it from it: close from cover, not across open ground."]
+    use: "priority target for flyers"
+    watch: "its rifle out-ranges your vulcans"
+  - id: reaper
+    enemy: reaper
+    group: threat
+    role: finisher
+    lines: ["The leap is the main attack: it crouches before the pounce. Sidestep, don't back up.", "Spit at range, tentacles slow you up close.", "Sizes roll: the big ones pounce farther."]
+    use: "dodge, then punish its landing"
+    watch: "the crouch · being slowed in a crowd"
+  - id: crab
+    enemy: crab
+    group: threat
+    role: tank
+    lines: ["CRABTANK: twin plasma from the front, claws if you're close.", "Slow to turn: go around it. Its back is soft."]
+    use: "flanker practice"
+    watch: "standing in front of it"
+  - id: rex
+    enemy: rex
+    group: threat
+    role: tank
+    lines: ["IRON REX: back mortars arc over cover. Cover doesn't save you; distance does, or closeness.", "Slow. Get under the mortars and stay at its side.", "Its hammer is a threat even when the mortars are idle."]
+    use: "the whole squad's target"
+    watch: "the hammer punch if you hug its front"
+  - id: ace
+    enemy: grunt
+    group: aces
+    role: finisher
+    name: "THREAT ACE · RAINBOW TIERS"
+    lines: ["Only Aces wear the rainbow tiers: the colour tells you how far above a grunt it is.", "Same weapons, more HP and harder hits. Treat it like the boss of its squad.", "Pin it first; never trade with it alone."]
+    use: "Lead a wave from the front with a tier boost to hull and attack."
+    watch: "the higher the tier, the less a flank alone will do"
+  - id: unseen
+    enemy: unseen
+    group: strange
+    role: flanker
+    lines: ["Glass-skinned: you see it when it's already close.", "Watch the shimmer and the radar, keep your back to a wall."]
+    use: "a splash weapon finds it"
+    watch: "turning your back"
+  - id: scout
+    enemy: scout
+    group: strange
+    role: support
+    lines: ["TEAR-DROP SCOUT circles and calls in the rest. No gun of its own.", "Kill it first or the fight gets bigger."]
+    use: "vulcans, missiles: anything that tracks"
+    watch: "ignoring it"
+  - id: digger
+    enemy: digger
+    group: strange
+    role: tank
+    lines: ["MOON DIGGER: four arms, heavy hits, slow.", "Never melee it head on; kite it and shoot."]
+    use: "patience"
+    watch: "letting it corner you"
+  - id: bluejay
+    enemy: bluejay
+    group: strange
+    role: pinner
+    lines: ["SKS RESCUE · White plates, blue trim, one gold star. Look for a green SKS signal. A stolen shell can look exactly the same.", "STARLING spits 1–6 cyan pulses at a time. Within 18 m it pours out a continuous stream, just behind Hawk’s Vulcan."]
+    use: "friendly cover · hail the rescue wing"
+    watch: "the duplicate with a dead radio"
+  - id: facewearer
+    enemy: facewearer
+    group: strange
+    role: flanker
+    pages:
+      - title: FACE-WEARER · THE HOST
+        lines: ["UNDEAD · It downs a mech, consumes the crew and keeps their weapons. Any mech can hide it. Friend, foe, even a god.", "At 12 m the armor tears open. It leaps for a 4.5 m bite. Pull beyond 12 m and the very same shell seals up and fires again."]
+        use: "Halo Guard chimes expose and hold it"
+        watch: "no friendly signal"
+      - title: FACE-WEARER · STOLEN SIGNALS
+        lines: ["SKS archive · 35% Bluejay, 30% line, 20% escorts, 10% hangar, 4% super or custom, 1% GodMech.", "In Story it can steal a downed mech from any side. Even yours. Blades echo at range. Unarmed shells spit acid."]
+        use: "check the signal, not the paint"
+        watch: "a familiar weapon turned on you"
+  - id: astral_ghost
+    enemy: astral_ghost
+    group: strange
+    role: flanker
+    lines: ["An astral pilot: fast, fragile.", "One clean hit ends it."]
+    use: "quick shots"
+    watch: "swarms"
+  - id: astral_husk
+    enemy: astral_husk
+    group: strange
+    role: support
+    lines: ["A soul-bound wreck: it doesn't fight, it holds something.", "Clear it when the field is quiet."]
+    use: "loot and secrets"
+    watch: "stopping to break it mid-fight"
+
+# The archive shares its sources and page numbers through bibliography.yml.
+pantheonNotes:
+  homes:
+    earth: 'Earth · Malkuth · the Elements'
+    pluto: 'Pluto · underworld. The fleet chose these, not a classical planet chart.'
+    moon: 'Moon · Yesod'
+    mercury: 'Mercury · Hod'
+    venus: 'Venus · Netzach'
+    sun: 'Sun · Tiphareth'
+    mars: 'Mars · Geburah'
+    jupiter: 'Jupiter · Chesed'
+    saturn: 'Saturn · Binah'
+    uranus: 'Uranus · Sky guard. The fleet chose sky deities for this outer world, beyond the seven classical spheres.'
+    neptune: 'Neptune · Sea guard. The fleet drew its roster from seafaring traditions, beyond the seven classical spheres.'
+  entries:
+    god_pluto: "The city calls its Hades frame Pluto. Knight describes the underworld king on the 32nd Path."
+    god_pluto_persephone: "Knight tells of Persephone and the pomegranate. The paired frames are the fleet’s reading."
+    god_pluto_ereshkigal: "Seven gates of the Mesopotamian underworld. A Pluto settler tradition."
+    god_pluto_anubis: "Pluto’s mortuary court chose the weighing aspect. Mercury keeps the guide."
+    god_pluto_yama: "The judge and his noose come from the colony’s South Asian traditions."
+    god_pluto_hel: "The ice district chose the Norse ruler of the dead for its own hall."
+    god_earth: "Knight discusses Gaea as Earth and as a primordial figure. This is her Earth aspect."
+    god_earth_demeter: "Knight identifies Demeter as the Earth Mother."
+    god_earth_persephone: "Earth’s returning daughter, distinct from the queen below."
+    god_earth_sandalphon: "Knight names the archangel of Malkuth. The frame wears citrine, olive, russet and black."
+    god_earth_adonai: "A machine bearing the God Name of Malkuth, not a separate pagan deity."
+    god_moon: 'Knight names Selene among the lunar figures.'
+    god_moon_artemis: 'Artemis stands beside Selene and Hecate in the lunar tradition.'
+    god_moon_hecate: 'Knight links Hecate to the Moon as well as the crossroads.'
+    god_moon_ishtar: 'Knight discusses a lunar Ishtar as well as Venus. The fleet built two frames.'
+    god_moon_ea: 'Knight links Ea to water and the Moon at Ur. This tablet bearer is the counterpart of Neptune’s Ea.'
+    god_neptune_ea: 'The fleet gave Neptune the sea aspect. His Moon counterpart draws on the teacher of Ur.'
+    god_moon_thoth: 'Thoth counts the nights here. His other post is Mercury, the scribes’ world.'
+    god_mercury_thoth: 'Thoth serves the scribes here and keeps lunar time on the Moon.'
+    god_mercury: 'Hermes belongs to the same sphere as Thoth the scribe.'
+    god_venus: 'Knight gives Aphrodite pride of place on Venus.'
+    god_venus_ishtar: 'Ishtar spans Venus and the Moon. This frame serves the morning star.'
+    god_sun_apollo: 'Knight names Apollo as a solar figure.'
+    god_mars: 'Ares shares the martial sphere with Thor in Knight’s account.'
+    god_jupiter: 'Zeus rules the sphere in Knight’s account.'
+    god_jupiter_thor: 'Knight places Thor on Mars. The fleet also fields a ranged storm protector on Jupiter. His red Martian counterpart wields a siege hammer.'
+    god_mars_thor: 'Knight places Thor with Mars. Red Anvil embodies that aspect. A second Thor guards Jupiter.'
+    god_saturn_binah: 'This frame takes the name of the sphere itself.'
+    god_saturn_nephthys: 'Knight suggests Nephthys as one face of the dark aspect of Binah.'

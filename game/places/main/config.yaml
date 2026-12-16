@@ -1,0 +1,55 @@
+atmosphere:
+  clouds:
+    altitude: 500
+    density: 0.45
+    enabled: true
+    opacity: 0.8
+    thickness: 600
+    color: "#5a78a8"
+    speed: 4
+  fog:
+    far: 600
+    kind: linear
+    near: 120
+    color: "#4b6fa8"
+  look:
+    script: scripts/look-default.js
+  moon:
+    intensity: 3
+  sky:
+    kind: realistic
+    model: hosek
+  stars:
+    density: 0.8
+    enabled: true
+    milkyWay: 0.8
+  timeOfDay: 17.2
+  wind:
+    direction: 230
+    speed: 9
+defaultSpawnPoint:
+  x: 0
+  y:
+    terrain: 0
+  z: 0
+gravity:
+  x: 0
+  y: -24
+  z: 0
+# 3d: the engine draws this place, so it needs 3D graphics to open. A game that is only its HTML screen is mode ui.
+mode: 3d
+terrain:
+  generator: scripts/neptune-terrain.js
+  kind: heightmap
+  material: { kind: scripted, script: scripts/mat-icefield.js }
+  materials:
+    - {albedo: cdn/texture-terrain-sand-realistic-albedo.png, id: grass, pbr: true, tint: oklch(0.72 0.06 240)}
+    - {albedo: cdn/texture-terrain-gravel-realistic-albedo.png, id: gravel, pbr: true, tint: oklch(0.66 0.04 230)}
+    - {albedo: cdn/texture-terrain-rock-realistic-albedo.png, id: rock, pbr: true, tint: oklch(0.55 0.03 260)}
+    - {albedo: cdn/texture-terrain-snow-realistic-albedo.png, id: ice, pbr: true, tint: oklch(0.86 0.05 230), textureScale: 3}
+  seed: 1
+  marks:
+    beacon_n: {kind: flatten, center: {x: 0, z: -34}, height: 0, shape: {kind: circle, radius: 5}, falloff: 3}
+    beacon_s: {kind: flatten, center: {x: 0, z: 34}, height: 0, shape: {kind: circle, radius: 5}, falloff: 3}
+    beacon_w: {kind: flatten, center: {x: -34, z: 0}, height: 0, shape: {kind: circle, radius: 5}, falloff: 3}
+    beacon_e: {kind: flatten, center: {x: 34, z: 0}, height: 0, shape: {kind: circle, radius: 5}, falloff: 3}

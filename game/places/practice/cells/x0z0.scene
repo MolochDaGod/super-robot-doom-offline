@@ -1,0 +1,188 @@
+# spawn-scene v2 yaml x0z0
+floor:
+  feetPosition: {x: 0, y: -2, z: 0}
+  id: floor
+  material: {color: oklch(0.62 0.05 245), repeat: [150, 980], roughness: 0.95, texture: cdn/texture-terrain-gravel-realistic-albedo.png}
+  physics: static
+  primitive: {depth: 9800, height: 2, kind: box, width: 1500}
+pit_pad:
+  children: [{behavior: scripts/vs-pad.js, feetPosition: {x: 0, y: 0.3, z: 0}, id: zone, physics: {body: static, trigger: true}, primitive: {height: 3, kind: cylinder, radius: 2.6}, state: {to: arena}, visible: false}, {feetPosition: {x: 0, y: 0.08, z: 0}, id: ring, material: {color: "#ff4a4a", emissive: "#ff4a4a", emissiveIntensity: 3}, primitive: {innerRadius: 2.4, kind: ring, outerRadius: 2.8}, rotation: {pitch: -90}}, {feetPosition: {x: 0, y: 2, z: 0}, id: lamp, light: {color: "#ff6a4a", distance: 14, intensity: 3, kind: point}}, {feetPosition: {x: 0, y: 6.5, z: 0}, id: sign, vector: "<svg viewBox='0 0 240 70' width='7m' billboard='yaw'><rect x='2' y='2' width='236' height='66' rx='6' fill='#0c1220' stroke='#ff4a4a' stroke-width='3'/><text x='120' y='32' text-anchor='middle' font-family='display' font-size='24' fill='#ff6a5a'>BACK TO THE PIT</text><text x='120' y='56' text-anchor='middle' font-family='sans-serif' font-size='14' fill='#ffe9c0'>step on the pad</text></svg>"}]
+  feetPosition: {x: 26, y: 0, z: 30}
+  id: pit_pad
+ratio_0:
+  children: [{feetPosition: {x: 0, y: 5.4, z: 0}, vector: "<svg billboard='yaw' viewBox='0 0 200 44' width='7m'><rect x='2' y='2' width='196' height='40' rx='4' fill='#0c1220' stroke='#e07b39' stroke-width='2'/><text x='100' y='20' text-anchor='middle' font-family='display' font-size='15' fill='white'>JUNKDOG</text><text x='100' y='37' text-anchor='middle' font-family='sans-serif' font-size='13' fill='#ffd9a0'>3.8 m tall</text></svg>"}]
+  feetPosition: {x: -30, y: 0, z: 10}
+  id: ratio_0
+  material: {color: oklch(0.6 0.12 60), roughness: 0.7}
+  physics: static
+  primitive: {depth: 4, height: 3.8, kind: box, width: 4}
+  tags: [heightline]
+ratio_1:
+  children: [{feetPosition: {x: 0, y: 3.6, z: 0}, vector: "<svg billboard='yaw' viewBox='0 0 200 44' width='7m'><rect x='2' y='2' width='196' height='40' rx='4' fill='#0c1220' stroke='#e07b39' stroke-width='2'/><text x='100' y='20' text-anchor='middle' font-family='display' font-size='15' fill='white'>BEETLEBIRDMAN</text><text x='100' y='37' text-anchor='middle' font-family='sans-serif' font-size='13' fill='#ffd9a0'>2 m tall</text></svg>"}]
+  feetPosition: {x: -30, y: 0, z: 3}
+  id: ratio_1
+  material: {color: oklch(0.6 0.2 25), roughness: 0.7}
+  physics: static
+  primitive: {depth: 4, height: 2, kind: box, width: 4}
+  tags: [heightline]
+ratio_2:
+  children: [{feetPosition: {x: 0, y: 10.6, z: 0}, vector: "<svg billboard='yaw' viewBox='0 0 200 44' width='7m'><rect x='2' y='2' width='196' height='40' rx='4' fill='#0c1220' stroke='#e07b39' stroke-width='2'/><text x='100' y='20' text-anchor='middle' font-family='display' font-size='15' fill='white'>AURA KNIGHT</text><text x='100' y='37' text-anchor='middle' font-family='sans-serif' font-size='13' fill='#ffd9a0'>9 m tall</text></svg>"}]
+  feetPosition: {x: -30, y: 0, z: -4}
+  id: ratio_2
+  material: {color: oklch(0.55 0.15 150), roughness: 0.7}
+  physics: static
+  primitive: {depth: 4, height: 9, kind: box, width: 4}
+  tags: [heightline]
+ratio_3:
+  children: [{feetPosition: {x: 0, y: 19.6, z: 0}, vector: "<svg billboard='yaw' viewBox='0 0 200 44' width='7m'><rect x='2' y='2' width='196' height='40' rx='4' fill='#0c1220' stroke='#e07b39' stroke-width='2'/><text x='100' y='20' text-anchor='middle' font-family='display' font-size='15' fill='white'>SK ACE</text><text x='100' y='37' text-anchor='middle' font-family='sans-serif' font-size='13' fill='#ffd9a0'>18 m tall</text></svg>"}]
+  feetPosition: {x: -30, y: 0, z: -11}
+  id: ratio_3
+  material: {color: oklch(0.85 0.03 250), roughness: 0.7}
+  physics: static
+  primitive: {depth: 4, height: 18, kind: box, width: 4}
+  tags: [heightline]
+ratio_5:
+  children: [{feetPosition: {x: 0, y: 26.6, z: 0}, vector: "<svg billboard='yaw' viewBox='0 0 200 44' width='7m'><rect x='2' y='2' width='196' height='40' rx='4' fill='#0c1220' stroke='#e07b39' stroke-width='2'/><text x='100' y='20' text-anchor='middle' font-family='display' font-size='15' fill='white'>STARDUST DJINN</text><text x='100' y='37' text-anchor='middle' font-family='sans-serif' font-size='13' fill='#ffd9a0'>25 m tall</text></svg>"}]
+  feetPosition: {x: -30, y: 0, z: -25}
+  id: ratio_5
+  material: {color: oklch(0.4 0.15 290), roughness: 0.7}
+  physics: static
+  primitive: {depth: 4, height: 25, kind: box, width: 4}
+  tags: [heightline]
+ratio_6:
+  children: [{feetPosition: {x: 0, y: 39.6, z: 0}, vector: "<svg billboard='yaw' viewBox='0 0 200 44' width='7m'><rect x='2' y='2' width='196' height='40' rx='4' fill='#0c1220' stroke='#e07b39' stroke-width='2'/><text x='100' y='20' text-anchor='middle' font-family='display' font-size='15' fill='white'>GATE ROBOT</text><text x='100' y='37' text-anchor='middle' font-family='sans-serif' font-size='13' fill='#ffd9a0'>38 m tall</text></svg>"}]
+  feetPosition: {x: -30, y: 0, z: -32}
+  id: ratio_6
+  material: {color: oklch(0.55 0.2 25), roughness: 0.7}
+  physics: static
+  primitive: {depth: 4, height: 38, kind: box, width: 4}
+  tags: [heightline]
+ratio_7:
+  children: [{feetPosition: {x: 0, y: 51.6, z: 0}, vector: "<svg billboard='yaw' viewBox='0 0 200 44' width='7m'><rect x='2' y='2' width='196' height='40' rx='4' fill='#0c1220' stroke='#e07b39' stroke-width='2'/><text x='100' y='20' text-anchor='middle' font-family='display' font-size='15' fill='white'>SUN TITAN</text><text x='100' y='37' text-anchor='middle' font-family='sans-serif' font-size='13' fill='#ffd9a0'>50 m tall</text></svg>"}]
+  feetPosition: {x: -30, y: 0, z: -39}
+  id: ratio_7
+  material: {color: oklch(0.75 0.17 75), roughness: 0.7}
+  physics: static
+  primitive: {depth: 4, height: 50, kind: box, width: 4}
+  tags: [heightline]
+ratio_8:
+  children: [{feetPosition: {x: 0, y: 58.6, z: 0}, vector: "<svg billboard='yaw' viewBox='0 0 200 44' width='7m'><rect x='2' y='2' width='196' height='40' rx='4' fill='#0c1220' stroke='#e07b39' stroke-width='2'/><text x='100' y='20' text-anchor='middle' font-family='display' font-size='15' fill='white'>EMP V</text><text x='100' y='37' text-anchor='middle' font-family='sans-serif' font-size='13' fill='#ffd9a0'>57 m tall</text></svg>"}]
+  feetPosition: {x: -30, y: 0, z: -46}
+  id: ratio_8
+  material: {color: oklch(0.55 0.15 250), roughness: 0.7}
+  physics: static
+  primitive: {depth: 4, height: 57, kind: box, width: 4}
+  tags: [heightline]
+ratio_sign:
+  children: [{feetPosition: {x: -2.6, y: 0, z: 0}, material: {color: "#4a5468", metalness: 0.6, roughness: 0.4}, physics: static, primitive: {depth: 0.3, height: 4, kind: box, width: 0.3}}, {feetPosition: {x: 2.6, y: 0, z: 0}, material: {color: "#4a5468", metalness: 0.6, roughness: 0.4}, physics: static, primitive: {depth: 0.3, height: 4, kind: box, width: 0.3}}, {feetPosition: {x: 0, y: 4.6, z: 0}, vector: "<svg viewBox='0 0 300 170' width='6.4m'><rect x='3' y='3' width='294' height='164' rx='6' fill='#0c1220' stroke='#e07b39' stroke-width='4'/><text x='150' y='34' text-anchor='middle' font-family='display' font-size='26' fill='#ffd9a0'>REAL RATIOS</text><text x='150' y='58' text-anchor='middle' font-family='sans-serif' font-size='12' fill='white'>every frame, stood at its true height</text><text x='150' y='80' text-anchor='middle' font-family='sans-serif' font-size='11' fill='#c8d2e6'>Real robots stay small: a pilot-sized frame.</text><text x='150' y='96' text-anchor='middle' font-family='sans-serif' font-size='11' fill='#c8d2e6'>Super robots tower, built on old power.</text><text x='150' y='112' text-anchor='middle' font-family='sans-serif' font-size='11' fill='#c8d2e6'>Small means quick and hard to hit.</text><text x='150' y='128' text-anchor='middle' font-family='sans-serif' font-size='11' fill='#c8d2e6'>Big means a long reach and heavy stomps.</text><text x='150' y='152' text-anchor='middle' font-family='sans-serif' font-size='10' fill='#e07b39'>in battle, sizes are shrunk so everyone fits the field</text></svg>"}]
+  feetPosition: {x: -24, y: 0, z: 18}
+  id: ratio_sign
+  rotation: {yaw: -130}
+seg0:
+  castShadow: false
+  children: [{feetPosition: {x: 0, y: 17.5, z: 0}, id: mark, vector: "<svg viewBox='0 0 300 70' width='14m' billboard='yaw'><rect x='3' y='3' width='294' height='64' rx='4' fill='#0c1220' stroke='#e07b39' stroke-width='4'/><text x='150' y='48' text-anchor='middle' font-family='display' font-size='38' fill='#ffd84a'>LAP KM 0.0</text></svg>"}]
+  feetPosition: {x: 0, y: 0, z: 4500}
+  id: seg0
+  primitive: {kind: scripted, script: scripts/practice-track.js, seed: 1}
+seg1:
+  castShadow: false
+  children: [{feetPosition: {x: 0, y: 17.5, z: 0}, id: mark, vector: "<svg viewBox='0 0 300 70' width='14m' billboard='yaw'><rect x='3' y='3' width='294' height='64' rx='4' fill='#0c1220' stroke='#e07b39' stroke-width='4'/><text x='150' y='48' text-anchor='middle' font-family='display' font-size='38' fill='#ffd84a'>LAP KM 0.5</text></svg>"}]
+  feetPosition: {x: 0, y: 0, z: 4000}
+  id: seg1
+  primitive: {kind: scripted, script: scripts/practice-track.js, seed: 2}
+seg10:
+  castShadow: false
+  children: [{feetPosition: {x: 0, y: 17.5, z: 0}, id: mark, vector: "<svg viewBox='0 0 300 70' width='14m' billboard='yaw'><rect x='3' y='3' width='294' height='64' rx='4' fill='#0c1220' stroke='#e07b39' stroke-width='4'/><text x='150' y='48' text-anchor='middle' font-family='display' font-size='38' fill='#ffd84a'>LAP KM 2.0</text></svg>"}]
+  feetPosition: {x: 0, y: 0, z: -500}
+  id: seg10
+  primitive: {kind: scripted, script: scripts/practice-track.js, seed: 5}
+seg11:
+  castShadow: false
+  children: [{feetPosition: {x: 0, y: 17.5, z: 0}, id: mark, vector: "<svg viewBox='0 0 300 70' width='14m' billboard='yaw'><rect x='3' y='3' width='294' height='64' rx='4' fill='#0c1220' stroke='#e07b39' stroke-width='4'/><text x='150' y='48' text-anchor='middle' font-family='display' font-size='38' fill='#ffd84a'>LAP KM 2.5</text></svg>"}]
+  feetPosition: {x: 0, y: 0, z: -1000}
+  id: seg11
+  primitive: {kind: scripted, script: scripts/practice-track.js, seed: 6}
+seg12:
+  castShadow: false
+  children: [{feetPosition: {x: 0, y: 17.5, z: 0}, id: mark, vector: "<svg viewBox='0 0 300 70' width='14m' billboard='yaw'><rect x='3' y='3' width='294' height='64' rx='4' fill='#0c1220' stroke='#e07b39' stroke-width='4'/><text x='150' y='48' text-anchor='middle' font-family='display' font-size='38' fill='#ffd84a'>LAP KM 0.0</text></svg>"}]
+  feetPosition: {x: 0, y: 0, z: -1500}
+  id: seg12
+  primitive: {kind: scripted, script: scripts/practice-track.js, seed: 1}
+seg13:
+  castShadow: false
+  children: [{feetPosition: {x: 0, y: 17.5, z: 0}, id: mark, vector: "<svg viewBox='0 0 300 70' width='14m' billboard='yaw'><rect x='3' y='3' width='294' height='64' rx='4' fill='#0c1220' stroke='#e07b39' stroke-width='4'/><text x='150' y='48' text-anchor='middle' font-family='display' font-size='38' fill='#ffd84a'>LAP KM 0.5</text></svg>"}]
+  feetPosition: {x: 0, y: 0, z: -2000}
+  id: seg13
+  primitive: {kind: scripted, script: scripts/practice-track.js, seed: 2}
+seg14:
+  castShadow: false
+  children: [{feetPosition: {x: 0, y: 17.5, z: 0}, id: mark, vector: "<svg viewBox='0 0 300 70' width='14m' billboard='yaw'><rect x='3' y='3' width='294' height='64' rx='4' fill='#0c1220' stroke='#e07b39' stroke-width='4'/><text x='150' y='48' text-anchor='middle' font-family='display' font-size='38' fill='#ffd84a'>LAP KM 1.0</text></svg>"}]
+  feetPosition: {x: 0, y: 0, z: -2500}
+  id: seg14
+  primitive: {kind: scripted, script: scripts/practice-track.js, seed: 3}
+seg15:
+  castShadow: false
+  children: [{feetPosition: {x: 0, y: 17.5, z: 0}, id: mark, vector: "<svg viewBox='0 0 300 70' width='14m' billboard='yaw'><rect x='3' y='3' width='294' height='64' rx='4' fill='#0c1220' stroke='#e07b39' stroke-width='4'/><text x='150' y='48' text-anchor='middle' font-family='display' font-size='38' fill='#ffd84a'>LAP KM 1.5</text></svg>"}]
+  feetPosition: {x: 0, y: 0, z: -3000}
+  id: seg15
+  primitive: {kind: scripted, script: scripts/practice-track.js, seed: 4}
+seg16:
+  castShadow: false
+  children: [{feetPosition: {x: 0, y: 17.5, z: 0}, id: mark, vector: "<svg viewBox='0 0 300 70' width='14m' billboard='yaw'><rect x='3' y='3' width='294' height='64' rx='4' fill='#0c1220' stroke='#e07b39' stroke-width='4'/><text x='150' y='48' text-anchor='middle' font-family='display' font-size='38' fill='#ffd84a'>LAP KM 2.0</text></svg>"}]
+  feetPosition: {x: 0, y: 0, z: -3500}
+  id: seg16
+  primitive: {kind: scripted, script: scripts/practice-track.js, seed: 5}
+seg17:
+  castShadow: false
+  children: [{feetPosition: {x: 0, y: 17.5, z: 0}, id: mark, vector: "<svg viewBox='0 0 300 70' width='14m' billboard='yaw'><rect x='3' y='3' width='294' height='64' rx='4' fill='#0c1220' stroke='#e07b39' stroke-width='4'/><text x='150' y='48' text-anchor='middle' font-family='display' font-size='38' fill='#ffd84a'>LAP KM 2.5</text></svg>"}]
+  feetPosition: {x: 0, y: 0, z: -4000}
+  id: seg17
+  primitive: {kind: scripted, script: scripts/practice-track.js, seed: 6}
+seg2:
+  castShadow: false
+  children: [{feetPosition: {x: 0, y: 17.5, z: 0}, id: mark, vector: "<svg viewBox='0 0 300 70' width='14m' billboard='yaw'><rect x='3' y='3' width='294' height='64' rx='4' fill='#0c1220' stroke='#e07b39' stroke-width='4'/><text x='150' y='48' text-anchor='middle' font-family='display' font-size='38' fill='#ffd84a'>LAP KM 1.0</text></svg>"}]
+  feetPosition: {x: 0, y: 0, z: 3500}
+  id: seg2
+  primitive: {kind: scripted, script: scripts/practice-track.js, seed: 3}
+seg3:
+  castShadow: false
+  children: [{feetPosition: {x: 0, y: 17.5, z: 0}, id: mark, vector: "<svg viewBox='0 0 300 70' width='14m' billboard='yaw'><rect x='3' y='3' width='294' height='64' rx='4' fill='#0c1220' stroke='#e07b39' stroke-width='4'/><text x='150' y='48' text-anchor='middle' font-family='display' font-size='38' fill='#ffd84a'>LAP KM 1.5</text></svg>"}]
+  feetPosition: {x: 0, y: 0, z: 3000}
+  id: seg3
+  primitive: {kind: scripted, script: scripts/practice-track.js, seed: 4}
+seg4:
+  castShadow: false
+  children: [{feetPosition: {x: 0, y: 17.5, z: 0}, id: mark, vector: "<svg viewBox='0 0 300 70' width='14m' billboard='yaw'><rect x='3' y='3' width='294' height='64' rx='4' fill='#0c1220' stroke='#e07b39' stroke-width='4'/><text x='150' y='48' text-anchor='middle' font-family='display' font-size='38' fill='#ffd84a'>LAP KM 2.0</text></svg>"}]
+  feetPosition: {x: 0, y: 0, z: 2500}
+  id: seg4
+  primitive: {kind: scripted, script: scripts/practice-track.js, seed: 5}
+seg5:
+  castShadow: false
+  children: [{feetPosition: {x: 0, y: 17.5, z: 0}, id: mark, vector: "<svg viewBox='0 0 300 70' width='14m' billboard='yaw'><rect x='3' y='3' width='294' height='64' rx='4' fill='#0c1220' stroke='#e07b39' stroke-width='4'/><text x='150' y='48' text-anchor='middle' font-family='display' font-size='38' fill='#ffd84a'>LAP KM 2.5</text></svg>"}]
+  feetPosition: {x: 0, y: 0, z: 2000}
+  id: seg5
+  primitive: {kind: scripted, script: scripts/practice-track.js, seed: 6}
+seg6:
+  castShadow: false
+  children: [{feetPosition: {x: 0, y: 17.5, z: 0}, id: mark, vector: "<svg viewBox='0 0 300 70' width='14m' billboard='yaw'><rect x='3' y='3' width='294' height='64' rx='4' fill='#0c1220' stroke='#e07b39' stroke-width='4'/><text x='150' y='48' text-anchor='middle' font-family='display' font-size='38' fill='#ffd84a'>LAP KM 0.0</text></svg>"}]
+  feetPosition: {x: 0, y: 0, z: 1500}
+  id: seg6
+  primitive: {kind: scripted, script: scripts/practice-track.js, seed: 1}
+seg7:
+  castShadow: false
+  children: [{feetPosition: {x: 0, y: 17.5, z: 0}, id: mark, vector: "<svg viewBox='0 0 300 70' width='14m' billboard='yaw'><rect x='3' y='3' width='294' height='64' rx='4' fill='#0c1220' stroke='#e07b39' stroke-width='4'/><text x='150' y='48' text-anchor='middle' font-family='display' font-size='38' fill='#ffd84a'>LAP KM 0.5</text></svg>"}]
+  feetPosition: {x: 0, y: 0, z: 1000}
+  id: seg7
+  primitive: {kind: scripted, script: scripts/practice-track.js, seed: 2}
+seg8:
+  castShadow: false
+  children: [{feetPosition: {x: 0, y: 17.5, z: 0}, id: mark, vector: "<svg viewBox='0 0 300 70' width='14m' billboard='yaw'><rect x='3' y='3' width='294' height='64' rx='4' fill='#0c1220' stroke='#e07b39' stroke-width='4'/><text x='150' y='48' text-anchor='middle' font-family='display' font-size='38' fill='#ffd84a'>LAP KM 1.0</text></svg>"}]
+  feetPosition: {x: 0, y: 0, z: 500}
+  id: seg8
+  primitive: {kind: scripted, script: scripts/practice-track.js, seed: 3}
+seg9:
+  castShadow: false
+  children: [{feetPosition: {x: 0, y: 17.5, z: 0}, id: mark, vector: "<svg viewBox='0 0 300 70' width='14m' billboard='yaw'><rect x='3' y='3' width='294' height='64' rx='4' fill='#0c1220' stroke='#e07b39' stroke-width='4'/><text x='150' y='48' text-anchor='middle' font-family='display' font-size='38' fill='#ffd84a'>LAP KM 1.5</text></svg>"}]
+  feetPosition: {x: 0, y: 0, z: 0}
+  id: seg9
+  primitive: {kind: scripted, script: scripts/practice-track.js, seed: 4}

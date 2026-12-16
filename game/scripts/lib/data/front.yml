@@ -1,0 +1,22 @@
+# The front of the game (creator 2026-11-18: "Press Start" → Story Mode / Arena Mode → the arena desk → mech select).
+# Savi built it on the creator's second ask, after noting a screen before play makes a new arrival click before they see anyone.
+menu:
+  - { id: tutorial, label: "BASIC TRAINING", note: "basic · intermediate maneuvers · expert tactics · the controller" }  # creator 2026-11-24: brothers in arms style fire and maneuver, giant robot version
+  - { id: arcade, label: "ARCADE MODE", note: "neptune to the moon · doom-style stages", tag: "READY · V1.46", tagColor: "#3cff7a" }  # creator 2026-11-23: unlocked, built  # first after training (creator 2026-12-09: new pilots should just play arcade, it ramps up slow)
+  - { id: story, label: "STORY MODE", note: "the 70-day voyage · 2 rolls a day · train your pilot every night", tag: "INCOMPLETE 7/10 · COMPLETABLE · V1.24", tagColor: "#ffb03a" }  # creator 2026-11-27: unlocked, voyage + training stops
+  - { id: arena, label: "ARENA MODE", note: "THE PIT · duels, custom battles, survival", tag: "COMPLETE · V1.77", tagColor: "#5ae0ff" }  # creator 2026-11-29: mode status labels
+# +.01 per release after v2038. v2644 was #15, then 2 + 8 + 4 + 7 published Dec 6–9 through v3395. Dec 12 adds #37.
+  - { id: manual, label: "FIELD MANUAL", note: "every unit · tactics, weapons, ranges · gate robot's four gates" }  # creator 2026-11-26
+  - { id: size, label: "MENU & TEXT SIZE", note: "A / click to grow · d-pad ◀ ▶ to shrink or grow · 80% to 150%" }  # creator 2026-11-30
+  - { id: gallery, label: "GALLERY", note: "every mech's card art, full size · zoom in close" }
+  - { id: irl, label: "IRL TEST TRACK", note: "gate 2 on a real-scale road · feel what true mach is" }  # creator 2026-11-21
+  - { id: demo, label: "SURVIVAL MODE", note: "NOT beginner friendly · Neptune surface · 8 brutal waves · clear all 8 to open THE SUN and THE ARREST early", tag: "VETERANS ONLY · new pilots: play ARCADE", tagColor: "#ff4a3a" }  # was STORY MODE (creator 2026-11-22)  # under everything (creator 2026-12-09)
+desk:            # what lies on the desk, and what each picks (my mapping)
+  - { id: vs,       label: "BOXING GLOVES",   mode: "VS DUEL",        note: "pilot against pilot · first to 10 shoot-downs" }
+  - { id: custom,   label: "SWORD & SHIELD",  mode: "CUSTOM BATTLE",  note: "up to four sides on the field · fight or watch" }
+  - { id: survival, label: "SIDEARM",         mode: "SURVIVAL",       note: "T.h.R.E.A.T. waves until the squad falls" }
+  - { id: spar,     label: "WIZARD STAFF",    mode: "SPARRING",       note: "warm up against two T.h.R.E.A.T. mechs" }
+  - { id: back,     label: "NOTEPAD",         mode: "BACK",           note: "close the file, back to the menu" }
+recDeckAt: { practice: { x: 0, y: -1000, z: 90 } }  # the speed track has no ground: its deck sits far below, out of sight (creator 11-19)
+recDeck: { x: 0, y: -60, z: 90 }  # the title and menu stand on the Arcadia's recreation deck by the bridge (creator 11-19)
+office: { x: 0, y: -60, z: 40 }   # the desk room sits sealed under the plain by the spawn

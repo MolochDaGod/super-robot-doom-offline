@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Super Robot DOOM</title>
+<link rel="icon" type="image/png" href="/runtime/icon.png">
+<script type="importmap">
+{
+  "imports": {
+    "three": "/three/three.webgpu.js",
+    "three/webgpu": "/three/three.webgpu.js",
+    "three/tsl": "/three/three.tsl.js",
+    "three/addons/": "/three/addons/",
+    "builtin/": "/runtime/builtin/",
+    "rapier": "/rapier/dist/rapier.mjs"
+  }
+}
+</script>
+<link rel="stylesheet" href="/runtime/style.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="world-ui"></div>
+<div id="hud-root"></div>
+<div id="juice"></div>
+<div id="boot">
+  <div class="boot-art"></div>
+  <div class="boot-card">
+    <div class="boot-title">SUPER ROBOT DOOM</div>
+    <div class="boot-by">a game by @beetlebirdman · offline edition</div>
+    <div id="boot-bar"><i></i></div>
+    <div id="boot-msg">loading…</div>
+    <div id="boot-actions"></div>
+  </div>
+</div>
+<dialog id="srd-dialog"></dialog>
+<div id="srd-hint">click to aim</div>
+<script type="module" src="/runtime/boot.js"></script>
+</body>
+</html>

@@ -1,0 +1,746 @@
+# Arcade route: creator's design (2026-11-23). Weights and moon odds are Savi's picks, marked.
+route:                               # each planet is entered and left through warp gates
+  - planet: neptune
+    stages: [planet, space]          # creator: planet battle, then space, then warp gate
+    moons: 16
+    moonChance: 0.15                 # Savi's pick, scales with moon count
+  - planet: uranus
+    stages: [space, planet, space]   # creator: gate → space → planet → space → gate
+    moons: 28
+    moonChance: 0.20                 # Savi's pick
+    hostile: 0.40                    # defence force aggressive to you
+    infighting: 0.20
+  - planet: saturn
+    stages: [space, planet, space]   # creator: gate → space → planet → space → gate
+    moons: 274
+    moonChance: 0.40                 # Savi's pick
+    hostile: 0.30
+    infighting: 0.33
+  - planet: jupiter
+    stages: [space, planet, space]   # creator: gate → space → planet → space → gate
+    moons: 97
+    moonChance: 0.35                 # Savi's pick
+    hostile: 0.10
+    infighting: 0.66
+  - planet: mars
+    stages: [space, planet, space]   # creator: gate → space → planet → space → gate
+    moons: 2
+    moonChance: 0.05                 # Savi's pick
+    hostile: 0.02
+  - planet: earth
+    stages: [planet, space, moon, core]   # creator 2026-12-01: Earth's surface, Earth space, then the Moon heals it. was: two space battles, the Moon, then the Moon's core: guard the Arcadia, beat THE GLOB (creator 2026-11-26)
+    moons: 1
+    allies: [earth-defense]          # always help
+    moonAllies: { elves: 0.40 }
+# SIDE ROUTES (creator 2026-12-09 #253741/#253804): a planet's moon run and the derelict ship are extra routes. Each opens for good once a pilot
+# clears that planet's stretch of Arcade or Story, or right away with the Route Pass (Spoins). Once open, every space stage that misses one
+# adds `pity` to its odds till it shows, kept across runs, so a reload never fishes for it. Numbers are Savi's picks.
+routes: { buy: route-pass, pity: 0.12, earnFrom: [moon, derelict] }
+spaceTypes:                          # Savi's picks, creator's order of likelihood
+  asteroid-field: 30
+  open-space: 25
+  giant-asteroid: 18
+  station-outside: 10
+  station-inside: 7
+  enemy-ship: 5
+threat: always-hostile
+# BONUS ROUND (creator 2026-12-01): a week after the ending the sludges flee to Venus; Venus and Mercury call for help while the elves hold Earth.
+# A CONTINUE on the ending card (Arcade and Story) flies it; clearing it unlocks the Arrest even with no hexagon exec caught. Stage pattern follows the gate rule (#61783).
+bonus:
+  - planet: venus
+    stages: [space, planet, space]
+    moons: 0
+    moonChance: 0
+  - planet: mercury
+    stages: [space, planet]          # creator 2026-12-01: Mercury space, Mercury, then its gate drops you straight onto the Sun platform
+    moons: 0
+    moonChance: 0
+  - planet: sun          # THE SUN (creator 2026-12-01): the platform at the edge of the sun's pull, Ultra-Sol troops, every god mech, the Corrupted SunStar Squad
+    stages: [planet]     # no sun space: the gate lands right on the platform (creator 2026-12-01)
+    moons: 0
+    moonChance: 0
+sunRun: { squad: 4, lesser: [3, 5], zombieGods: [1, 2], allyGods: 6, godHp: 5 }   # Savi's picks: the Corrupted SunStar Squad of 4, 3-5 Lesser Ultra-Sol, 1-2 zombified sun gods, up to 6 god mechs on your side
+bonusRun: { zombie: 0.5, lieutenants: [1, 2], ltTier: [2, 4], giantChance: 0.5 }   # Savi's picks: half the old mechs are zombie shells; 1-2 T.h.R.E.A.T. lieutenants a stage; a giant mercenary mech half the time
+# --- tuning (Savi's picks 2026-11-23) ---
+peacetime: 0.08          # planet stages (not Neptune): factions in a lull, a thin T.h.R.E.A.T. picket only
+rooms: { base: 3, perStage: 0.45, max: 10, marsRooms: 4, pitch: 120 }
+# SPACE SCALES WITH THE PLANET (creator #169991): a space stage's causeways stretch by the planet's size next to the others. True radii run 0.38 (Mercury) to 11.2 (Jupiter) Earths; squeezed to these so Jupiter space is long, not a hike. Savi's picks.
+spaceGap: { mercury: 0.75, mars: 0.8, venus: 0.98, earth: 1.0, neptune: 1.3, uranus: 1.32, saturn: 1.6, jupiter: 1.7 }   # stages grow more complex down the ladder; Mars stays a straight run
+foes: { base: 6, perStage: 1.1, marsMul: 0.6, perPilot: 0.5, pilotFull: 8, pilotTail: 0.15, moreMax: 8 }   # big squads (creator 2026-12-09: 64 mechs together): half a wave per pilot up to 8, then 0.15 each, never past 8x. Savi's picks
+pools:
+  early: [grunt, grunt, reaper]
+  mid: [grunt, reaper, mantis, trooper, crab, scout, threat_bulwark, threat_skater]   # page 10/11 units join (creator 2026-11-26)
+  late: [grunt, reaper, mantis, trooper, crab, scout, rex, unseen, facewearer, threat_bulwark, threat_skater, threat_striker]
+  undead: [grunt, grunt, reaper, trooper, crab, unseen]
+  bonus: [sludge_grunt, sludge_reaper, sludge_trooper, sludge_crab, sludge_rex, grunt, reaper, trooper, unseen, threat_bulwark, threat_skater, threat_striker]   # the bonus round: sludges, zombies, and the T.h.R.E.A.T. that slipped out (creator 2026-12-01)   # zombie shells: each one's Andromedan sludge crawls out when it blows (creator 2026-11-23)
+derelictFoes: 1.5        # my pick: the Abandoned Spacecraft carries half again the usual count, all zombies (creator 2026-12-08)
+derelictChance: 0.06     # my pick: any space stage after Neptune can be the Abandoned Spacecraft, its dead crew mechs all zombie shells, unexplained
+# MARS BREAKOUT (creator #253363: "mars in ThREAT always throwing everything at trying to get back to earth in some meaningful manner"): on Mars a share of the
+# plain T.h.R.E.A.T. mechs ignore you and run for the exit gate, the way to Earth. hurt one and it turns to fight; each that reaches the gate slips through and
+# joins the Earth stage's fight. all numbers Savi's picks
+marsBreakout: { share: 0.35, reach: 9, perEscape: 1, maxCarry: 8 }
+zombieChance: 0.08       # my pick: on Mars a rare T.h.R.E.A.T. mech is a zombie shell; nothing before (unknown till the last planet or two, creator 2026-11-23); Earth and the Moon are all zombies
+defense:                 # the planet's own force, on planet stages and enemy ships; each its own faction. surplus = its Zaku/Leo line (surplusShare of the force), super = its super robot (superChance per stage). creator 2026-11-30, odds Savi's picks
+  neptune: { kind: army_neptune, surplus: surplus_neptune, super: super_neptune, label: "NEPTUNE", color: "#7fe8d0", motif: "diver helms, wave scales, tridents" }
+  uranus: { kind: army_uranus, surplus: surplus_uranus, super: super_uranus, label: "URANUS", color: "#9fe3e8", motif: "banner capes, star charts, rotundas" }
+  saturn: { kind: army_saturn, surplus: surplus_saturn, super: super_saturn, label: "SATURN", color: "#e3c890", motif: "ochre ring-plate, scythes, hourglasses" }
+  jupiter: { kind: army_jupiter, surplus: surplus_jupiter, super: super_jupiter, label: "JUPITER", color: "#ff9a4a", motif: "storm bands, crowns, scales of justice" }
+  mars: { kind: army_mars, surplus: surplus_mars, super: super_mars, label: "MARS", color: "#ff5a3a", motif: "rust plate, hoplite crests, farm iron" }
+# GODS ON THE FIELD (creator 2026-11-26): on a planet stage every god of the planet stands in its own room with 1-3 minions;
+# each god rolls once per stage on the planet's hostile odds above (shifted by difficulty) to turn on you, else it stands aside till a pilot hurts it
+gods:
+  pluto: { hostile: 0.05, infighting: 0.05 }
+  moon: { hostile: 0.02, infighting: 0.04 }
+  maxPerStage: 6         # Savi's pick: most gods on one stage (one per room, never the start room)
+  minions: [1, 3]        # creator: 1-3 minions in a knot around each god
+  knot: 9                # Savi's pick: m from the god its minions stand
+  extraRooms: 3          # Savi's pick: planet stages get this many more rooms, so the gods have space
+  maxRooms: 13           # Savi's pick: the room cap on a planet stage (others keep rooms.max)
+  roomScale: 1.15        # Savi's pick: planet stage rooms this much bigger (keeps the causeways >20 m at pitch 120)
+  hostileShift: { easy: 0.10, normal: 0.05, hard: -0.05, ace: -0.05, extreme: -0.05, ace-easy: 0.10, ace-normal: 0.05, ace-hard: -0.05, xt-easy: 0.10, xt-normal: 0.05, xt-hard: -0.05 }   # creator 2026-11-30: the ship's people set the odds: Easy's psychics turn factions on you (+10%), Normal +5%, Hard's lean frigate -5%; Ace/Extreme follow their base
+  hostileFloor: 0.02   # creator 2026-11-30 "mars stays at 2%": a difficulty shift never takes a planet below this (a planet starting lower, like Neptune at 0, keeps its own)
+  neutralColor: "#ffe27a"   # Savi's pick: ring, tag and radar colour of a god's force standing aside
+  hostileColor: "#ff6a2a"
+  # each god rolls the planet's own odds (route: hostile = sides with T.h.R.E.A.T. against you, infighting = fights everyone), creator #61574 + 2026-11-29
+  threatColor: "#c08aff"   # Savi's pick: ring and tag of a god siding with T.h.R.E.A.T.   # Savi's pick: ... of a god's force that turned on you
+earthDefense: { kind: trooper, surplus: surplus_earth, super: super_earth, superChance: 0.3, label: "EDF", color: "#4aa8ff", count: 4 }
+elves: { kind: army_moon, surplus: surplus_moon, super: super_moon, superChance: 0.15, label: "MOON ELVES", color: "#bcd8ff", count: 4 }
+secretScrap: 400         # x planet number
+credits: /cdn/value.2ff5ff14f721e99e7c0b4188d454ee66b6502d924ae64166503ae56cc6ac5dea.png
+# --- ALIEN CONTACT (creator 2026-11-23, races from their Alien Races Book): between stages a race hails the squad.
+# Everyone has moved one step warmer since Earth's tech caught up: unfavorable → undecided, undecided → slightly ok,
+# the negative ones stay negative. Spiritual races swing 50/50 on our war record. Attitude -2 hostile … +2 friendly.
+# Numbers (chance, gifts) are Savi's picks.
+contact:
+  chance: 0.3
+  storyChance: 0.45 # story hails more often (creator 2026-11-28: deeper, not different; 0.45 my pick)
+  # each race rolls its own chance at every gate, in a shuffled order (races not met yet first); the first that reaches out hails and the rolls stop, else nobody calls (creator 2026-11-30)
+  perRace: 0.15       # creator 2026-11-30: 15% per race in arcade (~98% of gates hail)
+  storyPerRace: 0.05  # creator 2026-11-30: 5% per race in story (~72% of gates hail)
+  choices:
+    - { id: open, label: "SHARE WHAT WE'VE LEARNED", mod: 1, hostileMod: -1 }
+    - { id: plain, label: "STATE OUR BUSINESS PLAINLY", mod: 0, hostileMod: 0 }
+    - { id: wary, label: "KEEP OUR WEAPONS TRAINED", mod: -1, hostileMod: 1 }
+  gifts: { scrap: 300 }        # x planet number on a warm answer; a warm answer also repairs the squad
+  races:
+    - { id: allgruulk, name: ALLGRUULK, aka: "the builders", from: "constellation Sculptor", attitude: 1, portrait: /cdn/value.0262f16271a0297518f54d254b132298d41536bdc3c46e319232f51f533977fa.png,
+        hail: "Your frames are crude but honest welds. We build ships. You break them. Tell us why we should care which.",
+        warm: "Good joins. Take these plates, they fit anything you fly.", cold: "Hm. Ask us again when you've built something." }
+    - { id: pleyadyans, name: PLEYADYANS, aka: "of Erra", from: "the Pleiades", attitude: 1, spiritual: true, portrait: /cdn/value.f5481737efe905b39b8a221e26e83c92764a52be2205543640cb19880f5dcd7f.png,
+        hail: "You came out here firing again. And yet you came out here. What are you, little cousins?",
+        warm: "There is a gentleness under the armor. We will remember it. Rest a moment.", cold: "Still so loud. We will wait. We are good at waiting." }
+    - { id: jefok, name: JEFOK, aka: "the peace-makers", from: "constellation Indus", attitude: 2, portrait: /cdn/value.ba747b36aa10759d34f6633b2299cfd48bc66ec80c19069bf3ba7f6d2fe99952.png,
+        hail: "We once warned your leaders about weapons like yours. Now you carry them to the stars. Speak.",
+        warm: "Then the warning was heard after all. Go on, and come home.", cold: "We will keep warning. It is what we do." }
+    - { id: elmanouk, name: EL-MANOUK, aka: "of the Council of Five", from: "constellation Grus, near Alnair", attitude: 1, spiritual: true, portrait: /cdn/value.eec90ed49400b3325379311261f986273c9a4d030a9b17f536117891de08f7ae.png,
+        hail: "Five universes. Two thousand five hundred species. One race. The Council asks which one you will be.",
+        warm: "The Council notes it. Quietly, it is pleased.", cold: "The Council notes it." }
+    - { id: magell, name: MAGELL, aka: "the shy ones", from: "a base somewhere in South America", attitude: 1, portrait: /cdn/value.35179d04cb68c0e0f5215748a279e0d3efc2d6c902ece035e6aec9f3382ca5bb.png,
+        hail: "…you can see us? Please lower your lights. We only came out because it is dark.",
+        warm: "Thank you. Here, we found this in the junk. It hums.", cold: "Too bright. Too bright." }
+    - { id: ainanna, name: AINANNA, aka: "the first Martians", from: "constellation Gemini", attitude: 0, portrait: /cdn/value.d691a34a49aa3e8d8141bafb4190901f2266e0fefccf6f7d4e0140838533f12e.png,
+        hail: "You named a whole planet after us and never asked. Now you terraform our old mines. State your claim.",
+        warm: "Keep the water clean on Mars and we will keep the old doors shut. Take this.", cold: "We were there first. We will be there after." }
+    - { id: indugutk, name: INDUGUTK, aka: "the tall whites", from: "the far side of the Moon", attitude: -1, portrait: /cdn/value.35f23cc391ccdf50506fdffb4613c0acecc64effbc0679434767bc506cd057c2.png,
+        book: "The INDUGUTK (Tall Whites) are the main race on the Moon; abductees there become slaves or 'students-M'.",
+        hail: "This frequency is not public. The Moon is ours, and so are some of yours. Identify yourselves anyway.",
+        warm: "…Acceptable. This conversation did not happen.", cold: "Noted. You have been noted." }
+    - { id: allmahuluk, name: ALLMAHULUK-STRAT-163, aka: "the unseen ones of Jupiter", from: "Jupiter, or one of its moons", attitude: 0, portrait: /cdn/value.9cec4672997c736b81f651d3a24ff6949a80cd8ccccec69563822d222f1f5742.png,
+        hail: "Your radar almost sees us now. Almost. That is new. What do you want with that almost?",
+        warm: "Ha. Then we will let you see a little more. Fly safe.", cold: "Then you will keep seeing almost." }
+    - { id: mazarek, name: MAZAREK, aka: "the predators", from: "constellation Camelopardalis", attitude: -2, portrait: /cdn/value.dab655a49d3afdc23d2fd373e831bdc4973bc2ee79e11a98074a2c63bb6bfc1f.png,
+        book: "A MAZAREK crewman: 'There are many more races that would like to protect Humans but they are not willing to start a war against Reptilians or Maitre over you.'",
+        hail: "Meat that learned to build armor. Many would protect you, if it cost them nothing. We don't protect. Talk fast.",
+        warm: "Hah. Teeth behind the talk. Fine. Not today.", cold: "Then we hunt." }
+    - { id: maitre, name: MAITRE, aka: "the visitors", from: "Megopei, two home-worlds", attitude: -1, portrait: /cdn/value.69d626dd12d2a47dd2a9e37a7833dac9a08e986b07ae0aa9ea8b61dda4fb3d27.png,
+        book: "'As long as there are stars, there will be war.' Race Maitre. They shot down the last Dorsay ships and three Pleyadiyan ships at Tunguska; with humans they guard Area-51.",
+        hail: "As long as there are stars, there will be war. You learned that faster than we expected. Explain yourselves.",
+        warm: "Unexpected and courteous. We will revise the file.", cold: "Then you go in the file." }
+    - { id: akart, name: AKART, aka: "the fastest ships", from: "constellation Sextans", attitude: 0, portrait: /cdn/value.efbaf8d358f9a87bb11abc43e491be25c8c6e01bd720a1ac53df276dfd3f6874.png,
+        hail: "We clocked your warp jump. Slow. But not embarrassing anymore. Race us sometime?",
+        warm: "Take our tuning notes. You'll need them.", cold: "Suit yourselves, slowpokes." }
+    - { id: kurs, name: KURS, aka: "the gods of lands", from: "the planet Dillinuns", attitude: 1, spiritual: true, portrait: /cdn/value.c7bea4b581fb8d4e5e2a3d4320f515f276cef7a12362ba0d7f435398f80de443.png,
+        hail: "We shaped your ancestors' first fields. Now the children come armed to our door. Kneel, or speak well.",
+        warm: "Well spoken. The fields remember their gardeners. Be whole again.", cold: "Children. Still children." }
+    # --- ARB pages 89-184 (read 2026-11-23). book: = what the Alien Race Book says; the lines spoken are Savi's, built on it.
+    - { id: kalenia, name: KALENIA, aka: "the lost crew", from: "a wreck near Vergiate", attitude: 0, portrait: /cdn/value.9dd656be72eb85ff0e916fb0c2ffed9fb078e486da0ba069ce8ce7ea27ebdd27.png,
+        book: "1933, a KALENIA ship crashed near Vergiate, Italy, killing all aboard; ancient Italian artifacts inside. Another crashed there in 1950.",
+        hail: "Two of our ships went down on your world and nobody came home. You fly wrecks for a living now. Did you find ours?",
+        warm: "Then you treat the dead well. Take what they carried. They would want it used.", cold: "You kept our relics in a museum and called them yours. Of course." }
+    - { id: matrax, name: MATRAX, aka: "the deep ones", from: "a base under the Bermuda Triangle", attitude: 0, portrait: /cdn/value.d5175a3949686f2efc835ee7898a6d6e3e838cdf187f8b785b663e678aef9a06.png,
+        book: "MATRAX built a permanent underwater base in the Bermuda Triangle about 3,000 years ago.",
+        hail: "Three thousand years under your sea and you never knocked. Now you knock with cannons. Why?",
+        warm: "Quiet answer. The water likes quiet. Take this current with you.", cold: "Then go back up where it's loud." }
+    - { id: jighantik, name: JIGHANTIK, aka: "the builders of the new base", from: "the Triangle, coming", attitude: -1, portrait: /cdn/value.21fe19482009feacd47d44e37cc34736daa52c60d3f25d4928d58be7dfd13c8c.png,
+        book: "Rumored to be planning a new base in the Bermuda Triangle in 2021.",
+        hail: "We were going to build on your planet. Now there are giants with guns in the way. Move them.",
+        warm: "…Hm. Giants that talk. We will build elsewhere. For now.", cold: "Then we build on top of them." }
+    - { id: solipsirai, name: SOLIPSI RAI, aka: "the Roswell crew", from: "a ship lost in July 1947", attitude: 0, portrait: /cdn/value.63cbef8576a0f71413da7595bf3a46afc80bb51c1482b53626d829deee2f5011.png,
+        book: "A SOLIPSI RAI ship crashed at Roswell, USA, July 7 1947; no evidence ever recovered.",
+        hail: "Your people hid our dead in a hangar and called it a balloon. You look like you'd have called it a ship.",
+        warm: "Yes. You would have. Here, from the ones who didn't make it.", cold: "No. Same as them." }
+    - { id: mythilae, name: MYTHILAE, aka: "the far-side watchers", from: "a surface base on the Moon's dark side", attitude: 0, portrait: /cdn/value.dd70409d4a7ea78269394b85e479a60fb922ce5976cdf8ff00af811ba721be6f.png,
+        book: "The MYTHILAE have at least one surface base on the dark side of the Moon; the INDUGUTK are the Moon's main race.",
+        hail: "You'll pass our side of the Moon soon. The Tall Whites own the rest. Choose your landing well.",
+        warm: "Land on our side. We'll leave a light on.", cold: "Then land wherever. See who answers." }
+    - { id: tengri, name: TENGRI-TENGRI, aka: "the storytellers", from: "they keep humanity's old wars in memory", attitude: 1, spiritual: true, portrait: /cdn/value.daa4ac52bd05427947947609a48c704d8f00264f4d2c86ece7d3c840fd4b8f77.png,
+        book: "In 856 BC humans of ancient Slaviae beat a Reptilian colony with stones and sticks. The TENGRI-TENGRI: 'since then you have learned much and done much...but you have lost your courage.' They told what really happened at Tunguska.",
+        hail: "Your ancestors beat the snakes with sticks and stones. Then you forgot your courage. Did you find it again out here?",
+        warm: "Ha! There it is. Nothing is lost. Go on, sons and daughters of Slaviae.", cold: "Bigger sticks. Same fear." }
+    - { id: dorsay, name: DORSAY, aka: "the last of Tunguska", from: "the war the Maitre won", attitude: -1, portrait: /cdn/value.a948cd41afb7790097a4493971e1b214abbec7d5a83d4f2d11804bc3d2b7b9ff.png,
+        book: "For 5 days and 4 nights near Tunguska the MAITRE fought the DORSAY and shot down the last Dorsay ships, 1908.",
+        hail: "The Maitre burned our fleet over your forest. Your sky watched and did nothing. Now you have weapons. Whose side?",
+        warm: "Nobody's side. Hm. That is more than your sky gave us. Pass.", cold: "Then you are theirs. Like before." }
+    - { id: ramay, name: RAMAY, aka: "the messengers of Her", from: "they and the JEFOK carry the message", attitude: 1, spiritual: true, portrait: /cdn/value.0a24c4b0dae91c5ac7f453b3775bfc1a754280934575cb0b628e16987a85cc36.png,
+        book: "RAMAY and JEFOK sent the message to human leaders: the Creator is 'She'... the Council of 5 can only keep you safe from other kinds, NOT from yourselves.",
+        hail: "This is a message of redirection to you of the human kind. The Council keeps you safe from others. Who keeps you safe from yourselves?",
+        warm: "Then you are closer to Her than your robes ever were. Be whole.", cold: "So young. Still so young." }
+    - { id: kiilytokurt, name: KIILY-TOKURT, aka: "the three lights", from: "seen only as lights", attitude: 0, portrait: /cdn/value.11a990fe5815cbb9b453b0768a1d9d2ad777462471e3c6a6c5e4cade273cb1fe.png,
+        book: "KIILY-TOKURT ships appear in the book's Alien Ships plates as bright lights around a dark craft.",
+        hail: "…we have watched your lights for a long time. Tonight you watch ours. What do you see?",
+        warm: "Good. Most only see danger. Follow the brightest one home.", cold: "Danger. They always see danger." }
+    - { id: smad, name: SMAD, aka: "the cone ships", from: "seen over forests and seas", attitude: 0, portrait: /cdn/value.84c9737b3f92c0ba67a84b09805a58dee16df2aa904e99d65de3a063ee15abc4.png,
+        book: "SMAD ships appear in the Alien Ships plates: small dark shapes, a white cone, a pale triangle over water.",
+        hail: "Your frames are loud on every band. Our scouts counted eleven. Are there more of you coming?",
+        warm: "Only eleven, and polite. Logged favorably.", cold: "Logged." }
+    - { id: puritav, name: PURITAV-ILLUMU, aka: "the green light", from: "seen high over coastlines", attitude: 0, spiritual: true, portrait: /cdn/value.fad7a50a7e3a52102f28948b15ca919e845776be1eefbd5e65dca4a23b272497.png,
+        book: "PURITAV-ILLUMU ships appear in the Alien Ships plates: a dark craft with one green light; a bell shape over a coast.",
+        hail: "Purity is not the absence of war. It is knowing why you carry the weapon. Do you?",
+        warm: "Then carry it lightly. Here, a little light for the dark parts.", cold: "Then set it down before it chooses for you." }
+    - { id: airk, name: AIRK, aka: "the red lights on the water", from: "seen over lakes at night", attitude: 0, portrait: /cdn/value.70a27b900baf3bf03b17d779879112d5cefc9c264c2c25957e24cbb86cbcbd4b.png,
+        book: "AIRK ships appear in the Alien Ships plates: red-orange lights over dark water; a glowing amber saucer.",
+        hail: "We come to your lakes to rest. You come to our dark to fight. Fair trade, maybe. Talk.",
+        warm: "Rest a moment with us, then. The glow mends.", cold: "Then fight somewhere else. Our water is still." }
+    - { id: algruualix, name: AL-GRUUALIX, aka: "the old ones over the plains", from: "seen beside old cars and tanks", attitude: -1, portrait: /cdn/value.4ddfd4639ca15a2a3f6d233e866debef627d67c3588b7355894b26fcfe500853.png,
+        book: "AL-GRUUALIX ships appear in the Alien Ships plates: a broad flat-winged disc, photographed in the old war years.",
+        hail: "We remember your tanks. Your tanks did not impress us. Your giants... we are deciding.",
+        warm: "Decided. Pass, giants.", cold: "Decided. Badly." }
+# --- ARENA MENU (creator 2026-11-23): arena is a menu of environments; pick one and fight waves there, or a QUICK MISSION:
+# one random stage, start to exit gate, to practise the mission types. Wave sizes are Savi's picks.
+arena:
+  waveStart: 3          # stage-complexity rung the first wave fights at (my pick)
+  waveStep: 1.5         # each wave after climbs this many rungs (my pick)
+  wavePause: 10000      # ms between a cleared wave and the next (my pick; the exit gate stays open after wave 1)
+  quickRung: 6          # a quick mission's complexity rung (my pick)
+  # the arena's per-stage dials (creator 2026-12-09: "a slider to each stage ... per each major attribute that random rolls"); def null = the stage's own odds
+  rolls:
+    - { key: foes, label: "ENEMY COUNT", min: 0.25, max: 2, step: 0.25, def: 1, fmt: x }
+    - { key: hp, label: "ENEMY TOUGHNESS", min: 0.5, max: 2, step: 0.25, def: 1, fmt: x }
+    - { key: aces, label: "ACE ODDS", min: 0, max: 3, step: 0.5, def: 1, fmt: x }
+    - { key: pirates, label: "PIRATE RAID", min: 0, max: 1, step: 0.05, def: 0.15, fmt: pct }
+    - { key: zombies, label: "ZOMBIE SHELLS", min: 0, max: 1, step: 0.1, def: null, fmt: pct }
+    - { key: ambush, label: "AMBUSH ODDS", min: 0, max: 1, step: 0.05, def: 0.25, fmt: pct, only: [station-inside] }
+    - { key: survivors, label: "SURVIVOR ODDS", min: 0, max: 1, step: 0.05, def: 0.33, fmt: pct, only: [station-inside, derelict] }
+    - { key: allies, label: "ALLY MECHS", min: 0, max: 4, step: 1, def: 0, fmt: n }
+  # ARENA LOCKS (creator 2026-12-09): a battlefield opens once you clear a voyage leg that could roll it; the pass buys them all early.
+  # which leg opens which stage is Savi's read of what each leg can roll; any = the space types every leg can throw at you
+  gate:
+    buy: arena-pass
+    needs: { asteroid-field: any, open-space: any, giant-asteroid: any, station-outside: any, station-inside: any, enemy-ship: any, derelict: uranus,
+      moon: uranus, earth-orbit: earth, planet-earth: earth, moon-finale: earth, capital-hull: earth, capital-core: earth,
+      planet-neptune: neptune, planet-uranus: uranus, planet-saturn: saturn, planet-jupiter: jupiter, planet-mars: mars,
+      planet-venus: venus, planet-mercury: mercury, planet-sun: sun }
+  stages:
+    - { id: pit, label: "THE PIT", note: "the old battle bowl · VS duels, custom battles, survival, sparring" }
+    - { id: quick, label: "QUICK MISSION", note: "one random stage of any type, start to exit gate · practise the missions" }
+    - { id: arrest, label: "FINALE · THE ARREST", note: "the lawmen's grand finale · serve the warrant first · Pluto's mile-wide onion city, six domes deep, all eight executives at the heart" }
+    - { id: warrant, label: "WARRANT · T.h.R.E.A.T. EXECUTIVES", note: "post-game · beat the Arcade first · board their flagship and serve the warrant" }
+    - { id: asteroid-field, label: "ASTEROID FIELD", note: "rock islands in open space · waves of T.h.R.E.A.T." }
+    - { id: open-space, label: "OPEN SPACE", note: "a bare battlefield, stars above and below" }
+    - { id: giant-asteroid, label: "GIANT ASTEROID", note: "dug into one huge rock" }
+    - { id: station-outside, label: "STATION · OUTER HULL", note: "on a station's skin, its ring overhead" }
+    - { id: station-inside, label: "ABANDONED STATION · SOS", note: "walled corridors and holds · usually eaten by sludge, sometimes bait for an ambush, sometimes a few survivors held out" }
+    - { id: enemy-ship, label: "ENEMY SHIP", note: "aboard a T.h.R.E.A.T. hull, turrets on the deck" }
+    - { id: derelict, label: "ABANDONED SPACECRAFT", note: "no life signs · something is still moving" }
+    - { id: moon, label: "A MOON", note: "grey dust and craters, the planet hanging over you" }
+    - { id: earth-orbit, label: "EARTH ORBIT · JUNK BELT", note: "the garbage of a whole planet, and the dead in it" }
+    - { id: planet-earth, label: "EARTH · FARMS AND BUNKERS", note: "the last planet of the main run · communes, farms and the bunkers under them" }
+    - { id: capital-hull, label: "CAPITAL SHIP · OUTER HULL", note: "a story stop · breach the T.h.R.E.A.T. capital ship's armor" }
+    - { id: capital-core, label: "CAPITAL SHIP · ENGINE ROOM", note: "a story stop · down to the reactor" }
+    - { id: planet-neptune, label: "NEPTUNE · OCEAN BASE", note: "the science base on the sea" }
+    - { id: planet-uranus, label: "URANUS · STORM BUNKERS", note: "lightning every few seconds" }
+    - { id: planet-saturn, label: "SATURN · RING CITY", note: "the strange city in the rings" }
+    - { id: planet-jupiter, label: "JUPITER · STORM PLATFORMS", note: "flying platforms; the storm is the floor and it bites" }
+    - { id: planet-mars, label: "MARS · THE GREENING PLAIN", note: "terraformed Mars, lakes and grazers" }
+    - { id: moon-finale, label: "THE MOON · ELVEN ROAD", note: "the road to the elven city" }
+    - { id: planet-venus, label: "VENUS · CLOUD TEMPLES", note: "bonus round · temple gardens floating over the acid clouds" }
+    - { id: planet-mercury, label: "MERCURY · TERMINATOR LABS", note: "bonus round · white labs and dishes under a giant sun" }
+    - { id: planet-sun, label: "THE SUN · SUNSTAR PLATFORM", note: "bonus round · the platform at the edge of the sun's pull" }
+    - { id: back, label: "BACK", note: "back to the main menu" }
+stationAmbush: 0.25   # creator 2026-12-09: a dead station is sometimes bait
+stationAmbushBy:      # creator #252022: who baited the SOS. weights and crew sizes Savi's picks; locals only where that planet has its own army
+  pirate: { w: 0.45, crew: [4, 6], color: "#ff4a4a", label: "PIRATE AMBUSH", news: "SOS WAS BAIT · SPACE PIRATES · junk mechs, they fight anyone" }
+  threat: { w: 0.4, crew: [4, 6], color: "#ff7a2a", label: "T.h.R.E.A.T. STRIKE TEAM", news: "SOS WAS BAIT · T.h.R.E.A.T. · an ace and its strike team were waiting" }
+  locals: { w: 0.15, crew: [3, 5], color: "#9fe3e8", label: "LOCALS", news: "SOS WAS BAIT · the locals took against you · their militia was waiting" }
+survivorChance: 0.33  # creator 2026-12-09: no more than a third of the time, a few held out
+# ARCADE difficulty (creator 2026-11-24): asked before the run starts; each level ends at the Arcadia of that difficulty, a repair dock.
+# foeHp / foeCount are my picks after the creator's "5% more favourable on easy, 5% harder each step up" (#61574)
+# dmgIn: damage a pilot takes (creator 2026-11-30: "Easy should take the damage that normal takes and normal should take the damage that hard takes"); hard 1.10 and the ace/extreme steps are Savi's pick
+difficulty:
+  - { id: easy,    label: "EASY",    ship: island,     foeHp: 0.95, foeCount: 0.95, dmgIn: 1.00, note: "SKS ARCADIA · SUPER ROBOT SHIP. A flying island in its bubble waits at every exit. Foes 5% softer." }
+  - { id: normal,  label: "NORMAL",  ship: islandship, foeHp: 1.0,  foeCount: 1.0, dmgIn: 1.05,  note: "SKS ARCADIA · MEDIUM ROBOT SHIP. The island-ship docks at every exit. The base odds." }
+  - { id: hard,    label: "HARD",    ship: frigate,    foeHp: 1.05, foeCount: 1.05, dmgIn: 1.10, note: "SKS ARCADIA · REAL ROBOT SHIP. The cramped mars-surplus frigate meets you. Foes 5% tougher." }
+  # ACE and EXTREME ride on a base difficulty (creator 2026-11-30: "Ace version of Easy/Medium/Hard and same with Extreme"): the base's ship, foes a step tougher, aces far more common (aceMul x the ace chance). Numbers are Savi's picks.
+  - { id: ace-easy,    label: "ACE · EASY",       base: easy,   tier: 1, ship: island,     foeHp: 1.05, foeCount: 1.05, dmgIn: 1.05, aceMul: 2, note: "The flying island waits at every exit, but T.h.R.E.A.T. sends its aces twice as often. Foes 5% tougher." }
+  - { id: ace-normal,  label: "ACE · NORMAL",     base: normal, tier: 1, ship: islandship, foeHp: 1.10, foeCount: 1.10, dmgIn: 1.10, aceMul: 2, note: "The island-ship docks at every exit. Aces twice as often, foes 10% tougher and more numerous." }
+  - { id: ace-hard,    label: "ACE · HARD",       base: hard,   tier: 1, ship: frigate,    foeHp: 1.15, foeCount: 1.15, dmgIn: 1.15, aceMul: 2, note: "The cramped frigate. Aces twice as often, foes 15% tougher, two pirate bosses." }
+  - { id: xt-easy,     label: "EXTREME · EASY",   base: easy,   tier: 2, ship: island,     foeHp: 1.15, foeCount: 1.15, dmgIn: 1.10, aceMul: 3, note: "The island's bubble is still there for you. Everything else: aces three times as often, foes 15% meaner." }
+  - { id: xt-normal,   label: "EXTREME · NORMAL", base: normal, tier: 2, ship: islandship, foeHp: 1.20, foeCount: 1.20, dmgIn: 1.15, aceMul: 3, note: "The island-ship and a solar system 20% meaner, aces three times as often." }
+  - { id: xt-hard,     label: "EXTREME · HARD",   base: hard,   tier: 2, ship: frigate,    foeHp: 1.25, foeCount: 1.25, dmgIn: 1.20, aceMul: 3, note: "The frigate, foes 25% meaner, aces three times as often, two pirate bosses. Good luck, pilot." }
+  # older saves only: hidden from the menu
+  - { id: ace,     label: "ACE",     ship: frigate,    foeHp: 1.10, foeCount: 1.10, dmgIn: 1.15, hidden: true, base: hard, tier: 1, aceMul: 2, note: "The frigate again, and everything out there 10% tougher and more numerous." }
+  - { id: extreme, label: "EXTREME", ship: frigate,    foeHp: 1.15, foeCount: 1.15, dmgIn: 1.20, hidden: true, base: hard, tier: 2, aceMul: 3, note: "The frigate, and the solar system 15% meaner. Good luck, pilot." }
+# SHIP FIRST (creator 2026-12-01): share of foes that go for the SKS Arcadia before you, by base difficulty ("not as much on easy"); ace/extreme add perTier. Numbers Savi's picks.
+shipAggro: { chance: { easy: 0.3, normal: 0.65, hard: 0.8 }, perTier: 0.05, near: 22, scan: 500, switchMs: [4000, 9000] }   # near: a pilot this close pulls a ship-hunter anyway, m; switchMs: a boss/ace re-picks its mark
+dock: { scale: 11, radius: 26, lift: 9, front: 14, side: 20 }   # the Arcadia hovers in front of the exit gate, to the right of the approach; standing under it repairs (my picks)
+# THE FINALE (creator 2026-11-26): stage 18, the Moon's core. Pure sludges hunt the SKS Arcadia; THE GLOB is the last room's floor.
+finale:
+  label: "THE MOON'S CORE · GUARD THE SKS ARCADIA"
+  sludges: [sludge_grunt, sludge_reaper, sludge_trooper, sludge_crab]   # creator: pure sludges only, no zombie shells
+  foeMul: 1.0            # Savi's pick: x the stage's usual foe count
+  exitRoom: 100          # Savi's pick: the glob room's size, m
+  ship: { hp: 60000, reach: 14, dps: 260, lift: 7, scale: 9, hardReach: 1.8, hardGunMs: 1400,
+    breakAway: { below: 0.5, fightR: 45, jink: 22, legMs: 2600, leash: 60, clearMs: 4000, returnS: 5 }, stations: { fallback: { d: 44, h: 22, label: "FALL BACK" }, hold: { stay: true, label: "HOLD POSITION" }, advance: { d: 4, h: 9, label: "ADVANCE" } } }   # Savi's picks: metres past THE GLOB's rim and hover height per order (creator 2026-12-04)   # Savi's pick: Arcadia hull, sludge reach to hurt it, damage per sludge per second, hover, size
+  pools: 14              # Savi's pick: ooze pools across the stage
+  stalks: 3              # Savi's pick: tentacle stalk clusters per room
+  glob:                  # Savi's pick unless marked
+    radius: 30           # creator: ~60 m across
+    rise: 3              # dome height at its centre, m
+    hp: 140000
+    wake: 45             # a pilot this close to its centre wakes it
+    idleMs: 9000         # creator ~9 s between fields
+    teleMs: 5000         # creator: 5 s telegraph
+    burstMs: 1500        # creator: tentacles stand ~1.5 s
+    damage: 2400         # the field's heavy hit
+    slowMs: 2500
+    slow: 0.35
+    airGap: 0.9          # feet this far over the slime = airborne, untouched
+    eyes: 7              # creator 6-9
+    handHp: 6000         # Savi's pick: a rim arm's health (creator 2026-12-04: fightable tentacles)
+    stalkHp: 4000        # Savi's pick: a sludge stalk in the core rooms
+    handToGlob: 1500     # Savi's pick: what tearing one off takes from THE GLOB
+    eyeMul: 2            # weak points x2
+    crater: { radius: 3.5, ms: 6000, max: 8, everyMs: 500 }   # creator ~6 s
+    tongue: { h: 6, bite: 250, grow: 0.06, maxGrow: 2.5, lickMs: 1300 }   # TOOTH TONGUE out of each hole (creator 2026-12-08): +6% size and bite per hole, capped 2.5x; numbers Savi's pick
+    winMs: 150000        # creator: "enough damage or enough time"
+    tentacles: 18
+    # EYE SECTIONS (creator 2026-11-27): each eye is a chunk of the glob's health; killing it tears away its slime section. Numbers Savi's pick
+    eyeHp: 20000         # x7 eyes = 140000, the old glob total
+    bodyToEye: 0.5       # a shot into the slime hurts the nearest living eye at half
+    sectionR: 6.5        # the slime lump around each eye, m
+    spawnMs: 14000       # each eye births a sludge this often
+    spawnCap: 16         # most sludges alive at once
+    swipeRange: 13       # a pilot this close to an eye gets swiped
+    swipeMs: 3200
+    swipeDmg: 1400
+    shotMs: 2600         # past swipe range, each eye fires a volley this often
+    shotSpots: 3         # from this many spots around the eye
+    shotRange: 140
+    shotDmgMul: 0.8      # a borrowed weapon hits a bit softer than its owner
+    hands: 18            # black tentacle hands around the rim
+  cinema: { b: 6000, c: 11000, d: 15000, e: 20000, planetMs: 2600, f: 43400, g: 55400, h: 56900 }   # Savi's pick: beat starts, ms: ship+beam, moon+ooze, moon white, earth gold, nine planets each pulled back to its moons (creator 2026-11-26), the healing map of the flat solar disk, flash, earth+moon
+  cinemaMs: 61500        # Savi's pick: the healing cinematic before the credit text
+  creditSlow: 1.8        # creator: credit text spacing x1.8
+  destinySec: 131.2      # Echoes of Destiny's length: the ending runs until it finishes (creator 2026-11-28: let the music play to the end)
+  holdMs: 230000         # Savi's pick: how long the end card holds before the ladder resets
+  runLog: 20             # creator: keep the last 20 runs
+
+# T.h.R.E.A.T. ACES (creator 2026-11-26): rare named elite mini-bosses, each with its rainbow tier (Aces only). Counts Savi's pick.
+aces:
+  fromPlanet: 2          # Savi's pick: route index 2 = Saturn; never on Neptune (or Uranus)
+  chance: 0.85           # Savi's pick: odds a stage from Saturn on gets its ace
+  perStage: 1            # Savi's pick
+  lateFrom: 9            # Savi's pick: from this ladder stage on (Jupiter's planet), two aces
+  late: 2                # Savi's pick
+  kinds: [ace_kaiser, ace_zaku, ace_gouf, ace_votoms, ace_titan, ace_tall1, ace_tall2, ace_tall3, ace_blitz, ace_aegis, ace_buster]
+  zombie:                # Earth orbit and the Moon: zombie-shell aces; their armour breaks into a TEK knight (enemies.yml zace_* sludge:)
+    count: [1, 2]        # Savi's pick: 1-2 per stage
+    color: "#8fbf4a"     # Savi's pick: the rotting tint
+
+# COMMAND MODE (creator 2026-11-26): "an escort mission each mission, keeping the SKS Arcadia in one piece through the map";
+# three major routes, orders, the ship shoots back with the appropriate elements. Numbers below are Savi's picks.
+command:
+  modes:                 # the mode screen after difficulty (creator 2026-11-26)
+    - { id: action,  label: "ACTION",  note: "You fight. The SKS Arcadia waits at the exit." }
+    - { id: command, label: "COMMAND", note: "Escort the SKS Arcadia across every stage: pick its route, give it orders, keep it flying." }
+  hull: { easy: 42000, normal: 34000, hard: 28000, ace: 24000, extreme: 20000, ace-easy: 36000, ace-normal: 28000, ace-hard: 24000, xt-easy: 30000, xt-normal: 24000, xt-hard: 20000 }   # Savi's pick: hull per difficulty
+  # Savi's picks: cruise m/s by hull, Full Ahead overrides escort spacing.
+  cruise: { island: 24, islandship: 27, frigate: 30 }
+  formation: { full: 1.4, soften: 24, limit: 54, resume: 34, flank: 18, altitude: 6, catchup: 56, gain: 4 }
+  flight:
+    - { kind: bluejay, side: -1, name: BLUEJAY, color: '#68ebff' }
+    - { kind: surplus_earth, side: 1, name: GM-LEO, color: '#67ffad' }
+  lift: 9                # Savi's pick: hover height over the floor, m
+  scale: 6               # Savi's pick: escort ship size (the dock's is 11)
+  blockRange: 26         # Savi's pick: ADVANCE stops while a hostile is this close
+  reach: 16              # Savi's pick: a hostile this close scrapes the hull
+  breakAway: { below: 0.5, chaseMul: 1.6, speedMul: 1.4, leash: 40, climb: 5, clearMs: 4000 }   # under half hull she pulls off the route away from what's within reach x chaseMul, up to leash m from where she broke, climb m higher, back on course clearMs after they're gone (Savi's picks, as the moon core's)
+  dps: 150               # Savi's pick: hull damage per close hostile per second (was 190; creator 2026-12-08: "the ship is going down slightly too fast")
+  hullTake: { island: 0.05, islandship: 1.3, frigate: 1.0 }   # creator 2026-11-27: the floating island is nearly indestructible; the island-ship takes more, Savi's numbers
+  field: { islandship: 60 }   # the island-ship's Nadesico DISTORTION FIELD soaks this much hull damage per second (Savi's pick), never all of it
+  evadeMs: 1800          # Savi's pick: a mech the Arcadia hits jukes out of its line this long...
+  evadeEvery: 5000       # ...at most this often
+  shipHitMul: 0.8        # creator 2026-12-08: going down slightly too fast (was 1.0). Savi's pick: a foe's blow or bolt on the Arcadia hull lands at this share (creator 2026-12-04: it barely took damage; foes' hits now count)
+  fullAheadDamage: 1.5   # Savi's pick: FULL AHEAD takes this times the damage
+  fireMs: 600            # Savi's pick: one volley per this many ms (was 900; creator 2026-12-08: "where all their firepower went")
+  guns: 3                # Savi's pick: batteries per volley, each at the next nearest hostile
+  map:                   # the Arcadia's MAP weapon, every form (creator 2026-12-08: "even when in real robot form has a map attack"); numbers Savi's picks
+    everyMs: 18000       # one blast per this many ms (0 = off)
+    firstMs: 8000        # first one this long into the fight
+    radius: 60           # every hostile this close is hit, m
+    minTargets: 2        # waits for at least this many in the ring
+    damage: 1800         # per hostile, before resistances (a gun shot is 900)
+    bossShare: 0.5       # a boss takes this share
+    forms:                # creator 2026-12-08: the field ships pay for the blast with their shield; Easy's is the same, slightly larger; the real robot ship is a volley of every gun
+      island:     { name: "HUTCHISON FIELD BURST", word: "LIGHTNING", color: "#7fe8ff", radius: 75, damage: 2000, drainMs: 6000, fieldOffMul: 6 }   # field down: hull takes 6x (0.05 -> 0.3) for 6 s
+      islandship: { name: "GRAVITY BLAST", word: "PSY RAY", color: "#b48cff", radius: 60, damage: 1800, drainMs: 6000, fieldOffMul: 1.2 }   # field down: no soak and 1.2x for 6 s
+      frigate:    { name: "FULL BROADSIDE", kind: volley, word: "BEAM CANNON", color: "#ff9a3c", radius: 90, guns: 12, damage: 1200, missiles: 8, missileDamage: 700, missileFlight: 1.3, everyMs: 15000 }   # + a missile rack (creator 2026-12-08: "and launches missiles too")   # no field: every gun at once, one bolt per hostile, up to 12
+  range: 90              # Savi's pick: gun reach, m (was 70)
+  shotDamage: 900        # Savi's pick: per hit, before resistances
+  boltSpeed: 90          # Savi's pick: the glowing bolt's speed, m/s (look only)
+  pickSeconds: 12        # Savi's pick: route A is taken if nobody picks
+  markerEvery: 10        # Savi's pick: one route marker every this many metres
+  arriveRadius: 8        # Savi's pick: the ship is home this close to the exit room centre
+  routeTries: 400        # Savi's pick: paths searched per stage
+  yawOffset: 90          # Savi's pick: turns the ship model to face its heading
+# ALIEN CONTACT CLUES AND OUTCOMES (creator 2026-11-26): before the answer the card shows each race's mood, what it values,
+# a sign on its ship and a line in its own voice, the clues to the RIGHT answer; after it, the boon or penalty in plain game terms.
+# out: the hidden outcome of each answer, in the order of contact.choices [open, plain, wary]; picks are Savi's, unconfirmed.
+boons:                 # what an outcome does; stages = how many coming stages it lasts. Numbers Savi's picks.
+  dmg:    { good: true, kind: foeHp, mul: 0.8, stages: 2, text: "+25% damage for 2 stages (T.h.R.E.A.T. armour -20%)" }   # Savi's pick
+  allies: { good: true, kind: allies, n: 2, stages: 1, text: "2 allied mechs fly with you until the warp gate" }                     # Savi's pick
+  thin:   { good: true, kind: foeCount, mul: 0.75, stages: 2, text: "-25% T.h.R.E.A.T. on the field for 2 stages" }      # Savi's pick
+  gift:   { good: true, kind: gift, scrap: 300, text: "full repair now + 300 scrap per planet reached" }                 # Savi's pick (the old warm gift)
+  none:   { kind: none, text: "no effect · the channel closes" }
+  tough:  { bad: true, kind: foeHp, mul: 1.2, stages: 1, text: "enemies +20% HP for 1 stage" }                           # Savi's pick
+  crowd:  { bad: true, kind: foeCount, mul: 1.25, stages: 2, text: "+25% T.h.R.E.A.T. on the field for 2 stages" }        # Savi's pick
+  ambush: { bad: true, kind: ambush, n: 4, stages: 1, text: "ambush: 4 extra hostiles next stage" }                       # Savi's pick
+  bounty: { good: true, kind: bounty, stages: 3, text: "+50% resources per kill for 3 stages" }                     # Savi's pick (multiplier is economy.bountyMul)
+  supply: { good: true, kind: res, n: 500, text: "+500 resources per planet reached, now" }                         # Savi's pick
+  drain:  { bad: true, kind: res, n: -350, text: "boarders strip -350 resources per planet reached, now" }          # Savi's pick
+contactLore:
+  allgruulk:   { mood: "curious, a little gruff", values: "honest work and good joins", sign: "cargo bay open, hull plates on show", voice: "Show us the weld, not the speech.", out: [gift, dmg, none] }
+  pleyadyans:  { mood: "sad but warm", values: "gentleness, open hearts", sign: "weapons stowed, running lights soft", voice: "Tell us what you have learned, cousin.", out: [allies, none, tough] }
+  jefok:       { mood: "grave, patient", values: "peace and heeded warnings", sign: "no weapons fitted at all", voice: "We only ask that you listen.", out: [thin, none, crowd] }
+  elmanouk:    { mood: "formal, unreadable", values: "plain truth before the Council", sign: "a recording seal glows on the hull", voice: "Say what you are. Only that.", out: [none, dmg, tough] }
+  magell:      { mood: "frightened", values: "quiet, darkness, being left alone", sign: "lights dimmed, engines idling", voice: "Please... softly.", out: [gift, none, ambush] }
+  ainanna:     { mood: "proud, wounded", values: "a straight claim, no flattery", sign: "mining drones folded but armed", voice: "State it. We are tired of pretty words.", out: [none, allies, crowd] }
+  indugutk:    { mood: "cold, territorial", values: "strength and caution", sign: "turrets tracking your frames", voice: "The weak explain. The strong keep watch.", out: [ambush, tough, thin] }
+  allmahuluk:  { mood: "amused, hidden", values: "honest answers, they read lies", sign: "a shimmer where a ship should be", voice: "Say it straight. We'll know.", out: [none, dmg, ambush] }
+  mazarek:     { mood: "hungry", values: "strength, never weakness", sign: "boarding claws extended", voice: "Show us teeth, meat.", out: [ambush, drain, dmg] }
+  maitre:      { mood: "contemptuous", values: "power held, not shared", sign: "weapons hot, shields up", voice: "Prey talks. Rivals stand ready.", out: [ambush, crowd, thin] }
+  akart:       { mood: "cocky, friendly", values: "speed and straight talk", sign: "engines revving, race stripes lit", voice: "Short answer, flyboy. Clock's running.", out: [none, allies, tough] }
+  kurs:        { mood: "lordly, kind", values: "humility and shared knowledge", sign: "a seed vault open in the bay", voice: "Children who share are welcome at the table.", out: [gift, none, crowd] }
+  kalenia:     { mood: "grieving", values: "news of their lost crew", sign: "a beacon calling two dead ships", voice: "Tell us anything you found. Anything.", out: [allies, none, tough] }
+  matrax:      { mood: "wary, old", values: "respect for their waters", sign: "sonar pulses, weapons sealed", voice: "Knock gently, surface-walker.", out: [dmg, none, ambush] }
+  jighantik:   { mood: "impatient", values: "deals plainly made", sign: "construction rigs armed for clearing", voice: "Terms. Now.", out: [tough, supply, crowd] }
+  solipsirai:  { mood: "bitter, weary", values: "honesty about their dead", sign: "a black mourning band on the hull", voice: "Will you tell us the truth this time?", out: [allies, none, ambush] }
+  mythilae:    { mood: "watchful, helpful", values: "people who listen to directions", sign: "a landing map flashing on the band", voice: "Hear our charts before you choose.", out: [thin, none, tough] }
+  tengri:      { mood: "fond, testing", values: "courage told as a story", sign: "old war-paint on the prow", voice: "Tell us your tale, little warrior.", out: [dmg, none, crowd] }
+  dorsay:      { mood: "furious, desperate", values: "a side taken, guns ready", sign: "battle-scarred hull, guns trained on the Maitre's wake", voice: "Talk is how we lost. Show us your guns.", out: [none, tough, allies] }
+  ramay:       { mood: "serene", values: "self-knowledge and openness", sign: "a white light, no hull visible", voice: "Open your heart. That is the whole message.", out: [gift, none, tough] }
+  kiilytokurt: { mood: "shy, curious", values: "being seen and described simply", sign: "three lights pulsing slowly", voice: "Just say what you see.", out: [none, bounty, ambush] }
+  smad:        { mood: "nervous, counting", values: "a straight answer about your numbers", sign: "scout cones hanging back", voice: "Numbers. Just numbers.", out: [bounty, dmg, crowd] }
+  puritav:     { mood: "calm, probing", values: "knowing why you fight", sign: "green light washing your cockpit", voice: "Open your reasons to us.", out: [dmg, none, tough] }
+  airk:        { mood: "tired, fair-minded", values: "a fair trade spoken plainly", sign: "red lights resting low on the water", voice: "Plain terms. We rest after.", out: [none, supply, drain] }
+  algruualix:  { mood: "judging", values: "strength that holds steady", sign: "an old tank hull, cannon still aimed", voice: "Stand firm, giant. Do not grovel.", out: [crowd, none, allies] }
+# FINITE RESOURCES (creator 2026-11-26: "Repair should cost resources and resources should be finite. Recharge and Reload should also cost resource.")
+# One shared pool per Arcade campaign run (place.state.arcRes). Every number below is Savi's pick.
+economy:
+  start: { easy: 6000, normal: 5000, hard: 4200, ace: 3600, extreme: 3000, ace-easy: 5000, ace-normal: 4200, ace-hard: 3600, xt-easy: 4200, xt-normal: 3600, xt-hard: 3000 }   # Savi's pick (creator 2026-11-27: "everyone has some cash to start so they can repair their machines a number of times"): normal = 5 full repairs or 16 reboots
+  perKill: 18            # creator 2026-11-30 "or less cash": was 30. Savi's pick: resources per hostile shot down
+  perKillPlanet: 6       # was 10. Savi's pick: + this per planet reached (Neptune 0, Uranus +10, ...)
+  clear: 160             # was 250. Savi's pick: every last straggler down (the full clear), x planet number
+  cache: 300             # was 450. Savi's pick: the hidden cache, x planet number (the scrap it pays still pays)
+  repairPerPct: 9        # Savi's pick: cost of 1% hull (HP) at the Arcadia dock; a full repair is 900
+  rechargePerPct: 3      # Savi's pick: cost of 1% EN at the dock; a full recharge is 300
+  reload: 220            # Savi's pick: a full ammo reload at the dock (vulcan, bazooka, C4, coins, arrows)
+  stageHeal: 0.25        # Savi's pick: the free top-up at each warp-in, share of max HP and EN (was a full refill)
+  clearRepair: 0.15      # Savi's pick: the full-clear repair bonus, share of max HP and EN (was 0.25)
+  cacheRepair: 0.5       # Savi's pick: the cache's repair, share of max HP and EN (was a full repair)
+  rebootCost: 300        # Savi's pick: a mid-stage reboot pays this for a full refill...
+  downBayMs: 4000        # shot-down repair bay length, ms (was 6000; creator 2026-12-08: half to three quarters, to get back to defending the ship)
+  rebootMin: 0.25        # Savi's pick: ...and with the pool too low it still reboots at this share of HP and EN (no softlock)
+  bountyMul: 1.5         # Savi's pick: an alien "bounty" boon multiplies the kill payout by this
+# THE SKY DUEL (creator 2026-11-26: "illustrating in the background the enemy ship and the arcadia fighting each other like a meter
+# mirroring your success or failure in the stage"). ACTION mode only; look + HUD, never the win/lose rules. Savi's picks.
+duel:
+  arcadia: { x: -260, y: 340, z: -760, scale: 46 }   # Savi's pick: the SKS Arcadia's backdrop spot (far beyond the field) and size
+  enemy:   { x: 300, y: 380, z: -820, scale: 52 }    # Savi's pick: the T.h.R.E.A.T. warship's spot and size
+  floor: 12              # Savi's pick: the Arcadia's hull never shows below this while a pilot still flies
+  downHit: 15            # Savi's pick: each squad wipe lands a hit this big on the Arcadia's hull
+  every: 500             # Savi's pick: ms between hull updates
+  boltSpeed: 420         # Savi's pick: m/s of the beams between the ships (look only)
+
+# THE WARRANT (creator 2026-11-26): Hiker's paperwork comes due. A post-game mission aboard T.h.R.E.A.T.'s flagship:
+# its three super evil executives fight in their own mechs; all three down = warrant served. Names, mechs and numbers: Savi's picks until the creator names them.
+warrant:
+  type: enemy-ship
+  label: "WARRANT · THE T.h.R.E.A.T. FLAGSHIP"
+  unlock: 1              # Arcade clears needed
+  hpMul: 2.5             # Savi's pick: each executive's mech vs the same ace
+  color: "#ffd84a"
+  bounty: { pp: 40, credits: 1500 }
+  brass:                 # Savi's picks (creator 2026-11-29): who hides in a cuffed exec's spot. title + name + the boss's trigram
+    titles: ["DISTRICT MANAGER", "REGIONAL DIRECTOR", "TREASURER", "SENIOR ADVISOR", "VP OF ACQUISITIONS", "VP OF COMPLIANCE", "CONTROLLER", "COMPTROLLER", "CHIEF OF STAFF", "GENERAL COUNSEL", "BOARD SECRETARY", "HEAD OF HR", "AUDITOR GENERAL", "DIRECTOR OF LOGISTICS", "BRAND STRATEGIST", "ASSOCIATE PARTNER", "DEPUTY UNDERWRITER", "QUARTERMASTER"]
+    names: ["DALE PRUITT", "VERA KOLB", "MARCUS GRAIL", "NINA SOTO", "BRAM WEXLER", "OPAL STRYKE", "LIONEL FASK", "GRETA MULL", "TOBIAS REX", "ILSE MARCH", "CORWIN DAY", "PENNY VOSS", "HUGO LANCE", "MAEVE CROSS", "SILAS TOOMB", "RITA FENN"]      # Savi's pick (creator 2026-11-29): an exec you already cuffed shows up again = a bounty, credits x planet number, not another warrant
+  execSpot: { radius: 3.5, hpMul: 1.5 }   # Savi's pick: a field exec steps out when a pilot stands within 3.5 m of its spot; 1.5x a same-tier ace (creator 2026-11-26: four on the way to Earth, four only at the Arrest)
+  ceo:                   # THE ARREST's boardroom (creator 2026-12-07): the eight as final bosses, their backup and their remotes. read by scripts/lib/ceo.js. every number Savi's pick
+    hpMul: 1.6           # Savi's pick: on a ceo_* kind's own hp, IN PLACE OF warrant.hpMul x finale.hpMul (the kinds already carry SunStar health); spawn them with ace: 0
+    backup:
+      hpAt: [0.75, 0.5, 0.25]   # Savi's pick: an exec calls at each of these shares of its health
+      perCall: 4         # Savi's pick: hatches that answer one call
+      maxAlive: 16       # Savi's pick: slime-sized, THE GLOB's spawnCap
+      kinds: [threat_striker, threat_skater, grunt, trooper]   # Savi's pick: WALL hatches, corporate security (creator 2026-12-07)
+      label: "CORP SECURITY"
+      color: "#ff5a3a"
+      workers: [grunt, trooper]   # Savi's pick: CEILING traps, pressed workers forced to fight (creator 2026-12-07): weaker, town colours
+      workerLabel: "PRESSED WORKER"
+      workerColor: "#9fe3e8"   # town.laborColor
+      workerHp: 0.6      # Savi's pick
+      workerSize: 0.85   # Savi's pick
+      hpMul: 1
+      cooldownMs: 9000   # Savi's pick: between any two calls in the room
+      doorMs: 1600       # Savi's pick: a door's travel
+      holdMs: 2600       # Savi's pick: how long it stands open after
+      clear: 25          # creator: never born within this of the caller or a pilot, m
+      wallBack: 8        # Savi's builder: 8-12 m behind the door, in the alcove
+      ceilUp: 4          # Savi's builder: this far over the lid's underside
+    bits: { count: 3, hp: 600, dmg: 90, orbit: [15, 25], fireMs: 2200, shotSpeed: 55, speed: 34, launchR: 70, height: [5, 11] }   # Savi's pick: low power; a kind's own bits.count wins; launchR 70 (tester 2026-12-07: hit from 148-169 m)
+    crown: { fxMs: 600 } # Savi's pick: how often THE CROWN's ward shows its block
+  execs:                 # eight execs, one per trigram; 8 x 8 = 64 cells, the hexagram board (creator 2026-11-26). names: Savi's picks
+    - { name: "CFO MORROW VANCE · EARTH", kind: ace_aegis, ceoKind: ceo_aegis, ace: 3, planet: uranus }
+    - { name: "CTO IVO RENN · FIRE", kind: ace_blitz, ceoKind: ceo_blitz, ace: 3, planet: saturn }
+    - { name: "CMO SABLE ORTEGA · LAKE", kind: ace_gouf, ceoKind: ceo_gouf, ace: 3, planet: jupiter }
+    - { name: "CLO HARROW PIKE · MOUNTAIN", kind: ace_votoms, ceoKind: ceo_votoms, ace: 4, planet: mars }
+    - { name: "CSO LUMEN STRAND · WIND", kind: ace_zaku, ceoKind: ceo_zaku, ace: 4, hidden: true }
+    - { name: "CIO TESSA QUILL · WATER", kind: ace_buster, ceoKind: ceo_buster, ace: 4, hidden: true }
+    - { name: "COO DESMA HALE · THUNDER", kind: ace_titan, ceoKind: ceo_titan, ace: 5, hidden: true }
+    - { name: "CEO OSRIC KANE · HEAVEN", kind: ace_kaiser, ceoKind: ceo_kaiser, ace: 6, hidden: true }
+  finale:                # THE ARREST: the lawmen's grand finale (creator 2026-11-26: story mode's finale, playable here until story mode exists)
+    type: pluto-hex      # creator 2026-11-30: a mile-wide hexagon city on Pluto, six underground domes nested like an onion, each a tier above the last
+    label: "FINALE · PLUTO · THE ONION CITY"
+    unlock: 1            # warrants served first
+    hpMul: 1.6           # Savi's pick: on top of the warrant's 2.5
+    guards: 14           # Savi's pick: ace-ranked guards spread through the domes (a siege, creator 2026-11-30)
+    locals: { engage: 0.3333, pirateCrews: 2, devoteeKnots: 2, crew: 3, bosses: [{ id: rogue, w: 2 }, { id: super, w: 1 }, { id: god, w: 1 }], bossHp: 1, holdMs: 3000, pp: 25, credits: 400 }   # creator 2026-11-30: pirates and godmech devotees share the city, 1 in 3 each to engage; captive cells: 3 s to free, PP + credits each, double on the last (counts: Savi's picks)
+undeadHp: { moonSludge: 2, other: 1.5 }   # creator 2026-11-26: Moon sludges double HP, every other zombie and sludge x1.5
+wipeRepair: { cost: 500, perPlanet: 0.25, ms: 4500, homeMs: 9000 }   # Savi's pick: squad-wipe repair bill (x1.25 a planet on), the bay's length, how long foes walk home (creator 2026-11-26)
+allyGodChance: 0.1   # Savi's pick (creator 2026-11-26): each hail ally rolls this to be its pantheon's full god mech instead of a minion
+
+# STAGE FORTUNE (creator 2026-11-27): a d20 rolled as each stage builds; every harsh roll is softened by how strong the squad is, so a wild roll stays beatable. Rows and numbers are Savi's picks.
+fortune:
+  power: { baseHp: 6000, min: 0.7, max: 1.3, hurtWeight: 0.4 }   # squad power = mech HP vs a 6000 frame, times how healthy they are; clamps the swing
+  chart:
+    - { roll: [1, 1],   text: "AMBUSH SIGNAL · an extra wing drops in",       foeCount: 1.35, foeHp: 1.0 }
+    - { roll: [2, 3],   text: "HEAVY PLATING · their armour's been patched",  foeCount: 1.0,  foeHp: 1.25 }
+    - { roll: [4, 5],   text: "REINFORCED PICKET",                            foeCount: 1.2,  foeHp: 1.0 }
+    - { roll: [6, 14],  text: null,                                           foeCount: 1.0,  foeHp: 1.0 }
+    - { roll: [15, 16], text: "THIN LINES · a gap in their front",            foeCount: 0.8,  foeHp: 1.0 }
+    - { roll: [17, 18], text: "WORN MACHINES · their mechs are running hot",  foeCount: 1.0,  foeHp: 0.8 }
+    - { roll: [19, 19], text: "SUPPLY DRIFT · scanners read extra scrap",     foeCount: 1.0,  foeHp: 1.0, scrap: 2 }
+    - { roll: [20, 20], text: "LUCKY BREAK · a friendly wing on station",     foeCount: 0.85, foeHp: 0.9, allies: 1 }
+
+# DO RUN (creator 2026-11-27): the creator's "Please keep DO-ing" toggle. A second d20 per Arcade stage, harsh rows softened by squad power; 6 rolled stages, a finale, then it ends. Rows, numbers and length are Savi's picks.
+doRun:
+  stages: 6
+  maxFoes: 32
+  chart:
+    - { roll: [1, 2],   text: "GOLD ACE · a T.h.R.E.A.T. ace drops in",        foeCount: 1.0,  foeHp: 1.0, ace: 1 }
+    - { roll: [3, 5],   text: "SWARM · the picket doubles up",                  foeCount: 1.4,  foeHp: 0.85 }
+    - { roll: [6, 8],   text: "IRONCLAD · fewer foes, thicker armour",          foeCount: 0.8,  foeHp: 1.35 }
+    - { roll: [9, 12],  text: "STRAIGHT FIGHT · nothing strange on scope",      foeCount: 1.0,  foeHp: 1.0 }
+    - { roll: [13, 15], text: "SALVAGE FIELD · double scrap on the wrecks",     foeCount: 1.0,  foeHp: 1.0, scrap: 2 }
+    - { roll: [16, 18], text: "EDF ON STATION · a friendly wing joins",         foeCount: 1.1,  foeHp: 1.0, allies: 1 }
+    - { roll: [19, 20], text: "JACKPOT · a gold ace and his paycheck",          foeCount: 1.0,  foeHp: 1.0, ace: 1, scrap: 3 }
+  finale: { text: "two gold aces and every gun they own · win it and the run is done", foeCount: 1.3, foeHp: 1.15, ace: 2, allies: 1, scrap: 3 }
+
+# STORY MODE VOYAGE (creator 2026-11-27, story only): Neptune to its gate 6 days, each crossing 16; 2 rolls a day, 1 in 8 peaceful; training at each day's end, SRW J / 30 style. Costs and steps are Savi's picks.
+story:
+  ngPlus:                # NEW GAME+ (creator 2026-11-28): an Arcade clear's password typed into Story. numbers my picks
+    pp: 30               # pilot points banked before the first fight
+    foeHp: 1.1           # every story foe a touch tougher
+  neptuneDays: 6
+  crossDays: 16
+  rollsPerDay: 2
+  peaceChance: 0.125
+  ppPerDay: 0            # PP comes from kills only (creator 2026-11-28)
+  peaceBonus: 0
+  # SRW J SPLIT (creator 2026-11-28: "the upgrades to the mech should cost respawn and heal and recharge money. The PP should only be able to go into boosting up the pilots capabilities and maybe allowing unlocking of some odd abilities").
+  # MECH parts are bought with the run's repair money (arcRes), PILOT stats and skills with PP. Steps and costs Savi's picks.
+  maxLv: 10
+  mechMaxLv: 20         # creator 2026-11-30: "need a hair more space for different levels of upgrade": mech parts climb 20 half-size steps (same top end), pilot stays 10
+  mechGrowth: 0.4       # Savi's pick: each mech level costs 40% of the base more than the last (a full HP climb ~ 30k, was ~ 6k)
+  train:
+    # MECH (the hangar's job, paid from the repair money: a full repair is 900)
+    hp:  { tab: mech,  pay: res, label: "HP · ARMOR PLATING",   note: "+2.5% max HP",             step: 0.025, cost: 350 }
+    en:  { tab: mech,  pay: res, label: "EN · GENERATOR",       note: "+2.5% max EN",             step: 0.025, cost: 250 }
+    arm: { tab: mech,  pay: res, label: "ARMOR · HULL GRADE",   note: "-1.5% damage taken",       step: 0.015, cost: 400 }
+    mob: { tab: mech,  pay: res, label: "MOBILITY · THRUSTERS", note: "+1.5% move and dash speed", step: 0.015, cost: 350 }
+    atk: { tab: mech,  pay: res, label: "WEAPONS · FULL TUNE",  note: "+2% damage, every weapon", step: 0.02, cost: 450 }
+    # PILOT (the pilot's own drills, PP)
+    mel: { tab: pilot, label: "MELEE",    note: "blows, kicks, blades: higher, wider damage and more crits", step: 0.05, cost: 7 }
+    rng: { tab: pilot, label: "SHOOTING", note: "guns, beams: higher, wider damage and more crits", step: 0.05, cost: 7 }
+    skl: { tab: pilot, label: "SKILL",    note: "+10% crit chance (x1.1 per level)",      step: 0.10, cost: 9 }
+    def: { tab: pilot, label: "DEFENSE",  note: "after armor, what is left x 100/DEFENSE: 150 takes 67%, 200 takes 50%, never zero",                        step: 0.02, cost: 7 }
+    hit: { tab: pilot, label: "HIT · ACCURACY", note: "+12 HIT: under 100 steadies the shake, past 100 bends shots on (5° at 200); clean aim adds crit odds", step: 12, cost: 8 }
+    eva: { tab: pilot, label: "EVADE",    note: "+10 EVADE: 100 = a free dodge every 12s, 150 every 6s, 200 every 3s; 97 or less draws fire", step: 10, cost: 8 }
+    # PILOT SKILLS (SRW J's odd abilities, one buy each, PP)
+    guts:  { tab: pilot, skill: true, label: "SKILL · PREVAIL",  note: "under 30% HP: +20% damage, -15% damage taken", step: 1, cost: 25 }
+    attk:  { tab: pilot, skill: true, label: "SKILL · ATTACKER", note: "over 80% HP: +10% damage",                      step: 1, cost: 20 }
+    block: { tab: pilot, skill: true, label: "SKILL · BLOCK",    note: "1 hit in 8 lands at half",                      step: 1, cost: 22 }
+    # EMP V only (creator 2026-12-01: "EN Magnetism to create a minor shield distortion field but at a much reduced rate ... only 50% EN or above ... Story mode ... pp purchasable"). Rates frames.yml emp.emField
+    emag:  { tab: pilot, skill: true, frame: emp, label: "SKILL · EM DISTORTION", note: "EMP V only. at 50% EN or more, EN magnetism turns aside 1 bolt in 16 and swallows weak hits under 120 for 15 EN", step: 1, cost: 30 }
+  evaCap: 0.25           # evade never passes this, pilot base included
+  # THE PILOTS THEMSELVES (creator 2026-11-28: "base those off of what the general archetype each one would be in general in a tactics game and fighting game and ranged combat game all at once, best suited for their mechs").
+  # mel/rng/skl/def multiply, eva is a miss chance, hit is aim (creator 2026-11-28: "100 is perfectly stable aim, 50 is shaky aim"): under 100 the shot shakes up to shakeAt50 degrees at 50; over 100 it bends onto a foe, hitCap degrees at 200. Savi's picks.
+  pilots:
+    "gate:1": { arch: "SNIPER STRIKER",   mel: 1.00, rng: 1.12, skl: 1.15, def: 0.92, evade: 105, hit: 110 }  # Azua, coin shot: precision, glass
+    "gate:2": { arch: "RUSHDOWN DUELIST", mel: 1.15, rng: 0.95, skl: 1.08, def: 1.00, evade: 105, hit: 90 }  # Chirico, elf samurai: in your face
+    "gate:3": { arch: "GRAPPLER TANK",    mel: 1.10, rng: 0.95, skl: 0.95, def: 1.15, evade: 90, hit: 80 }  # Poshment, gnome in plate
+    beetle:   { arch: "ALL-ROUNDER",      mel: 1.08, rng: 1.05, skl: 1.05, def: 1.05, evade: 100, hit: 95 }  # BeetleBirdman: horn, bell, song gun
+    junk:     { arch: "SPEED CRITTER",    mel: 1.02, rng: 0.95, skl: 1.18, def: 0.88, evade: 115, hit: 85 }  # Kajune, tiny Iga jockey
+    real:     { arch: "LINE SOLDIER",     mel: 0.95, rng: 1.08, skl: 1.00, def: 1.03, evade: 100, hit: 100 }  # SKS trooper, rifle drills
+    aura:     { arch: "KNIGHT",           mel: 1.12, rng: 1.00, skl: 1.03, def: 1.06, evade: 100, hit: 90 }  # Aura Knight, crescent and crossbow
+    djinn:    { arch: "ZONER ARTILLERY",  mel: 0.95, rng: 1.12, skl: 1.00, def: 1.05, evade: 92, hit: 95 }  # Mass, heavy guns
+    sun:      { arch: "LUCKY GUNSLINGER", mel: 1.00, rng: 1.06, skl: 1.10, def: 0.95, evade: 110, hit: 100 }  # Lute Wolf, borrowed titan
+    emp:      { arch: "COMBINER HEAVY",   mel: 1.08, rng: 1.06, skl: 1.00, def: 1.08, evade: 92, hit: 90 }  # EMP V, five pilots one body
+    solara:   { arch: "MOON ARCHER",      mel: 0.96, rng: 1.10, skl: 1.10, def: 1.00, evade: 104, hit: 112 }  # Solara Nuit, frost and moonlight (Savi's pick)
+    hiker:    { arch: "SHARPSHOOTER",     mel: 0.98, rng: 1.12, skl: 1.06, def: 1.00, evade: 98, hit: 115 }  # Hiker Atlanta, the support gun
+    mimi:     { arch: "TRICKSTER WALL",   mel: 1.00, rng: 1.02, skl: 1.06, def: 1.10, evade: 100, hit: 90 }  # Mimi, drones and crystal
+  hitCap: 5              # degrees of assist at HIT 200: "up to 5 degrees off" (creator 2026-11-28)
+  shakeAt50: 2           # degrees of shake at HIT 50, none at 100 (Savi's pick)
+  # MELEE/SHOOTING STYLE (creator 2026-11-28: "melee should boost the melee damage chances to crit and deal higher damage chances (wider and higher damage ranges). Same but opposite for ranged. If an attack is both at once ... half of each put together ... and slight crit +").
+  # every point a pilot's MELEE (blows) or SHOOTING (shots) sits over 1.0 rolls the hit between 1+x*lo and 1+x*hi and multiplies crit odds by 1+x*crit; a hybrid (thrown, launched off a melee weapon, aura energy) rolls the average of both stats and adds hybridCrit. Savi's picks.
+  style: { lo: 0.5, hi: 1.8, crit: 1.5, hybridCrit: 1.05 }
+  # EVADE (creator 2026-11-28: "at 200 ... a stack of flash on every 3 seconds or so, at 150 a free random dodge every 6s, at 100 every 12s, any less no free dodge, at 97 or less you start to draw shots towards you"): every = 12s halved per 50 over 100; drawAt and under, foes count you nearer (drawPer per point, drawMax at most). Savi's picks: drawPer, drawMax, each pilot's evade.
+  evade: { every100: 12, drawAt: 97, drawPer: 0.02, drawMax: 0.5, scratch: 0.15 }
+  # ACE NEAR-MISS (creator 2026-12-06): only aces dodge, story only, a scratch like yours. share of YOUR dodge rate by base difficulty; every ace/extreme tier matches you. Savi's picks.
+  aceDodge: { easy: 0.5, normal: 0.75, hard: 1.0, tier: 1.0 }
+  # SHIP FIELD (creator 2026-12-06: "no distortion field vs some distortion field vs reality itself distorting near you"): within radius m of the Arcadia your free dodge comes this many times as often. Savi's picks.
+  shipField: { frigate: 1.0, islandship: 1.25, island: 1.5, radius: 60 }  # scratch: share a dodged hit still lands (Savi's pick, creator 2026-12-06: a dodge is a near miss, never a clean miss)
+  costGrowth: 0.25       # each level costs 25% more than the last
+  # THE VOYAGE PUSHES BACK (creator 2026-11-27): every day out, foes hit harder (damage only: dodge and pray), and each foe may roll a boost in its own style. Savi's picks.
+  foeScale:
+    dmgPerDay: 0.012     # +1.2% foe damage per voyage day
+    dmgCap: 1.6
+    hpPerDay: 0.003      # a whisper of HP so the upgrades stay ahead
+    boostChance: 0.18    # base chance a foe rolls a boost, +1% per 4 days
+    boostPerDay: 0.0025
+    boostCap: 0.45
+    styles:              # what a boost means for each kind of foe
+      brawler:   { label: "RAGING",    dmg: 1.25, spd: 1.2 }
+      artillery: { label: "OVERCHARGED", dmg: 1.3, blast: 1.25 }
+      gunner:    { label: "TRIGGER-HAPPY", rof: 1.3, dmg: 1.1 }
+      skirmish:  { label: "HOTROD",    spd: 1.3, rof: 1.1 }
+      balanced:  { label: "VETERAN",   dmg: 1.12, spd: 1.08, rof: 1.08, hp: 1.12 }
+  # PLANETS OUTLAST THE VOID (creator 2026-11-27): in story, a planet's own surface fights take more days than the space around it, except Mars.
+  # Days per leg (Savi's picks): space days are shared by that leg's space stages; the gate warden comes on the leg's last fight.
+  legs:
+    neptune: { planet: 4, space: 2 }
+    uranus:  { planet: 10, space: 6 }
+    saturn:  { planet: 10, space: 6 }
+    jupiter: { planet: 10, space: 6 }
+    mars:    { planet: 3, space: 12 }
+    earth:   { planet: 1, space: 1 }   # creator 2026-12-01: story gets a couple of Earth surface fights, then a couple in Earth space (2 rolls a day). was space: 8
+    venus:   { planet: 9, space: 5 }    # Savi's picks, sized like Earth's neighbour
+    mercury: { planet: 4, space: 3 }    # small planet, short crossing
+    sun:     { planet: 2 }
+  # CAPITAL SHIP (creator 2026-11-27): on the training stop at Saturn and Jupiter. Outer hull, then the interior to the reactor, then the 2D escape.
+  capital:
+    planets: [uranus, saturn, jupiter, mars]
+    moon: { uranus: MIRANDA, saturn: TITAN, jupiter: GANYMEDE, mars: PHOBOS }
+    weak: { uranus: 0.75, mars: 0.6 }   # Mars and Uranus ships: foe HP and damage x this (creator 2026-11-27: "decreasing the enemies capabilities"; numbers my pick)
+    hullRooms: 7          # Savi's picks
+    coreRooms: 9
+    wardenHp: 2.2
+    escapeMs: 11000
+    scrap: 1500           # x planet number, paid on the escape
+  # PILOT POINTS at each intermission teleport (creator 2026-11-27): shot downs + mech HP + Arcadia HP left. Numbers my pick
+  # creator 2026-11-28: "pilot points are usually one per enemy, unless an ace, then 3-6 depending on how much stronger or weaker the ace was than the player". paid at the kill; nothing else pays PP
+  pp:
+    perKill: 1
+    ace: [3, 6]           # ace at half your HP or less: 3; three times yours or more: 6
+    mechHp: 0
+    shipHp: 0
+    planetBonus: 0
+    cardMs: 7000         # how long the result card stays up
+    shots:
+      - { img: "/cdn/value.081a0ab005a27902fe0a3c13cf99c11967e0916d41c8ddfdad4cb7b3b835259b.png", cap: "BRIDGE · the long watch" }
+      - { img: "/cdn/value.8a8e3277bcac4961b4d6081d9c07ab50e87e8dd6762980a52313b5c52b02017d.png", cap: "HANGAR · the crews get to work" }
+      - { img: "/cdn/value.37d0a00404e066d21c5382e243faf76fbd4d9b900b0941ae7f6ed13629ed9494.png", cap: "MESS HALL · noodles, finally" }
+      - { img: "/cdn/value.6ac1269b60ec94fbcfbf25b6823b65fb67b3d6aa7278531fd306b0f1fe1fac3c.png", cap: "MED BAY · rest while you can" }
+# the last legs' story, shown as the fight opens (creator 2026-12-04: "describe the situation and story ... why threat is on your side all of a sudden"); Savi's words
+endStory:
+  planet: ["THE SLUDGE · the black sample the Arcadia hauled home from the outer gates was alive. lightning woke it, and it climbs into every dead mech in orbit and walks it again", "T.h.R.E.A.T. lost whole squadrons to it out past Neptune. what's left of their pilots would rather fly beside you than become it, so tonight their guns point the same way as yours"]
+  space: ["EARTH ORBIT · the sludge has the old battle wrecks now, and it's dragging them down toward the cities", "T.h.R.E.A.T. and the EDF hold the line together · the truce lasts exactly as long as the sludge does"]
+  moon: ["THE MOON · the sludge's roots run under the regolith to something huge in the core · every wreck on the surface twitches toward you", "the Moon Elves have watched it grow for years · T.h.R.E.A.T.'s survivors came because there is nowhere left to run"]
+  core: ["THE MOON'S CORE · THE GLOB, the mother of the sludge, the thing every zombie mech has been feeding · burst its eyes and it can't hold the Moon", "guard the SKS Arcadia · when the core is held, she charges the Massive Heal and burns the sludge out of Earth and the Moon at once"]
+# ms between two foes starting attacks on the same pilot (creator 2026-12-04); Savi's picks; Ace uses its base row's gap minus nothing; Extreme: none
+attackGap: { easy: 900, normal: 750, hard: 600, ace-easy: 650, ace-normal: 550, ace-hard: 450 }
+town:                 # Pluto townsfolk (creator 2026-12-07), all numbers Savi's picks
+  chance: 0.35        # share of towers with a crew at their foot
+  crew: 2             # up to this many per tower
+  kinds: [trooper, grunt]
+  devoutShare: 0.6    # devotees of a god met earlier this run; the rest are labor sectors pressed from passed planets
+  sectors: [neptune, uranus, saturn, jupiter, mars, earth, venus, mercury]
+  devoutColor: "#ffd84a"
+  laborColor: "#9fe3e8"
+  near: 30            # m: a pilot this close may get a gift
+  everyMs: 40000      # one gift try per local this often
+  giftChance: 0.45
+  laborGift: 0.65
+  killNear: 10        # standing per threat killed within witness m of a crew
+  witness: 45
+  hurtTower: 25       # standing lost when you turn one of their tower crews
+  turnAt: -50         # the whole god's faithful / sector turns on you
+  friendAt: 50
+
+# PLUTO HQ · the three ark floors above the hex city (creator 2026-12-07: "GIANT version of the ark cities",
+# residential blocks hold "another tinier ark that actually houses the people"). Layout = the creator's ark model
+# (scripts/lib/data/pluto-ark-cells.json). Every number here is Savi's pick. Coordinates are metres from the ark's centre.
+plutoArk:
+  half: [700, 500]            # floor slab half-size (ark at 4x plan)
+  floors: [560, 470, 380]     # ground floor, B2, B3 (slab tops)
+  names: ["GROUND FLOOR", "B2 · GREENHOUSE WARD", "B3 · MECH DEPOT"]
+  slabT: 8
+  stepH: [14, 9, 8]       # one terrace level, per floor: the ground floor is the creator's ark mound at mech scale (creator 2026-12-07 "sized up for giant robots"), up to 84 m tall
+  inset: [15, 11, 10]           # half the run of a terrace slope, per floor (15 keeps the ground floor's 14 m steps at ~25 deg, walkable)
+  wallTop: 40                 # ring cliff above the ground floor
+  resMax: 5                   # blocks at this level or lower are residential: an open frame over a tiny ark
+  miniScale: 0.0417           # the tiny ark, 1/24: ~40 m across, its people 0.3 m
+  start: [400, -400]          # the landing pad at the city's north-east edge
+  ramp: { run: 336, drop: 90, w: 22, slot: 360 }      # 15 degrees
+  r1: { x: 280, z: 489, yaw: 0 }                       # ground floor -> B2, along the south wall
+  r2: { x: -689, z: -340, yaw: 90 }                    # B2 -> B3, along the west wall
+  pit: 60                     # half-size of the B3 shaft over the apron
+  pitCut: [-135, -135, 200, 135]
+  helix: { w: 16, rise: 80 }
+  rooms:                      # street crossings and plazas, in walking order (snapped to the nearest street cell)
+    - [[330, -250], [250, -90], [130, 110], [230, 250]]
+    - [[330, 250], [60, 60], [-200, -60], [-380, -150]]
+    - [[-420, 20], [-290, 70], [-200, -40]]
+  climbDeg: 22                # the ramps onto and off the mound (Savi 2026-12-07: its rim is a cliff for a walking mech)
+  climbs:                     # per floor: [where the ramp lands on the slab x, z, the room it should start near x, z]
+    - [[400, -400, 330, -250], [280, 489, 230, 250]]            # landing pad up · down to ramp r1
+    - [[616, 489, 330, 250], [-689, -340, -380, -150]]          # r1's foot up · down to ramp r2
+    - [[-689, -4, -420, 20], [-40, -30, -200, -40]]             # r2's foot up · down into the shaft court
+  forecourt: [140, -20]       # B3's last stand, beside the shaft
+  woods:                      # the map's forest masses outside the ark: [x, z, radius]
+    - [-300, 420, 90]
+    - [0, 430, 70]
+    - [200, 400, 60]
+    - [-560, 380, 110]
+    - [-600, 150, 80]
+    - [-610, -60, 60]
+    - [560, 300, 60]
+  scrap: [[480, -330], [560, -60], [520, 420], [-520, -420], [-560, 260], [60, 440], [-200, -430], [600, 180]]
+  lampline:
+    - [[400, -350], [380, -330], [356, -318]]
+    - [[640, 440], [560, 400], [480, 350], [410, 300]]
+    - [[-650, 30], [-580, 30], [-510, 26]]
+  lights: { intensity: 9000, distance: 420, up: 60 }
+  hues: ["#ffc46b", "#b6ff9a", "#ff9a3a"]
+  sky: { fill: "#a8b8e0", fillI: 0.95, sun: "#fff2dc", sunI: 1.5 }   # cold dim sun + sky fill (Savi's picks)
+# Savi's picks: metres, ms and last few attackers. A room wakes as one.
+roomAlarm: { approach: 60, gun: 120, echoMs: 520, last: 3 }
