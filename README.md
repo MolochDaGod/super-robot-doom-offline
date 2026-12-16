@@ -4,11 +4,15 @@
 
 **Super Robot DOOM** is a game by **[@beetlebirdman](https://www.spawn.co/@beetlebirdman)**, made as a world on Spawn: pilot the Arcadia's super robots on Neptune and blast the T.h.R.E.A.T. war machines wave after wave. This repository is an **offline edition** of it: one Windows program that plays the whole game with no internet connection.
 
-The game, its code, its art and its music are @beetlebirdman's. This edition was made with the creator's permission as relayed by the player who made this edition; that permission hasn't been confirmed in writing here. **@beetlebirdman: if you'd like anything changed or taken down, open an issue and it will be.** See [CREDITS.md](CREDITS.md).
+The game, its code, its art and its music are @beetlebirdman's. This edition was made with the creator's OK as relayed by the player who made it; that OK hasn't been confirmed in writing.
+
+> **Private, not for redistribution.** This repository and its releases are private. Don't share the program or its files until @beetlebirdman agrees in writing to public downloads. If they want anything changed or taken down, it will be.
+
+See [CREDITS.md](CREDITS.md).
 
 ## Play it (Windows 10 or 11)
 
-1. Download **SuperRobotDoom.exe** from the [latest release](../../releases/latest) (about 360 MB).
+1. Download **SuperRobotDoom.exe** from the [latest release](../../releases/latest) (about 360 MB; `SHA256SUMS` beside it lets you check the download).
 2. Double-click it. A game window opens; press **START**.
    - Windows may say it protected your PC, because the program isn't signed: choose **More info**, then **Run anyway**.
 3. That's it: no installer, no account, no internet. Unplug the network and it plays the same.

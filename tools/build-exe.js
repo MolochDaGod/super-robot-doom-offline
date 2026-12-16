@@ -4,7 +4,7 @@
 // { type: "file" }), compiles server/server.js with bun build --compile, then puts the empty
 // development stub back so `bun run dev` keeps reading from disk.
 import { readdirSync, statSync, readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
-import { join, dirname, relative, posix } from "node:path";
+import { join, dirname, relative, posix, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 
 const ROOT = join(dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "..");
@@ -73,8 +73,10 @@ const gen = [
 ].join("\n");
 
 const embeddedPath = join(ROOT, "server", "embedded.js");
-mkdirSync(join(ROOT, "dist"), { recursive: true });
-const out = join(ROOT, "dist", "SuperRobotDoom.exe");
+// `bun tools/build-exe.js <folder>` builds into that folder instead of dist/ (handy while dist's copy is running)
+const outDir = process.argv[2] ? resolve(ROOT, process.argv[2]) : join(ROOT, "dist");
+mkdirSync(outDir, { recursive: true });
+const out = join(outDir, "SuperRobotDoom.exe");
 writeFileSync(embeddedPath, gen);
 let code = 1;
 try {

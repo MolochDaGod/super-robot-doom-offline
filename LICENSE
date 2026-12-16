@@ -1,7 +1,8 @@
 Super Robot DOOM is © @beetlebirdman. All rights reserved.
 
 The game's design, code (game/), scenes, data and art (assets/cdn/) belong to its creator and are included here
-with the creator's permission as relayed by the player who made this edition. No licence to them is granted by this repository.
+with the creator's permission as relayed by the player who made this edition. No licence to them is granted by this repository, and
+the edition isn't for redistribution until the creator agrees in writing.
 
 The offline runtime, server and tools (runtime/, server/, tools/) were written for this edition by Grudge Studio
 and are shared only so this edition can be built; no licence beyond that is granted.

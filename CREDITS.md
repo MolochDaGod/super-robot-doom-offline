@@ -13,8 +13,8 @@ notes in its files that credit testers and collaborators. `game/` holds the worl
 ### Permission
 
 This offline edition was made with the creator's permission **as relayed by the player who asked for it** (the owner of this repository).
-The permission hasn't been seen in writing. @beetlebirdman: if you want anything changed or removed, open an issue on
-this repository.
+The permission hasn't been seen in writing, so this repository and its releases are private and the edition isn't for
+redistribution until @beetlebirdman agrees in writing to public downloads. Anything they want changed or removed will be.
 
 ## This edition
 
