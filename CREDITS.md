@@ -12,9 +12,9 @@ notes in its files that credit testers and collaborators. `game/` holds the worl
 
 ### Permission
 
-This offline edition was made with the creator's permission **as relayed by the player who asked for it** (the owner of this repository).
-The permission hasn't been seen in writing, so this repository and its releases are private and the edition isn't for
-redistribution until @beetlebirdman agrees in writing to public downloads. Anything they want changed or removed will be.
+This offline edition was made at the creator's request, **as relayed by the player who made it** (the owner of this repository).
+That request hasn't been seen in writing here. @beetlebirdman: open an issue for anything you want changed or removed,
+the download included.
 
 ## This edition
 
